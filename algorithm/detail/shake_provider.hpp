@@ -18,11 +18,11 @@ namespace detail
 
 namespace shake_functions
 {
-	static inline size_t left_encode(size_t num, unsigned char* buf)
+	static inline size_t left_encode(uint64_t num, unsigned char* buf)
 	{
 		// first, calculate length
 		unsigned char n = 1;
-		size_t tmp = num;
+		uint64_t tmp = num;
 		while (tmp >>= 8)
 			++n;
 		buf[0] = n;
@@ -33,11 +33,11 @@ namespace shake_functions
 		return result;
 	}
 
-	static inline size_t right_encode(size_t num, unsigned char* buf, bool k12)
+	static inline size_t right_encode(uint64_t num, unsigned char* buf, bool k12)
 	{
 		// first, calculate length
 		unsigned char n = k12 ? num ? 1 : 0 : 1;
-		size_t tmp = num;
+		uint64_t tmp = num;
 		while (tmp >>= 8)
 			++n;
 		buf[n] = n;
@@ -90,21 +90,21 @@ public:
 			unsigned char buf[1024];
 			size_t r = rate / 8;
 			size_t len = shake_functions::left_encode(r, buf);
-			size_t total = len;
+			uint64_t total = len;
 			update(buf, len);
-			len = shake_functions::left_encode(N.length() * 8, buf);
+			len = shake_functions::left_encode(static_cast<uint64_t>(N.length()) * 8, buf);
 			total += len;
 			update(buf, len);
 			if (!N.empty())
 				update(reinterpret_cast<const unsigned char*>(N.data()), N.length());
-			len = shake_functions::left_encode(S.length() * 8, buf);
+			len = shake_functions::left_encode(static_cast<uint64_t>(S.length()) * 8, buf);
 			update(buf, len);
 			total += len;
 			if (!S.empty())
 				update(reinterpret_cast<const unsigned char*>(S.data()), S.length());
-			total += S.length() + N.length();
+			total += static_cast<uint64_t>(S.length()) + N.length();
 
-			size_t rem = total % r;
+			size_t rem = static_cast<size_t>(total % r);
 			if (rem)
 			{
 				len = r - rem;

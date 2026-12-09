@@ -66,7 +66,7 @@ public:
 
 		if (type == ascon_type::cxof)
 		{
-			uint64_t Z0 = Z.length() * 8;
+			uint64_t Z0 = static_cast<uint64_t>(Z.length()) * 8;
 			update(reinterpret_cast<const unsigned char*>(&Z0), sizeof(Z0));
 			Z0 = 1ull;
 			if (!Z.empty())

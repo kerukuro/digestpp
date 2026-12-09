@@ -338,7 +338,7 @@ private:
 		for (size_t blk = 0; blk < num_blks; blk++)
 		{
 			memcpy(M, data + blk * sizeof(M), sizeof(M));
-			uint64_t totalbytes = total / 8 + (padding ? 0 : (blk + 1) * N) / 4;
+			uint64_t totalbytes = total / 8 + (padding ? 0ULL : static_cast<uint64_t>(blk + 1) * (N / 4));
 			T t0 = static_cast<T>(totalbytes);
 			T t1 = N == 512 ? 0 : static_cast<T>(totalbytes >> 32);
 			T f0 = 0;

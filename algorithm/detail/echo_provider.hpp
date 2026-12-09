@@ -207,7 +207,7 @@ public:
 	inline void update(const unsigned char* data, size_t len)
 	{
 		detail::absorb_bytes(data, len, block_bytes(), block_bytes(), reinterpret_cast<unsigned char*>(h.data()) + 256 - block_bytes(), pos, total,
-			[this](const unsigned char* data, size_t num_blks) { transform(data, num_blks, true, block_bytes() * num_blks); });
+			[this](const unsigned char* data, size_t num_blks) { transform(data, num_blks, true, static_cast<uint64_t>(block_bytes()) * num_blks); });
 	}
 
 	inline void final(unsigned char* hash)
@@ -255,7 +255,7 @@ private:
 			if (addedbits)
 			{
 				uint64_t delta = std::min(addtototal, static_cast<uint64_t>(block_bytes()));
-				counter = total + (blk * block_bytes() + delta) * 8;
+				counter = total + (static_cast<uint64_t>(blk) * block_bytes() + delta) * 8;
 				addtototal -= delta;
 
 				if (m != mp)

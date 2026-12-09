@@ -22,7 +22,7 @@ namespace kmac_functions
 		unsigned char buf1[32];
 		unsigned char buf2[32];
 		size_t len1 = shake_functions::left_encode(pad, buf1);
-		size_t len2 = shake_functions::left_encode(str_len * 8, buf2);
+		size_t len2 = shake_functions::left_encode(static_cast<uint64_t>(str_len) * 8, buf2);
 		size_t total = len1 + len2 + str_len;
 		size_t delta = pad - total % pad;
 		if (delta == pad)
@@ -117,7 +117,7 @@ public:
 		if (!squeezing)
 		{
 			unsigned char buf[32];
-			size_t len = shake_functions::right_encode(!XOF ? hs * 8 : 0, buf, false);
+			size_t len = shake_functions::right_encode(!XOF ? static_cast<uint64_t>(hs) * 8 : 0ULL, buf, false);
 			update(buf, len);
 			zero_memory(buf, sizeof(buf));
 			squeezing = true;

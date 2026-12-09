@@ -174,7 +174,7 @@ private:
 	{
 		for (size_t blk = 0; blk < num_blks; blk++)
 		{
-			streebog_functions::gN(&h[0], mp + blk * 64, final ? 0ULL : total + blk * 512);
+			streebog_functions::gN(&h[0], mp + blk * 64, final ? 0ULL : total + static_cast<uint64_t>(blk) * 512);
 
 			if (!final)
 				streebog_functions::addm(mp + blk * 64, &S[0]);

@@ -84,7 +84,7 @@ namespace blake_functions
 			for (int i = 0; i < 16; i++)
 				M[i] = byteswap(load_unaligned<T>(data + (blk * 16 + i) * sizeof(T)));
 
-			uint64_t totalbytes = total + (!final ? (blk + 1) * sizeof(M) * 8 : 0);
+			uint64_t totalbytes = total + (!final ? static_cast<uint64_t>(blk + 1) * sizeof(M) * 8 : 0);
 			T t0 = static_cast<T>(totalbytes);
 			T t1 = sizeof(T) == 8 ? 0 : static_cast<T>(totalbytes >> 32);
 			if (padding)
