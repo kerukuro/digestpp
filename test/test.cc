@@ -191,6 +191,30 @@ bool keyed_xof_zero_squeeze_test(const std::string& name)
 	return compare(name, test.hexsqueeze(128), ref.hexsqueeze(128));
 }
 
+template<typename H>
+bool invalid_hash_size_test(const std::string& name, std::initializer_list<size_t> invalid_sizes)
+{
+	for (size_t hs : invalid_sizes)
+	{
+		bool threw = false;
+		try
+		{
+			H h(hs);
+			(void)h;
+		}
+		catch (const std::runtime_error&)
+		{
+			threw = true;
+		}
+		if (!threw)
+		{
+			std::cerr << name << " error: expected std::runtime_error for invalid hash size " << hs << std::endl;
+			return false;
+		}
+	}
+	return true;
+}
+
 int test_examples()
 {
 	int errors = 0;
@@ -318,6 +342,13 @@ int basic_self_test()
 	errors += !keyed_xof_zero_squeeze_test<digestpp::skein1024_xof>("Skein1024-XOF keyed zero-squeeze");
 	errors += !keyed_xof_zero_squeeze_test<digestpp::kmac128_xof>("KMAC128-XOF keyed zero-squeeze");
 	errors += !keyed_xof_zero_squeeze_test<digestpp::kmac256_xof>("KMAC256-XOF keyed zero-squeeze");
+
+	// Verify invalid hash sizes throw std::runtime_error
+	errors += !invalid_hash_size_test<digestpp::sha3>("SHA-3", { 0, 128, 255, 800, 1024 });
+	errors += !invalid_hash_size_test<digestpp::blake>("BLAKE", { 0, 128, 513, 1024 });
+	errors += !invalid_hash_size_test<digestpp::esch>("Esch", { 0, 128, 512, 1024, 4096 });
+	errors += !invalid_hash_size_test<digestpp::kupyna>("Kupyna", { 0, 128, 384, 1024, 2048 });
+	errors += !invalid_hash_size_test<digestpp::streebog>("Streebog", { 0, 64, 128, 384, 1024 });
 
 	errors += !compare("BLAKE/256", digestpp::blake(256).absorb(ts).hexdigest(),
 		"7576698ee9cad30173080678e5965916adbb11cb5245d386bf1ffda1cb26c9d7");

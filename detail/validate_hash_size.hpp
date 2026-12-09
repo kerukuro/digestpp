@@ -16,7 +16,7 @@ inline void validate_hash_size(size_t hs, std::initializer_list<size_t> set)
 	if (!hs)
 		throw std::runtime_error("hash size can't be zero");
 
-	if (std::find(set.begin(), set.end(), hs))
+	if (std::find(set.begin(), set.end(), hs) != set.end())
 		return;
 
 	throw std::runtime_error("invalid hash size");
