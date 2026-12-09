@@ -115,7 +115,7 @@ public:
 		clear();
 	}
 
-	inline void init()
+	inline void init() noexcept
 	{
 		pos = 0;
 		total = 0;
@@ -169,9 +169,20 @@ public:
 		// calculate initial values for SHA-512/t with a different output size
 		for (int i = 0; i < 8; i++)
 			H[i] ^= 0xa5a5a5a5a5a5a5a5ull;
-		std::string tmp = "SHA-512/" + std::to_string(hs);
+		unsigned char tmp[32] = { 'S', 'H', 'A', '-', '5', '1', '2', '/' };
+		size_t len = 8;
+		size_t val = hs;
+		unsigned char digits[24];
+		size_t ndigits = 0;
+		do
+		{
+			digits[ndigits++] = static_cast<unsigned char>('0' + (val % 10));
+			val /= 10;
+		} while (val);
+		while (ndigits)
+			tmp[len++] = digits[--ndigits];
 
-		update(reinterpret_cast<unsigned char*>(&tmp[0]), tmp.length());
+		update(tmp, len);
 		unsigned char buf[512 / 8];
 		final(buf);
 		for (int i = 0; i < 8; i++)
@@ -273,7 +284,7 @@ private:
 };
 
 template<>
-inline void sha2_provider<uint32_t, 224>::init()
+inline void sha2_provider<uint32_t, 224>::init() noexcept
 {
 	pos = 0;
 	total = 0;
@@ -288,7 +299,7 @@ inline void sha2_provider<uint32_t, 224>::init()
 }
 
 template<>
-inline void sha2_provider<uint32_t, 256>::init()
+inline void sha2_provider<uint32_t, 256>::init() noexcept
 {
 	pos = 0;
 	total = 0;
