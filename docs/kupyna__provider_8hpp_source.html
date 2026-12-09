@@ -226,7 +226,7 @@ $(function(){ initResizable(false); });
 <div class="line"><a id="l00116" name="l00116"></a><span class="lineno"><a class="line" href="classdigestpp_1_1detail_1_1kupyna__provider.html#a79cf61d6a788a5838e280fe15e3c2527">  116</a></span>    <a class="code hl_function" href="classdigestpp_1_1detail_1_1kupyna__provider.html#a79cf61d6a788a5838e280fe15e3c2527">kupyna_provider</a>()</div>
 <div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        : hs(hss)</div>
 <div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    {</div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        <span class="keyword">static_assert</span>(hss == 256 || hss == 512);</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        <span class="keyword">static_assert</span>(hss == 256 || hss == 512, <span class="stringliteral">&quot;invalid hash size&quot;</span>);</div>
 <div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    }</div>
 </div>
 <div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span> </div>
@@ -304,27 +304,29 @@ $(function(){ initResizable(false); });
 <div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    {</div>
 <div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>        <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> blk = 0; blk &lt; num_blks; blk++)</div>
 <div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>        {</div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>            <span class="keywordflow">if</span> (hs &gt; 256)</div>
-<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>                <a class="code hl_function" href="namespacedigestpp_1_1detail_1_1kupyna__functions.html#ae8b23742fca63a238303ebab56d60d65">kupyna_functions::transform&lt;16&gt;</a>(&amp;h[0], <span class="keyword">reinterpret_cast&lt;</span><span class="keyword">const </span>uint64_t*<span class="keyword">&gt;</span>(mp + block_bytes() * blk));</div>
-<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>            <span class="keywordflow">else</span></div>
-<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>                <a class="code hl_function" href="namespacedigestpp_1_1detail_1_1kupyna__functions.html#ae8b23742fca63a238303ebab56d60d65">kupyna_functions::transform&lt;8&gt;</a>(&amp;h[0], <span class="keyword">reinterpret_cast&lt;</span><span class="keyword">const </span>uint64_t*<span class="keyword">&gt;</span>(mp + block_bytes() * blk));</div>
-<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>        }</div>
-<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>    }</div>
-<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span> </div>
-<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    std::array&lt;uint64_t, 16&gt; h;</div>
-<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>    std::array&lt;unsigned char, 128&gt; m;</div>
-<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>    <span class="keywordtype">size_t</span> hs;</div>
-<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    <span class="keywordtype">size_t</span> pos;</div>
-<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    uint64_t total;</div>
-<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span> </div>
-<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>};</div>
-</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>            uint64_t M[16];</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>            memcpy(M, mp + block_bytes() * blk, block_bytes());</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>            <span class="keywordflow">if</span> (hs &gt; 256)</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>                <a class="code hl_function" href="namespacedigestpp_1_1detail_1_1kupyna__functions.html#ae8b23742fca63a238303ebab56d60d65">kupyna_functions::transform&lt;16&gt;</a>(&amp;h[0], M);</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>            <span class="keywordflow">else</span></div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>                <a class="code hl_function" href="namespacedigestpp_1_1detail_1_1kupyna__functions.html#ae8b23742fca63a238303ebab56d60d65">kupyna_functions::transform&lt;8&gt;</a>(&amp;h[0], M);</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>        }</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    }</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span> </div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>    std::array&lt;uint64_t, 16&gt; h;</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    std::array&lt;unsigned char, 128&gt; m;</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    <span class="keywordtype">size_t</span> hs;</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>    <span class="keywordtype">size_t</span> pos;</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>    uint64_t total;</div>
 <div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span> </div>
-<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>} <span class="comment">// namespace detail</span></div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>};</div>
+</div>
 <div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span> </div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>} <span class="comment">// namespace digestpp</span></div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>} <span class="comment">// namespace detail</span></div>
 <div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span> </div>
-<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>} <span class="comment">// namespace digestpp</span></div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span> </div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span><span class="preprocessor">#endif</span></div>
 <div class="ttc" id="aabsorb__data_8hpp_html"><div class="ttname"><a href="absorb__data_8hpp.html">absorb_data.hpp</a></div></div>
 <div class="ttc" id="aclassdigestpp_1_1detail_1_1kupyna__provider_html"><div class="ttname"><a href="classdigestpp_1_1detail_1_1kupyna__provider.html">digestpp::detail::kupyna_provider</a></div><div class="ttdef"><b>Definition</b> kupyna_provider.hpp:104</div></div>
 <div class="ttc" id="aclassdigestpp_1_1detail_1_1kupyna__provider_html_a79cf61d6a788a5838e280fe15e3c2527"><div class="ttname"><a href="classdigestpp_1_1detail_1_1kupyna__provider.html#a79cf61d6a788a5838e280fe15e3c2527">digestpp::detail::kupyna_provider::kupyna_provider</a></div><div class="ttdeci">kupyna_provider()</div><div class="ttdef"><b>Definition</b> kupyna_provider.hpp:116</div></div>
@@ -343,7 +345,7 @@ $(function(){ initResizable(false); });
 <div class="ttc" id="anamespacedigestpp_1_1detail_1_1kupyna__functions_html_af241aca79edccfc696108195391dac41"><div class="ttname"><a href="namespacedigestpp_1_1detail_1_1kupyna__functions.html#af241aca79edccfc696108195391dac41">digestpp::detail::kupyna_functions::roundP</a></div><div class="ttdeci">static void roundP(uint64_t *x, uint64_t *y, uint64_t i)</div><div class="ttdef"><b>Definition</b> kupyna_provider.hpp:37</div></div>
 <div class="ttc" id="anamespacedigestpp_1_1detail_html_a2150c1691b90caa41d39477002c363bb"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#a2150c1691b90caa41d39477002c363bb">digestpp::detail::validate_hash_size</a></div><div class="ttdeci">void validate_hash_size(size_t hs, std::initializer_list&lt; size_t &gt; set)</div><div class="ttdef"><b>Definition</b> validate_hash_size.hpp:14</div></div>
 <div class="ttc" id="anamespacedigestpp_1_1detail_html_a81b1c45f8a30083a7ee2e0c8106bd24ca0800fc577294c34e0b28ad2839435945"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#a81b1c45f8a30083a7ee2e0c8106bd24ca0800fc577294c34e0b28ad2839435945">digestpp::detail::ascon_type::hash</a></div><div class="ttdeci">@ hash</div></div>
-<div class="ttc" id="anamespacedigestpp_1_1detail_html_ad8488e9d80053587ba18105e5f4cde02"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#ad8488e9d80053587ba18105e5f4cde02">digestpp::detail::zero_memory</a></div><div class="ttdeci">void zero_memory(void *v, size_t n)</div><div class="ttdef"><b>Definition</b> functions.hpp:85</div></div>
+<div class="ttc" id="anamespacedigestpp_1_1detail_html_ad8488e9d80053587ba18105e5f4cde02"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#ad8488e9d80053587ba18105e5f4cde02">digestpp::detail::zero_memory</a></div><div class="ttdeci">void zero_memory(void *v, size_t n)</div><div class="ttdef"><b>Definition</b> functions.hpp:101</div></div>
 <div class="ttc" id="anamespacedigestpp_1_1detail_html_af3b82c44c556a2b83f594cec77069bc3"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#af3b82c44c556a2b83f594cec77069bc3">digestpp::detail::absorb_bytes</a></div><div class="ttdeci">void absorb_bytes(const unsigned char *data, size_t len, size_t bs, size_t bschk, unsigned char *m, size_t &amp;pos, T &amp;total, TF transform)</div><div class="ttdef"><b>Definition</b> absorb_data.hpp:16</div></div>
 <div class="ttc" id="anamespacedigestpp_html"><div class="ttname"><a href="namespacedigestpp.html">digestpp</a></div><div class="ttdoc">digestpp namespace</div><div class="ttdef"><b>Definition</b> ascon.hpp:14</div></div>
 <div class="ttc" id="astructdigestpp_1_1detail_1_1is__xof_html"><div class="ttname"><a href="structdigestpp_1_1detail_1_1is__xof.html">digestpp::detail::is_xof</a></div><div class="ttdef"><b>Definition</b> traits.hpp:17</div></div>

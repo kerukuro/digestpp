@@ -116,7 +116,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a05520419d6d96f67e2e33f73d9eb5f84"><td class="memTemplItemLeft" align="right" valign="top">&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a05520419d6d96f67e2e33f73d9eb5f84">hasher</a> ()</td></tr>
 <tr class="memdesc:a05520419d6d96f67e2e33f73d9eb5f84"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor.  <br /></td></tr>
 <tr class="separator:a05520419d6d96f67e2e33f73d9eb5f84"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab50f839cb4e7e327acaae525cb20e08f" id="r_ab50f839cb4e7e327acaae525cb20e08f"><td class="memTemplParams" colspan="2">template&lt;typename H  = HashProvider, typename std::enable_if&lt;!<a class="el" href="structdigestpp_1_1detail_1_1is__xof.html">detail::is_xof</a>&lt; H &gt;::value &gt;::type *  = nullptr&gt; </td></tr>
+<tr class="memitem:ab50f839cb4e7e327acaae525cb20e08f" id="r_ab50f839cb4e7e327acaae525cb20e08f"><td class="memTemplParams" colspan="2">template&lt;typename H  = HashProvider, typename std::enable_if&lt;!<a class="el" href="structdigestpp_1_1detail_1_1is__xof.html">detail::is_xof</a>&lt; H &gt;::value &amp;&amp;std::is_constructible&lt; H, size_t &gt;::value &gt;::type *  = nullptr&gt; </td></tr>
 <tr class="memitem:ab50f839cb4e7e327acaae525cb20e08f"><td class="memTemplItemLeft" align="right" valign="top">&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ab50f839cb4e7e327acaae525cb20e08f">hasher</a> (size_t hashsize)</td></tr>
 <tr class="memdesc:ab50f839cb4e7e327acaae525cb20e08f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor with hash size parameter.  <br /></td></tr>
 <tr class="separator:ab50f839cb4e7e327acaae525cb20e08f"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -139,10 +139,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a031bffe4a1f6a81be0f93244453c59fe"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classdigestpp_1_1hasher.html">hasher</a> &amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a031bffe4a1f6a81be0f93244453c59fe">absorb</a> (std::basic_istream&lt; T &gt; &amp;istr)</td></tr>
 <tr class="memdesc:a031bffe4a1f6a81be0f93244453c59fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Absorbs bytes from std::istream.  <br /></td></tr>
 <tr class="separator:a031bffe4a1f6a81be0f93244453c59fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a18076ffb49b6163d7afc1d993a1f3931" id="r_a18076ffb49b6163d7afc1d993a1f3931"><td class="memTemplParams" colspan="2">template&lt;typename IT &gt; </td></tr>
-<tr class="memitem:a18076ffb49b6163d7afc1d993a1f3931"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classdigestpp_1_1hasher.html">hasher</a> &amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a18076ffb49b6163d7afc1d993a1f3931">absorb</a> (IT begin, IT end)</td></tr>
-<tr class="memdesc:a18076ffb49b6163d7afc1d993a1f3931"><td class="mdescLeft">&#160;</td><td class="mdescRight">Absorbs bytes from an iterator sequence.  <br /></td></tr>
-<tr class="separator:a18076ffb49b6163d7afc1d993a1f3931"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac4cd7181102157a677d806304720bca4" id="r_ac4cd7181102157a677d806304720bca4"><td class="memTemplParams" colspan="2">template&lt;typename IT , typename std::enable_if&lt; <a class="el" href="structdigestpp_1_1detail_1_1is__byte.html">detail::is_byte</a>&lt; typename std::remove_cv&lt; typename std::iterator_traits&lt; IT &gt;::value_type &gt;::type &gt;::value &gt;::type *  = nullptr&gt; </td></tr>
+<tr class="memitem:ac4cd7181102157a677d806304720bca4"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classdigestpp_1_1hasher.html">hasher</a> &amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ac4cd7181102157a677d806304720bca4">absorb</a> (IT begin, IT end)</td></tr>
+<tr class="memdesc:ac4cd7181102157a677d806304720bca4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Absorbs bytes from an iterator sequence.  <br /></td></tr>
+<tr class="separator:ac4cd7181102157a677d806304720bca4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a38089a9a83aeaf01303e55843afb2765" id="r_a38089a9a83aeaf01303e55843afb2765"><td class="memTemplParams" colspan="2">template&lt;typename T , typename H  = HashProvider, typename std::enable_if&lt; <a class="el" href="structdigestpp_1_1detail_1_1is__byte.html">detail::is_byte</a>&lt; T &gt;::value &amp;&amp;<a class="el" href="structdigestpp_1_1detail_1_1is__xof.html">detail::is_xof</a>&lt; H &gt;::value &gt;::type *  = nullptr&gt; </td></tr>
 <tr class="memitem:a38089a9a83aeaf01303e55843afb2765"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a38089a9a83aeaf01303e55843afb2765">squeeze</a> (T *buf, size_t len)</td></tr>
 <tr class="memdesc:a38089a9a83aeaf01303e55843afb2765"><td class="mdescLeft">&#160;</td><td class="mdescRight">Squeeze bytes into user-provided preallocated buffer.  <br /></td></tr>
@@ -237,7 +237,7 @@ template&lt;typename H  = HashProvider, typename std::enable_if&lt; std::is_defa
 <div class="memtemplate">
 template&lt;class HashProvider , template&lt; class &gt; class Mixin = mixin::null_mixin&gt; </div>
 <div class="memtemplate">
-template&lt;typename H  = HashProvider, typename std::enable_if&lt;!<a class="el" href="structdigestpp_1_1detail_1_1is__xof.html">detail::is_xof</a>&lt; H &gt;::value &gt;::type *  = nullptr&gt; </div>
+template&lt;typename H  = HashProvider, typename std::enable_if&lt;!<a class="el" href="structdigestpp_1_1detail_1_1is__xof.html">detail::is_xof</a>&lt; H &gt;::value &amp;&amp;std::is_constructible&lt; H, size_t &gt;::value &gt;::type *  = nullptr&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -449,15 +449,15 @@ template&lt;typename T , typename std::enable_if&lt; <a class="el" href="structd
 
 </div>
 </div>
-<a id="a18076ffb49b6163d7afc1d993a1f3931" name="a18076ffb49b6163d7afc1d993a1f3931"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a18076ffb49b6163d7afc1d993a1f3931">&#9670;&#160;</a></span>absorb() <span class="overload">[5/6]</span></h2>
+<a id="ac4cd7181102157a677d806304720bca4" name="ac4cd7181102157a677d806304720bca4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac4cd7181102157a677d806304720bca4">&#9670;&#160;</a></span>absorb() <span class="overload">[5/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
 template&lt;class HashProvider , template&lt; class &gt; class Mixin = mixin::null_mixin&gt; </div>
 <div class="memtemplate">
-template&lt;typename IT &gt; </div>
+template&lt;typename IT , typename std::enable_if&lt; <a class="el" href="structdigestpp_1_1detail_1_1is__byte.html">detail::is_byte</a>&lt; typename std::remove_cv&lt; typename std::iterator_traits&lt; IT &gt;::value_type &gt;::type &gt;::value &gt;::type *  = nullptr&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -528,6 +528,12 @@ template&lt;typename T , typename std::enable_if&lt; <a class="el" href="structd
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">istr</td><td>Stream to absorb </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::runtime_error</td><td>if a stream error occurs (badbit, or failbit without eofbit) </td></tr>
   </table>
   </dd>
 </dl>
@@ -716,7 +722,7 @@ template&lt;typename H  = HashProvider, typename std::enable_if&lt; <a class="el
 <div class="line"><a class="code hl_class" href="classdigestpp_1_1hasher.html">digestpp::cshake256</a> xof;</div>
 <div class="line">xof.set_customization(<span class="stringliteral">&quot;My Customization&quot;</span>);</div>
 <div class="line">std::cout &lt;&lt; xof.absorb(<span class="stringliteral">&quot;The quick brown fox jumps over the lazy dog&quot;</span>).hexsqueeze(64) &lt;&lt; std::endl;</div>
-<div class="ttc" id="aclassdigestpp_1_1hasher_html"><div class="ttname"><a href="classdigestpp_1_1hasher.html">digestpp::hasher</a></div><div class="ttdoc">Main class template implementing the public API for hashing.</div><div class="ttdef"><b>Definition</b> hasher.hpp:38</div></div>
+<div class="ttc" id="aclassdigestpp_1_1hasher_html"><div class="ttname"><a href="classdigestpp_1_1hasher.html">digestpp::hasher</a></div><div class="ttdoc">Main class template implementing the public API for hashing.</div><div class="ttdef"><b>Definition</b> hasher.hpp:39</div></div>
 </div><!-- fragment --> </dd></dl>
 
 </div>

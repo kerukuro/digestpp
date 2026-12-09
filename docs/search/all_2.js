@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['basic_5fself_5ftest_0',['basic_self_test',['../test_8cc.html#ac286ca31b61c753bd2d7d21edf57819b',1,'test.cc']]],
+  ['basic_5fself_5ftest_0',['basic_self_test',['../test_8cc.html#acbfb0a3017537c94b419c318fd7aa98d',1,'test.cc']]],
   ['binary_20data_1',['Hashing Binary Data',['../index.html#autotoc_md6',1,'']]],
   ['bitswap_2',['bitswap',['../namespacedigestpp_1_1detail_1_1jh__functions.html#a485be8ff4e2ea89bdaafdda17d229980',1,'digestpp::detail::jh_functions::bitswap(uint64_t &amp;x, uint64_t mask, int shift)'],['../namespacedigestpp_1_1detail_1_1jh__functions.html#a41be4e4d88b83f7d220dd4cc701bae89',1,'digestpp::detail::jh_functions::bitswap(std::array&lt; uint64_t, 16 &gt; &amp;H, uint64_t mask, int shift)']]],
   ['blake_3',['BLAKE',['../group___b_l_a_k_e.html',1,'']]],
@@ -37,6 +37,6 @@ var searchData=
   ['blake_5fprovider_34',['blake_provider',['../classdigestpp_1_1detail_1_1blake__provider.html',1,'digestpp::detail::blake_provider&lt; HS &gt;'],['../classdigestpp_1_1detail_1_1blake__provider.html#a7c02e131537beb88340c8b98954ad3a9',1,'digestpp::detail::blake_provider::blake_provider(size_t hashsize)'],['../classdigestpp_1_1detail_1_1blake__provider.html#a0ea7419f6aefc1833d5e59d7dcb0ec1f',1,'digestpp::detail::blake_provider::blake_provider()']]],
   ['blake_5fprovider_2ehpp_35',['blake_provider.hpp',['../blake__provider_8hpp.html',1,'']]],
   ['buffer_3a_36',['Output to a raw buffer:',['../index.html#autotoc_md10',1,'']]],
-  ['bytepad_37',['bytepad',['../namespacedigestpp_1_1detail_1_1kmac__functions.html#a9c376c27e6c46bbef64593aa0bf6cf79',1,'digestpp::detail::kmac_functions']]],
+  ['bytepad_37',['bytepad',['../namespacedigestpp_1_1detail_1_1kmac__functions.html#acb48d09f0f2658de735ed5fe83b0e28e',1,'digestpp::detail::kmac_functions::bytepad(const unsigned char *str, size_t str_len, std::string &amp;res)'],['../namespacedigestpp_1_1detail_1_1kmac__functions.html#a9c376c27e6c46bbef64593aa0bf6cf79',1,'digestpp::detail::kmac_functions::bytepad(const std::string &amp;str)']]],
   ['byteswap_38',['byteswap',['../namespacedigestpp_1_1detail.html#a05da3640834eeb3c2db6addc6226b0e1',1,'digestpp::detail::byteswap(uint16_t val)'],['../namespacedigestpp_1_1detail.html#a40b9c8e636b3b837b8d472812533754f',1,'digestpp::detail::byteswap(uint32_t val)'],['../namespacedigestpp_1_1detail.html#ac9de9a21edb24656a8bc028089b35300',1,'digestpp::detail::byteswap(uint64_t val)']]]
 ];

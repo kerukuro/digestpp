@@ -117,10 +117,10 @@ Functions</h2></td></tr>
 <tr class="separator:a0e5960c2f7639e583a4b71f3503d8c0e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4db5fb0cc3b516f53985bdd564fa5065" id="r_a4db5fb0cc3b516f53985bdd564fa5065"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4db5fb0cc3b516f53985bdd564fa5065">initH</a> (std::array&lt; uint64_t, 8 &gt; &amp;H, uint8_t fanout)</td></tr>
 <tr class="separator:a4db5fb0cc3b516f53985bdd564fa5065"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad56e731d953585c4316b677806a795c0" id="r_ad56e731d953585c4316b677806a795c0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad56e731d953585c4316b677806a795c0">initX</a> (std::array&lt; uint32_t, 8 &gt; &amp;H, size_t hs, size_t processed, size_t xoffset, uint32_t rhs)</td></tr>
-<tr class="separator:ad56e731d953585c4316b677806a795c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4a0339a510ccde7e2b493ed1dd5960fa" id="r_a4a0339a510ccde7e2b493ed1dd5960fa"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4a0339a510ccde7e2b493ed1dd5960fa">initX</a> (std::array&lt; uint64_t, 8 &gt; &amp;H, size_t hs, size_t processed, size_t xoffset, uint64_t rhs)</td></tr>
-<tr class="separator:a4a0339a510ccde7e2b493ed1dd5960fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6325391c0b48f0d7080b849c6277cf79" id="r_a6325391c0b48f0d7080b849c6277cf79"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6325391c0b48f0d7080b849c6277cf79">initX</a> (std::array&lt; uint32_t, 8 &gt; &amp;H, size_t hs, size_t processed, uint32_t xoffset, uint32_t rhs)</td></tr>
+<tr class="separator:a6325391c0b48f0d7080b849c6277cf79"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa260329c746fe016851c26e3104c03f4" id="r_aa260329c746fe016851c26e3104c03f4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa260329c746fe016851c26e3104c03f4">initX</a> (std::array&lt; uint64_t, 8 &gt; &amp;H, size_t hs, size_t processed, uint32_t xoffset, uint64_t rhs)</td></tr>
+<tr class="separator:aa260329c746fe016851c26e3104c03f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Function Documentation</h2>
 <a id="a59918562b105f8dc056d0ce1c6bd883d" name="a59918562b105f8dc056d0ce1c6bd883d"></a>
@@ -289,8 +289,8 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="ad56e731d953585c4316b677806a795c0" name="ad56e731d953585c4316b677806a795c0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad56e731d953585c4316b677806a795c0">&#9670;&#160;</a></span>initX() <span class="overload">[1/2]</span></h2>
+<a id="a6325391c0b48f0d7080b849c6277cf79" name="a6325391c0b48f0d7080b849c6277cf79"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6325391c0b48f0d7080b849c6277cf79">&#9670;&#160;</a></span>initX() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -316,7 +316,7 @@ Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>xoffset</em></span>, </td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>xoffset</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -333,8 +333,8 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a4a0339a510ccde7e2b493ed1dd5960fa" name="a4a0339a510ccde7e2b493ed1dd5960fa"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4a0339a510ccde7e2b493ed1dd5960fa">&#9670;&#160;</a></span>initX() <span class="overload">[2/2]</span></h2>
+<a id="aa260329c746fe016851c26e3104c03f4" name="aa260329c746fe016851c26e3104c03f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa260329c746fe016851c26e3104c03f4">&#9670;&#160;</a></span>initX() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -360,7 +360,7 @@ Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>xoffset</em></span>, </td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>xoffset</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>

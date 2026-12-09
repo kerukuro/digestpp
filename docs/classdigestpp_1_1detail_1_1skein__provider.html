@@ -104,15 +104,17 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a3a1b519320b1d646762e3ec0cdc1c1a1" id="r_a3a1b519320b1d646762e3ec0cdc1c1a1"><td class="memTemplParams" colspan="2">template&lt;size_t hss = HS, typename std::enable_if&lt; hss==0 &gt;::type *  = nullptr&gt; </td></tr>
 <tr class="memitem:a3a1b519320b1d646762e3ec0cdc1c1a1"><td class="memTemplItemLeft" align="right" valign="top">&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a3a1b519320b1d646762e3ec0cdc1c1a1">skein_provider</a> (size_t hashsize=N)</td></tr>
 <tr class="separator:a3a1b519320b1d646762e3ec0cdc1c1a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3a1b519320b1d646762e3ec0cdc1c1a1" id="r_a3a1b519320b1d646762e3ec0cdc1c1a1"><td class="memTemplParams" colspan="2">template&lt;size_t hss = HS, typename std::enable_if&lt; hss !=0 &gt;::type *  = nullptr&gt; </td></tr>
-<tr class="memitem:a3a1b519320b1d646762e3ec0cdc1c1a1"><td class="memTemplItemLeft" align="right" valign="top">&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a3a1b519320b1d646762e3ec0cdc1c1a1">skein_provider</a> (size_t hashsize=N)</td></tr>
-<tr class="separator:a3a1b519320b1d646762e3ec0cdc1c1a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1b0a8ea886e80fd9a8569c08d6d63503" id="r_a1b0a8ea886e80fd9a8569c08d6d63503"><td class="memTemplParams" colspan="2">template&lt;size_t hss = HS, typename std::enable_if&lt; hss !=0 &gt;::type *  = nullptr&gt; </td></tr>
+<tr class="memitem:a1b0a8ea886e80fd9a8569c08d6d63503"><td class="memTemplItemLeft" align="right" valign="top">&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a1b0a8ea886e80fd9a8569c08d6d63503">skein_provider</a> ()</td></tr>
+<tr class="separator:a1b0a8ea886e80fd9a8569c08d6d63503"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad1c925686c97fa149404813d8634ff6a" id="r_ad1c925686c97fa149404813d8634ff6a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad1c925686c97fa149404813d8634ff6a">~skein_provider</a> ()</td></tr>
 <tr class="separator:ad1c925686c97fa149404813d8634ff6a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a869d0de66b774191c6e4bccac14f273b" id="r_a869d0de66b774191c6e4bccac14f273b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a869d0de66b774191c6e4bccac14f273b">set_personalization</a> (const std::string &amp;personalization)</td></tr>
 <tr class="separator:a869d0de66b774191c6e4bccac14f273b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7e2841665db743c50b881fe2da03926a" id="r_a7e2841665db743c50b881fe2da03926a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7e2841665db743c50b881fe2da03926a">set_nonce</a> (const std::string &amp;nonce)</td></tr>
 <tr class="separator:a7e2841665db743c50b881fe2da03926a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a70900dbb9e89891e908c9c1ba49a9bf8" id="r_a70900dbb9e89891e908c9c1ba49a9bf8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a70900dbb9e89891e908c9c1ba49a9bf8">set_key</a> (const unsigned char *key, size_t key_len)</td></tr>
+<tr class="separator:a70900dbb9e89891e908c9c1ba49a9bf8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a606f2f59d268bfc9ba080e66886b0011" id="r_a606f2f59d268bfc9ba080e66886b0011"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a606f2f59d268bfc9ba080e66886b0011">set_key</a> (const std::string &amp;key)</td></tr>
 <tr class="separator:a606f2f59d268bfc9ba080e66886b0011"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab0761403697d8e997122618af283d6ea" id="r_ab0761403697d8e997122618af283d6ea"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab0761403697d8e997122618af283d6ea">init</a> ()</td></tr>
@@ -163,8 +165,8 @@ template&lt;size_t hss = HS, typename std::enable_if&lt; hss==0 &gt;::type *  = 
 
 </div>
 </div>
-<a id="a3a1b519320b1d646762e3ec0cdc1c1a1" name="a3a1b519320b1d646762e3ec0cdc1c1a1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3a1b519320b1d646762e3ec0cdc1c1a1">&#9670;&#160;</a></span>skein_provider() <span class="overload">[2/2]</span></h2>
+<a id="a1b0a8ea886e80fd9a8569c08d6d63503" name="a1b0a8ea886e80fd9a8569c08d6d63503"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b0a8ea886e80fd9a8569c08d6d63503">&#9670;&#160;</a></span>skein_provider() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -179,7 +181,7 @@ template&lt;size_t hss = HS, typename std::enable_if&lt; hss !=0 &gt;::type *  =
         <tr>
           <td class="memname"><a class="el" href="classdigestpp_1_1detail_1_1skein__provider.html">digestpp::detail::skein_provider</a>&lt; N, XOF, HS &gt;::skein_provider </td>
           <td>(</td>
-          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>hashsize</em></span><span class="paramdefsep"> = </span><span class="paramdefval">N</span></td><td>)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -329,7 +331,7 @@ template&lt;size_t N, bool XOF, size_t HS = 0&gt; </div>
 </div>
 </div>
 <a id="a606f2f59d268bfc9ba080e66886b0011" name="a606f2f59d268bfc9ba080e66886b0011"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a606f2f59d268bfc9ba080e66886b0011">&#9670;&#160;</a></span>set_key()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a606f2f59d268bfc9ba080e66886b0011">&#9670;&#160;</a></span>set_key() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -344,6 +346,37 @@ template&lt;size_t N, bool XOF, size_t HS = 0&gt; </div>
           <td>(</td>
           <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span></td><td>)</td>
           <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a70900dbb9e89891e908c9c1ba49a9bf8" name="a70900dbb9e89891e908c9c1ba49a9bf8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a70900dbb9e89891e908c9c1ba49a9bf8">&#9670;&#160;</a></span>set_key() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;size_t N, bool XOF, size_t HS = 0&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classdigestpp_1_1detail_1_1skein__provider.html">digestpp::detail::skein_provider</a>&lt; N, XOF, HS &gt;::set_key </td>
+          <td>(</td>
+          <td class="paramtype">const unsigned char *</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>key_len</em></span>&#160;)</td>
         </tr>
       </table>
   </td>

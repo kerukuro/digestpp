@@ -13,12 +13,13 @@ var searchData=
   ['_7ekupyna_5fprovider_10',['~kupyna_provider',['../classdigestpp_1_1detail_1_1kupyna__provider.html#aa71cb9ffdfc2d4bf9c506f628e792c09',1,'digestpp::detail::kupyna_provider']]],
   ['_7elsh_5fprovider_11',['~lsh_provider',['../classdigestpp_1_1detail_1_1lsh__provider.html#a674209d9ec92e0a7d287f38bd6ffddb5',1,'digestpp::detail::lsh_provider']]],
   ['_7emd5_5fprovider_12',['~md5_provider',['../classdigestpp_1_1detail_1_1md5__provider.html#abd14affc60b49c9eb30a81ea35317702',1,'digestpp::detail::md5_provider']]],
-  ['_7esha1_5fprovider_13',['~sha1_provider',['../classdigestpp_1_1detail_1_1sha1__provider.html#a92e57f2a4ce5ccd3a648fe7cd8b78345',1,'digestpp::detail::sha1_provider']]],
-  ['_7esha2_5fprovider_14',['~sha2_provider',['../classdigestpp_1_1detail_1_1sha2__provider.html#ada4252e8ddb5022deae22e1e9bcc57d3',1,'digestpp::detail::sha2_provider']]],
-  ['_7esha3_5fprovider_15',['~sha3_provider',['../classdigestpp_1_1detail_1_1sha3__provider.html#ae7a101d12599da4153f5bbf428644798',1,'digestpp::detail::sha3_provider']]],
-  ['_7eshake_5fprovider_16',['~shake_provider',['../classdigestpp_1_1detail_1_1shake__provider.html#ac1b6f15ef48ac35fb0c6c5b0e9778486',1,'digestpp::detail::shake_provider']]],
-  ['_7eskein_5fprovider_17',['~skein_provider',['../classdigestpp_1_1detail_1_1skein__provider.html#ad1c925686c97fa149404813d8634ff6a',1,'digestpp::detail::skein_provider']]],
-  ['_7esm3_5fprovider_18',['~sm3_provider',['../classdigestpp_1_1detail_1_1sm3__provider.html#ab93dffce8bf0085a4b73680c139c4f91',1,'digestpp::detail::sm3_provider']]],
-  ['_7estreebog_5fprovider_19',['~streebog_provider',['../classdigestpp_1_1detail_1_1streebog__provider.html#ae83a5aa25cbe56da7104f07c7d357407',1,'digestpp::detail::streebog_provider']]],
-  ['_7ewhirlpool_5fprovider_20',['~whirlpool_provider',['../classdigestpp_1_1detail_1_1whirlpool__provider.html#ae04a711eee14044cb245cf4430c411d3',1,'digestpp::detail::whirlpool_provider']]]
+  ['_7escoped_5fzero_13',['~scoped_zero',['../structdigestpp_1_1detail_1_1scoped__zero.html#af4fe05d547d673d4d5ccf6af061b550d',1,'digestpp::detail::scoped_zero']]],
+  ['_7esha1_5fprovider_14',['~sha1_provider',['../classdigestpp_1_1detail_1_1sha1__provider.html#a92e57f2a4ce5ccd3a648fe7cd8b78345',1,'digestpp::detail::sha1_provider']]],
+  ['_7esha2_5fprovider_15',['~sha2_provider',['../classdigestpp_1_1detail_1_1sha2__provider.html#ada4252e8ddb5022deae22e1e9bcc57d3',1,'digestpp::detail::sha2_provider']]],
+  ['_7esha3_5fprovider_16',['~sha3_provider',['../classdigestpp_1_1detail_1_1sha3__provider.html#ae7a101d12599da4153f5bbf428644798',1,'digestpp::detail::sha3_provider']]],
+  ['_7eshake_5fprovider_17',['~shake_provider',['../classdigestpp_1_1detail_1_1shake__provider.html#ac1b6f15ef48ac35fb0c6c5b0e9778486',1,'digestpp::detail::shake_provider']]],
+  ['_7eskein_5fprovider_18',['~skein_provider',['../classdigestpp_1_1detail_1_1skein__provider.html#ad1c925686c97fa149404813d8634ff6a',1,'digestpp::detail::skein_provider']]],
+  ['_7esm3_5fprovider_19',['~sm3_provider',['../classdigestpp_1_1detail_1_1sm3__provider.html#ab93dffce8bf0085a4b73680c139c4f91',1,'digestpp::detail::sm3_provider']]],
+  ['_7estreebog_5fprovider_20',['~streebog_provider',['../classdigestpp_1_1detail_1_1streebog__provider.html#ae83a5aa25cbe56da7104f07c7d357407',1,'digestpp::detail::streebog_provider']]],
+  ['_7ewhirlpool_5fprovider_21',['~whirlpool_provider',['../classdigestpp_1_1detail_1_1whirlpool__provider.html#ae04a711eee14044cb245cf4430c411d3',1,'digestpp::detail::whirlpool_provider']]]
 ];

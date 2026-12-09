@@ -90,15 +90,25 @@ $(function(){ initResizable(false); });
 <div id="doc-content">
 <div class="header">
   <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
 <a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">test.cc File Reference</div></div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &lt;<a class="el" href="digestpp_8hpp_source.html">digestpp/digestpp.hpp</a>&gt;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;fstream&gt;</code><br />
 <code>#include &lt;iostream&gt;</code><br />
 <code>#include &lt;numeric&gt;</code><br />
 <code>#include &lt;sstream&gt;</code><br />
 </div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcan__absorb__iter.html">can_absorb_iter&lt; H, IT &gt;</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfailing__streambuf.html">failing_streambuf</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a678f3b08c2c77d4d657ac32c72127ede" id="r_a678f3b08c2c77d4d657ac32c72127ede"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a678f3b08c2c77d4d657ac32c72127ede">compare</a> (const std::string &amp;name, const std::string &amp;actual, const std::string &amp;expected)</td></tr>
@@ -115,22 +125,28 @@ Functions</h2></td></tr>
 <tr class="memitem:aad4c9ed7ee543abab746339593e5b4c9" id="r_aad4c9ed7ee543abab746339593e5b4c9"><td class="memTemplParams" colspan="2">template&lt;typename XOF &gt; </td></tr>
 <tr class="memitem:aad4c9ed7ee543abab746339593e5b4c9"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#aad4c9ed7ee543abab746339593e5b4c9">xof_test</a> (const std::string &amp;name, const std::string &amp;ts)</td></tr>
 <tr class="separator:aad4c9ed7ee543abab746339593e5b4c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab2ed99e58014b2a052361d31840bec4d" id="r_ab2ed99e58014b2a052361d31840bec4d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab2ed99e58014b2a052361d31840bec4d">test_examples</a> ()</td></tr>
-<tr class="separator:ab2ed99e58014b2a052361d31840bec4d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac286ca31b61c753bd2d7d21edf57819b" id="r_ac286ca31b61c753bd2d7d21edf57819b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac286ca31b61c753bd2d7d21edf57819b">basic_self_test</a> ()</td></tr>
-<tr class="separator:ac286ca31b61c753bd2d7d21edf57819b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a516c35e1eb38dbb1a84f7c748b59bbf4" id="r_a516c35e1eb38dbb1a84f7c748b59bbf4"><td class="memTemplParams" colspan="2">template&lt;typename XOF &gt; </td></tr>
+<tr class="memitem:a516c35e1eb38dbb1a84f7c748b59bbf4"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a516c35e1eb38dbb1a84f7c748b59bbf4">keyed_xof_zero_squeeze_test</a> (const std::string &amp;name)</td></tr>
+<tr class="separator:a516c35e1eb38dbb1a84f7c748b59bbf4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a788aec37591b276b385502ec5c05fc66" id="r_a788aec37591b276b385502ec5c05fc66"><td class="memTemplParams" colspan="2">template&lt;typename H &gt; </td></tr>
+<tr class="memitem:a788aec37591b276b385502ec5c05fc66"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a788aec37591b276b385502ec5c05fc66">invalid_hash_size_test</a> (const std::string &amp;name, std::initializer_list&lt; size_t &gt; invalid_sizes)</td></tr>
+<tr class="separator:a788aec37591b276b385502ec5c05fc66"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeed27049d843c9c85eb21259dfda12c6" id="r_aeed27049d843c9c85eb21259dfda12c6"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeed27049d843c9c85eb21259dfda12c6">test_examples</a> ()</td></tr>
+<tr class="separator:aeed27049d843c9c85eb21259dfda12c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acbfb0a3017537c94b419c318fd7aa98d" id="r_acbfb0a3017537c94b419c318fd7aa98d"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acbfb0a3017537c94b419c318fd7aa98d">basic_self_test</a> ()</td></tr>
+<tr class="separator:acbfb0a3017537c94b419c318fd7aa98d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae66f6b31b5ad750f1fe042a706a4e3d4" id="r_ae66f6b31b5ad750f1fe042a706a4e3d4"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae66f6b31b5ad750f1fe042a706a4e3d4">main</a> ()</td></tr>
 <tr class="separator:ae66f6b31b5ad750f1fe042a706a4e3d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Function Documentation</h2>
-<a id="ac286ca31b61c753bd2d7d21edf57819b" name="ac286ca31b61c753bd2d7d21edf57819b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac286ca31b61c753bd2d7d21edf57819b">&#9670;&#160;</a></span>basic_self_test()</h2>
+<a id="acbfb0a3017537c94b419c318fd7aa98d" name="acbfb0a3017537c94b419c318fd7aa98d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acbfb0a3017537c94b419c318fd7aa98d">&#9670;&#160;</a></span>basic_self_test()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void basic_self_test </td>
+          <td class="memname">int basic_self_test </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -189,6 +205,29 @@ template&lt;typename H , template&lt; typename &gt; class M, typename std::enabl
 
 </div>
 </div>
+<a id="a788aec37591b276b385502ec5c05fc66" name="a788aec37591b276b385502ec5c05fc66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a788aec37591b276b385502ec5c05fc66">&#9670;&#160;</a></span>invalid_hash_size_test()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename H &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool invalid_hash_size_test </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::initializer_list&lt; size_t &gt;</td>          <td class="paramname"><span class="paramname"><em>invalid_sizes</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a7251d6fd148331d7c983f8059935276c" name="a7251d6fd148331d7c983f8059935276c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7251d6fd148331d7c983f8059935276c">&#9670;&#160;</a></span>is_xof()</h2>
 
@@ -201,6 +240,25 @@ template&lt;typename H , template&lt; typename &gt; class M, typename std::enabl
           <td class="memname">bool is_xof </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="classdigestpp_1_1hasher.html">digestpp::hasher</a>&lt; H, M &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a516c35e1eb38dbb1a84f7c748b59bbf4" name="a516c35e1eb38dbb1a84f7c748b59bbf4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a516c35e1eb38dbb1a84f7c748b59bbf4">&#9670;&#160;</a></span>keyed_xof_zero_squeeze_test()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename XOF &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool keyed_xof_zero_squeeze_test </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -225,14 +283,14 @@ template&lt;typename H , template&lt; typename &gt; class M, typename std::enabl
 
 </div>
 </div>
-<a id="ab2ed99e58014b2a052361d31840bec4d" name="ab2ed99e58014b2a052361d31840bec4d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab2ed99e58014b2a052361d31840bec4d">&#9670;&#160;</a></span>test_examples()</h2>
+<a id="aeed27049d843c9c85eb21259dfda12c6" name="aeed27049d843c9c85eb21259dfda12c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeed27049d843c9c85eb21259dfda12c6">&#9670;&#160;</a></span>test_examples()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void test_examples </td>
+          <td class="memname">int test_examples </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>

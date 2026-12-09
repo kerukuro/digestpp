@@ -113,6 +113,8 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a28de35036125a9f16a90d58fa053d6bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af92b96ec1587b9f761b69dc5573cd69a" id="r_af92b96ec1587b9f761b69dc5573cd69a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af92b96ec1587b9f761b69dc5573cd69a">update</a> (const unsigned char *data, size_t len)</td></tr>
 <tr class="separator:af92b96ec1587b9f761b69dc5573cd69a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acee9c27540e477def0b559619ba8e77e" id="r_acee9c27540e477def0b559619ba8e77e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acee9c27540e477def0b559619ba8e77e">set_key</a> (const unsigned char *key, size_t key_len)</td></tr>
+<tr class="separator:acee9c27540e477def0b559619ba8e77e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aaf02ca7f87040c6bf3b92007485579fa" id="r_aaf02ca7f87040c6bf3b92007485579fa"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaf02ca7f87040c6bf3b92007485579fa">set_key</a> (const std::string &amp;key)</td></tr>
 <tr class="separator:aaf02ca7f87040c6bf3b92007485579fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2450d56c0fdff4fc5138db6a0f11de0d" id="r_a2450d56c0fdff4fc5138db6a0f11de0d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2450d56c0fdff4fc5138db6a0f11de0d">set_salt</a> (const unsigned char *salt, size_t salt_len)</td></tr>
@@ -329,7 +331,7 @@ template&lt;typename T , <a class="el" href="namespacedigestpp_1_1detail.html#aa
 </div>
 </div>
 <a id="aaf02ca7f87040c6bf3b92007485579fa" name="aaf02ca7f87040c6bf3b92007485579fa"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aaf02ca7f87040c6bf3b92007485579fa">&#9670;&#160;</a></span>set_key()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf02ca7f87040c6bf3b92007485579fa">&#9670;&#160;</a></span>set_key() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -344,6 +346,37 @@ template&lt;typename T , <a class="el" href="namespacedigestpp_1_1detail.html#aa
           <td>(</td>
           <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span></td><td>)</td>
           <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acee9c27540e477def0b559619ba8e77e" name="acee9c27540e477def0b559619ba8e77e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acee9c27540e477def0b559619ba8e77e">&#9670;&#160;</a></span>set_key() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T , <a class="el" href="namespacedigestpp_1_1detail.html#aa655ac16d349fa770970b8bbbc1cda1c">blake2_type</a> type, size_t HS = 0&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classdigestpp_1_1detail_1_1blake2p__provider.html">digestpp::detail::blake2p_provider</a>&lt; T, type, HS &gt;::set_key </td>
+          <td>(</td>
+          <td class="paramtype">const unsigned char *</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>key_len</em></span>&#160;)</td>
         </tr>
       </table>
   </td>

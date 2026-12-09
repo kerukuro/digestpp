@@ -191,6 +191,8 @@ Classes</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdigestpp_1_1detail_1_1md5__provider.html">md5_provider</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structdigestpp_1_1detail_1_1scoped__zero.html">scoped_zero</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structdigestpp_1_1detail_1_1sha1__constants.html">sha1_constants</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdigestpp_1_1detail_1_1sha1__provider.html">sha1_provider</a></td></tr>
@@ -254,6 +256,9 @@ Functions</h2></td></tr>
 <tr class="memitem:af3b82c44c556a2b83f594cec77069bc3" id="r_af3b82c44c556a2b83f594cec77069bc3"><td class="memTemplParams" colspan="2">template&lt;typename T , typename TF &gt; </td></tr>
 <tr class="memitem:af3b82c44c556a2b83f594cec77069bc3"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#af3b82c44c556a2b83f594cec77069bc3">absorb_bytes</a> (const unsigned char *data, size_t len, size_t bs, size_t bschk, unsigned char *m, size_t &amp;pos, T &amp;total, TF transform)</td></tr>
 <tr class="separator:af3b82c44c556a2b83f594cec77069bc3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa1bedb4c035dbe4da60fa00b9580873d" id="r_aa1bedb4c035dbe4da60fa00b9580873d"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
+<tr class="memitem:aa1bedb4c035dbe4da60fa00b9580873d"><td class="memTemplItemLeft" align="right" valign="top">T&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#aa1bedb4c035dbe4da60fa00b9580873d">load_unaligned</a> (const unsigned char *src)</td></tr>
+<tr class="separator:aa1bedb4c035dbe4da60fa00b9580873d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a05da3640834eeb3c2db6addc6226b0e1" id="r_a05da3640834eeb3c2db6addc6226b0e1"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a05da3640834eeb3c2db6addc6226b0e1">byteswap</a> (uint16_t val)</td></tr>
 <tr class="separator:a05da3640834eeb3c2db6addc6226b0e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a40b9c8e636b3b837b8d472812533754f" id="r_a40b9c8e636b3b837b8d472812533754f"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a40b9c8e636b3b837b8d472812533754f">byteswap</a> (uint32_t val)</td></tr>
@@ -489,6 +494,33 @@ template&lt;typename T , typename TF &gt; </div>
           <td class="memname">uint64_t digestpp::detail::byteswap </td>
           <td>(</td>
           <td class="paramtype">uint64_t</td>          <td class="paramname"><span class="paramname"><em>val</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa1bedb4c035dbe4da60fa00b9580873d" name="aa1bedb4c035dbe4da60fa00b9580873d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1bedb4c035dbe4da60fa00b9580873d">&#9670;&#160;</a></span>load_unaligned()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T digestpp::detail::load_unaligned </td>
+          <td>(</td>
+          <td class="paramtype">const unsigned char *</td>          <td class="paramname"><span class="paramname"><em>src</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>

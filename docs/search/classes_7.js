@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['jh_5fconstants_0',['jh_constants',['../structdigestpp_1_1detail_1_1jh__constants.html',1,'digestpp::detail']]],
-  ['jh_5fprovider_1',['jh_provider',['../classdigestpp_1_1detail_1_1jh__provider.html',1,'digestpp::detail']]]
+  ['is_5fbyte_0',['is_byte',['../structdigestpp_1_1detail_1_1is__byte.html',1,'digestpp::detail']]],
+  ['is_5fxof_1',['is_xof',['../structdigestpp_1_1detail_1_1is__xof.html',1,'digestpp::detail']]]
 ];
