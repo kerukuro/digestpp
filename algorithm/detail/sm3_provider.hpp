@@ -150,7 +150,7 @@ private:
 
 			for (int t = 16; t <= 63; t++)
 			{
-				uint32_t ss1 = rotate_left((rotate_left(a, 12) + e + rotate_left(0x7a879d8aU, t)), 7);
+				uint32_t ss1 = rotate_left((rotate_left(a, 12) + e + rotate_left(0x7a879d8aU, t % 32)), 7);
 				uint32_t ss2 = ss1 ^ rotate_left(a, 12);
 				uint32_t tt1 = sm3_functions::ff1(a, b, c) + d + ss2 + W2[t];
 				uint32_t tt2 = sm3_functions::gg1(e, f, g) + h + ss1 + W[t];

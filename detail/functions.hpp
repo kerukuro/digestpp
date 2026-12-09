@@ -70,25 +70,29 @@ inline size_t byteswap(size_t val)
 // Rotate 32-bit unsigned integer to the right.
 inline uint32_t rotate_right(uint32_t x, unsigned n)
 {
-	return (x >> n) | (x << (32 - n));
+	n &= 31u;
+	return (x >> n) | (x << ((32u - n) & 31u));
 }
 
 // Rotate 32-bit unsigned integer to the left.
 inline uint32_t rotate_left(uint32_t x, unsigned n)
 {
-	return (x << n) | (x >> (32 - n));
+	n &= 31u;
+	return (x << n) | (x >> ((32u - n) & 31u));
 }
 
 // Rotate 64-bit unsigned integer to the right.
 inline uint64_t rotate_right(uint64_t x, unsigned n)
 {
-	return (x >> n) | (x << (64 - n));
+	n &= 63u;
+	return (x >> n) | (x << ((64u - n) & 63u));
 }
 
 // Rotate 64-bit unsigned integer to the left.
 inline uint64_t rotate_left(uint64_t x, unsigned n)
 {
-	return (x << n) | (x >> (64 - n));
+	n &= 63u;
+	return (x << n) | (x >> ((64u - n) & 63u));
 }
 
 // Clear memory, suppressing compiler optimizations.
