@@ -180,12 +180,14 @@ class hasher : public Mixin<HashProvider>
 	 * std::cout << digestpp::sha512().absorb(v.begin(), v.end()).hexdigest() << std::endl;
 	 * @endcode
 	 */
-	template<typename IT>
+	template<typename IT,
+		typename std::enable_if<detail::is_byte<
+			typename std::remove_cv<typename std::iterator_traits<IT>::value_type>::type>::value>::type* = nullptr>
 	inline hasher& absorb(IT begin, IT end)
 	{
 		while (begin != end)
 		{
-			unsigned char byte = *begin++;
+			unsigned char byte = static_cast<unsigned char>(*begin++);
 			provider.update(&byte, 1);
 		}
 		return *this;

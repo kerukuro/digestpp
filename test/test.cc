@@ -215,6 +215,17 @@ bool invalid_hash_size_test(const std::string& name, std::initializer_list<size_
 	return true;
 }
 
+template<typename H, typename IT>
+class can_absorb_iter
+{
+	template<typename U, typename I>
+	static auto test(int) -> decltype(std::declval<U&>().absorb(std::declval<I>(), std::declval<I>()), std::true_type());
+	template<typename, typename>
+	static std::false_type test(...);
+public:
+	static constexpr bool value = std::is_same<decltype(test<H, IT>(0)), std::true_type>::value;
+};
+
 int test_examples()
 {
 	int errors = 0;
@@ -729,6 +740,24 @@ int basic_self_test()
 		b2s.set_salt(std::string());
 		b2s.set_personalization(std::string());
 		errors += !compare("BLAKE2S clear salt/personalization", b2s.absorb(ts).hexdigest(), b2s_plain);
+	}
+
+	// Verify absorb(IT, IT) accepts byte iterators and rejects non-byte iterators (F-11)
+	{
+		static_assert(can_absorb_iter<digestpp::sha256, const char*>::value, "const char* should be accepted");
+		static_assert(can_absorb_iter<digestpp::sha256, unsigned char*>::value, "unsigned char* should be accepted");
+		static_assert(can_absorb_iter<digestpp::sha256, std::vector<signed char>::const_iterator>::value, "signed char iter should be accepted");
+		static_assert(can_absorb_iter<digestpp::sha256, std::string::const_iterator>::value, "std::string iter should be accepted");
+		static_assert(!can_absorb_iter<digestpp::sha256, std::vector<uint32_t>::iterator>::value, "uint32_t iter must be rejected");
+		static_assert(!can_absorb_iter<digestpp::sha256, std::wstring::const_iterator>::value, "wstring iter must be rejected");
+		static_assert(!can_absorb_iter<digestpp::sha256, const int*>::value, "const int* must be rejected");
+		static_assert(!can_absorb_iter<digestpp::sha256, const uint16_t*>::value, "const uint16_t* must be rejected");
+#if (defined(_HAS_STD_BYTE) && _HAS_STD_BYTE) || (defined(__cpp_lib_byte) && __cpp_lib_byte >= 201603)
+		static_assert(can_absorb_iter<digestpp::sha256, std::vector<std::byte>::const_iterator>::value, "std::byte iter should be accepted");
+		std::vector<std::byte> bvec = { std::byte{0x61}, std::byte{0x62}, std::byte{0x63} };
+		errors += !compare("SHA256 std::byte iter", digestpp::sha256().absorb(bvec.begin(), bvec.end()).hexdigest(),
+			digestpp::sha256().absorb("abc").hexdigest());
+#endif
 	}
 
 	std::cout << "Self-test completed with " << errors << " errors." << std::endl;
