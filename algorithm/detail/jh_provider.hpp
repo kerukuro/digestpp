@@ -171,7 +171,8 @@ private:
 	{
 		for (uint64_t blk = 0; blk < num_blks; blk++)
 		{
-			const uint64_t* M = (const uint64_t*)(((const unsigned char*)mp) + blk * 64);
+			uint64_t M[8];
+			memcpy(M, mp + blk * sizeof(M), sizeof(M));
 			H[0] ^= M[0];
 			H[1] ^= M[1];
 			H[2] ^= M[2];

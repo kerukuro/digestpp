@@ -189,10 +189,12 @@ private:
 	{
 		for (size_t blk = 0; blk < num_blks; blk++)
 		{
+			uint64_t M[16];
+			memcpy(M, mp + block_bytes() * blk, block_bytes());
 			if (hs > 256)
-				groestl_functions::transform<16>(&h[0], reinterpret_cast<const uint64_t*>(mp + block_bytes() * blk));
+				groestl_functions::transform<16>(&h[0], M);
 			else
-				groestl_functions::transform<8>(&h[0], reinterpret_cast<const uint64_t*>(mp + block_bytes() * blk));
+				groestl_functions::transform<8>(&h[0], M);
 		}
 	}
 

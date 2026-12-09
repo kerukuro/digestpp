@@ -220,7 +220,7 @@ private:
 		{
 			T M[16];
 			for (int i = 0; i < 16; i++)
-				M[i] = byteswap(reinterpret_cast<const T*>(data)[blk * 16 + i]);
+				M[i] = byteswap(load_unaligned<T>(data + (blk * 16 + i) * sizeof(T)));
 
 			const int rounds = N == 512 ? 80 : 64;
 			T W[rounds];

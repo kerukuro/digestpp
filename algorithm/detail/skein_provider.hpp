@@ -321,10 +321,7 @@ private:
 		{
 			uint64_t M[N / 64];
 			uint64_t G[N / 64];
-			for (uint64_t i = 0; i < N / 64; i++)
-			{
-				M[i] = (reinterpret_cast<const uint64_t*>(mp)[b * N / 64 + i]);
-			}
+			memcpy(M, mp + b * sizeof(M), sizeof(M));
 			memcpy(keys, H.data(), sizeof(uint64_t) * N / 64);
 			memcpy(tweaks, tweak.data(), sizeof(uint64_t) * 2);
 			tweaks[0] += reallen;

@@ -6,11 +6,21 @@ This code is written by kerukuro and released into public domain.
 #define DIGESTPP_DETAIL_FUNCTIONS_HPP
 
 #include <cstdint>
+#include <cstring>
 
 namespace digestpp
 {
 namespace detail
 {
+
+// Safely load a value of type T from a possibly unaligned byte buffer.
+template<typename T>
+inline T load_unaligned(const unsigned char* src)
+{
+	T val;
+	std::memcpy(&val, src, sizeof(T));
+	return val;
+}
 
 // Byte-swap a 16-bit unsigned integer.
 inline uint16_t byteswap(uint16_t val)

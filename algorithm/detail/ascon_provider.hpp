@@ -142,7 +142,7 @@ private:
 	{
 		for (size_t blk = 0; blk < num_blks; blk++)
 		{
-			H[0] ^= reinterpret_cast<const uint64_t*>(data)[blk];
+			H[0] ^= load_unaligned<uint64_t>(data + blk * sizeof(uint64_t));
 
 			for (int i = 0; i < 12; i++)
 			{

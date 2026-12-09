@@ -109,7 +109,7 @@ namespace sha3_functions
 		for (uint64_t blk = 0; blk < num_blks; blk++)
 		{
 			for (size_t i = 0; i < r64; i++)
-				A[i] ^= reinterpret_cast<const uint64_t*>(data+blk*r)[i];
+				A[i] ^= load_unaligned<uint64_t>(data + blk * r + i * sizeof(uint64_t));
 
 			transform<R>(A);
 		}

@@ -62,8 +62,10 @@ namespace streebog_functions
 	static inline void e(uint64_t* K, const unsigned char* m)
 	{
 		uint64_t tmp[8];
+		uint64_t m64[8];
 		memcpy(tmp, K, 64);
-		xor_blocks(K, reinterpret_cast<const uint64_t*>(m));
+		memcpy(m64, m, 64);
+		xor_blocks(K, m64);
 		for (int i = 0; i < 12; i++)
 		{
 			lps_block(K);
@@ -76,17 +78,20 @@ namespace streebog_functions
 	static inline void gN(uint64_t* h, const unsigned char* m, uint64_t N)
 	{
 		uint64_t hN[8];
+		uint64_t m64[8];
 		memcpy(hN, h, 64);
+		memcpy(m64, m, 64);
 		hN[0] ^= N;
 		lps_block(hN);
 		e(hN, m);
 		xor_blocks(h, hN);
-		xor_blocks(h, reinterpret_cast<const uint64_t*>(m));
+		xor_blocks(h, m64);
 	}
 
 	static inline void addm(const unsigned char* m, uint64_t* h)
 	{
-		const uint64_t* m64 = reinterpret_cast<const uint64_t*>(m);
+		uint64_t m64[8];
+		memcpy(m64, m, 64);
 		bool carry = false, overflow = false;
 		for (int i = 0; i < 8; i++)
 		{

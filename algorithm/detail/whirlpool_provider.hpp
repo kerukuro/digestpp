@@ -90,11 +90,12 @@ private:
 	{
 		for (uint64_t b = 0; b < num_blks; b++)
 		{
-			uint64_t K[8], state[8];
+			uint64_t K[8], state[8], M[8];
 
 			memcpy(K, h.data(), sizeof(K));
+			memcpy(M, mp, sizeof(M));
 			for (int i = 0; i < 8; ++i)
-				state[i] = h[i] ^ (reinterpret_cast<const uint64_t*>(mp)[i]);
+				state[i] = h[i] ^ M[i];
 
 			for (int r = 0; r < 10; ++r)
 			{
@@ -124,7 +125,7 @@ private:
 			}
 
 			for (int i = 0; i < 8; ++i)
-				h[i] ^= state[i] ^ reinterpret_cast<const uint64_t*>(mp)[i];
+				h[i] ^= state[i] ^ M[i];
 			mp += 64;
 		}
 	}

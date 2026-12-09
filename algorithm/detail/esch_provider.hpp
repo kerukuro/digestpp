@@ -179,8 +179,7 @@ private:
 		for (size_t blk = 0; blk < num_blks; blk++)
 		{
 			uint32_t M[4];
-			for (int i = 0; i < 4; i++)
-				M[i] = reinterpret_cast<const uint32_t*>(data)[blk * 4 + i];
+			memcpy(M, data + blk * sizeof(M), sizeof(M));
 			uint32_t x = M[0] ^ M[2];
 			uint32_t y = M[1] ^ M[3];
 			x = rotate_right(x ^ (x << 16), 16);

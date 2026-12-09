@@ -102,9 +102,10 @@ public:
 private:
 	inline void transform(const unsigned char* data, size_t num_blks)
 	{
-		const uint32_t* M = reinterpret_cast<const uint32_t*>(data);
-		for (uint64_t blk = 0; blk < num_blks; blk++, M += 16)
+		for (uint64_t blk = 0; blk < num_blks; blk++)
 		{
+			uint32_t M[16];
+			memcpy(M, data + blk * sizeof(M), sizeof(M));
 			uint32_t a = H[0];
 			uint32_t b = H[1];
 			uint32_t c = H[2];

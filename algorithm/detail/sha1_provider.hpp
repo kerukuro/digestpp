@@ -99,7 +99,7 @@ private:
 		{
 			uint32_t M[16];
 			for (uint32_t i = 0; i < 64 / 4; i++)
-				M[i] = byteswap((reinterpret_cast<const uint32_t*>(data)[blk * 16 + i]));
+				M[i] = byteswap(load_unaligned<uint32_t>(data + (blk * 16 + i) * sizeof(uint32_t)));
 
 			uint32_t W[80];
 			for (int t = 0; t <= 15; t++)

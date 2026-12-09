@@ -82,7 +82,7 @@ namespace blake_functions
 		{
 			T M[16];
 			for (int i = 0; i < 16; i++)
-				M[i] = byteswap(reinterpret_cast<const T*>(data)[blk * 16 + i]);
+				M[i] = byteswap(load_unaligned<T>(data + (blk * 16 + i) * sizeof(T)));
 
 			uint64_t totalbytes = total + (!final ? (blk + 1) * sizeof(M) * 8 : 0);
 			T t0 = static_cast<T>(totalbytes);
@@ -138,7 +138,7 @@ namespace blake_functions
 	{
 		if (saltlen)
 			for (int i = 0; i < 4; i++)
-				H[8 + i] = byteswap(reinterpret_cast<const T*>(salt)[i]);
+				H[8 + i] = byteswap(load_unaligned<T>(salt + i * sizeof(T)));
 		else
 			H[8] = H[9] = H[10] = H[11] = 0;
 	}

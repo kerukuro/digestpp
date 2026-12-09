@@ -319,8 +319,7 @@ private:
 		for (size_t blk = 0; blk < num_blks; blk++)
 		{
 			T M[16];
-			for (int i = 0; i < 16; i++)
-				M[i] = reinterpret_cast<const T*>(data)[blk * 16 + i];
+			memcpy(M, data + blk * sizeof(M), sizeof(M));
 			uint64_t totalbytes = total / 8 + (padding ? 0 : (blk + 1) * N) / 4;
 			T t0 = static_cast<T>(totalbytes);
 			T t1 = N == 512 ? 0 : static_cast<T>(totalbytes >> 32);
