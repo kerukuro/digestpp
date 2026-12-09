@@ -111,6 +111,7 @@ public:
 				memset(buf, 0, len);
 				update(buf, len);
 			}
+			zero_memory(buf, sizeof(buf));
 		}
 	}
 

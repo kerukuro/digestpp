@@ -87,11 +87,16 @@ public:
 			[this](const unsigned char* data, size_t len) { transform(data, len); });
 	}
 
+	inline void set_key(const unsigned char* key, size_t key_len)
+	{
+		main.set_key(key, key_len);
+		for (size_t p = 0; p < P; p++)
+			leaf[p].set_key(key, key_len);
+	}
+
 	inline void set_key(const std::string& key)
 	{
-		main.set_key(key);
-		for (size_t p = 0; p < P; p++)
-			leaf[p].set_key(key);
+		set_key(reinterpret_cast<const unsigned char*>(key.data()), key.size());
 	}
 
 	inline void set_salt(const unsigned char* salt, size_t salt_len)
@@ -149,6 +154,7 @@ private:
 	{
 		if (512 != pos)
 			memset(&m[pos], 0, 512 - pos);
+		uint8_t buf[N / 8];
 		for (size_t i = 0; i < P; i++)
 		{
 			if (pos > i * sizeof(T) * 16)
@@ -158,10 +164,10 @@ private:
 				size_t len = pos < next ? pos - prev : sizeof(T) * 16;
 				leaf[i].update(&m[i * sizeof(T) * 16], len);
 			}
-			uint8_t buf[N / 8];
 			leaf[i].final(buf, N);
 			main.update(buf, sizeof(buf));
 		}
+		zero_memory(buf, sizeof(buf));
 	}
 
 	inline void transform(const unsigned char* data, size_t num_blks)

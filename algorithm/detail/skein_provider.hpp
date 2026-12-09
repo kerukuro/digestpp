@@ -212,9 +212,16 @@ public:
 		n = nonce;
 	}
 
+	inline void set_key(const unsigned char* key, size_t key_len)
+	{
+		zero_memory(k);
+		if (key_len)
+			k.assign(reinterpret_cast<const char*>(key), key_len);
+	}
+
 	inline void set_key(const std::string& key)
 	{
-		k = key;
+		set_key(reinterpret_cast<const unsigned char*>(key.data()), key.size());
 	}
 
 	inline void init()
@@ -318,11 +325,11 @@ private:
 	{
 		uint64_t keys[N / 64 + 1];
 		uint64_t tweaks[3];
+		uint64_t M[N / 64];
+		uint64_t G[N / 64];
 
 		for (uint64_t b = 0; b < num_blks; b++)
 		{
-			uint64_t M[N / 64];
-			uint64_t G[N / 64];
 			memcpy(M, mp + b * sizeof(M), sizeof(M));
 			memcpy(keys, H.data(), sizeof(uint64_t) * N / 64);
 			memcpy(tweaks, tweak.data(), sizeof(uint64_t) * 2);
@@ -356,6 +363,10 @@ private:
 			for (int i = 0; i < N / 64; i++)
 				H[i] = G[i] ^ M[i];
 		}
+		zero_memory(keys, sizeof(keys));
+		zero_memory(tweaks, sizeof(tweaks));
+		zero_memory(M, sizeof(M));
+		zero_memory(G, sizeof(G));
 	}
 
 	inline void inject_parameter(const std::string& p, uint64_t code)

@@ -54,10 +54,7 @@ public:
 	 */
 	inline hasher<T, mixin::skein_mixin>& set_key(const std::string& key)
 	{
-		auto& skein = static_cast<hasher<T, mixin::skein_mixin>&>(*this);
-		skein.provider.set_key(key);
-		skein.provider.init();
-		return skein;
+		return set_key(key.data(), key.size());
 	}
 
 	/**
@@ -70,7 +67,10 @@ public:
 	template<typename C, typename std::enable_if<detail::is_byte<C>::value>::type* = nullptr>
 	inline hasher<T, mixin::skein_mixin>& set_key(const C* key, size_t key_len)
 	{
-		return set_key(std::string(reinterpret_cast<const char*>(key), key_len));
+		auto& skein = static_cast<hasher<T, mixin::skein_mixin>&>(*this);
+		skein.provider.set_key(reinterpret_cast<const unsigned char*>(key), key_len);
+		skein.provider.init();
+		return skein;
 	}
 
 	/**

@@ -22,9 +22,9 @@ namespace sha3_functions
 	template<int R>
 	static inline void transform(uint64_t* A)
 	{
+		uint64_t C[5], D[5];
 		for (int round = 24 - R; round < 24; round++)
 		{
-			uint64_t C[5], D[5];
 			C[0] = A[0 * 5 + 0] ^ A[1 * 5 + 0] ^ A[2 * 5 + 0] ^ A[3 * 5 + 0] ^ A[4 * 5 + 0];
 			C[1] = A[0 * 5 + 1] ^ A[1 * 5 + 1] ^ A[2 * 5 + 1] ^ A[3 * 5 + 1] ^ A[4 * 5 + 1];
 			C[2] = A[0 * 5 + 2] ^ A[1 * 5 + 2] ^ A[2 * 5 + 2] ^ A[3 * 5 + 2] ^ A[4 * 5 + 2];
@@ -99,6 +99,8 @@ namespace sha3_functions
 
 			A[0] ^= sha3_constants<void>::RC[round];
 		}
+		zero_memory(C, sizeof(C));
+		zero_memory(D, sizeof(D));
 	}
 
 	template<int R>

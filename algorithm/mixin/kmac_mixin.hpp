@@ -27,10 +27,7 @@ public:
 	 */
 	inline hasher<T, mixin::kmac_mixin>& set_key(const std::string& key)
 	{
-		auto& kmac = static_cast<hasher<T, mixin::kmac_mixin>&>(*this);
-		kmac.provider.set_key(key);
-		kmac.provider.init();
-		return kmac;
+		return set_key(key.data(), key.size());
 	}
 
 	/**
@@ -43,7 +40,10 @@ public:
 	template<typename C, typename std::enable_if<detail::is_byte<C>::value>::type* = nullptr>
 	inline hasher<T, mixin::kmac_mixin>& set_key(const C* key, size_t key_len)
 	{
-		return set_key(std::string(reinterpret_cast<const char*>(key), key_len));
+		auto& kmac = static_cast<hasher<T, mixin::kmac_mixin>&>(*this);
+		kmac.provider.set_key(reinterpret_cast<const unsigned char*>(key), key_len);
+		kmac.provider.init();
+		return kmac;
 	}
 
 	/**

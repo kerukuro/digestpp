@@ -203,12 +203,19 @@ public:
 			[this](const unsigned char* data, size_t len) { transform(data, len, false); });
 	}
 
-	inline void set_key(const std::string& key)
+	inline void set_key(const unsigned char* key, size_t key_len)
 	{
-		if (key.length() > N / 8)
+		if (key_len > N / 8)
 			throw std::runtime_error("invalid key length");
 
-		k = key;
+		zero_memory(k);
+		if (key_len)
+			k.assign(reinterpret_cast<const char*>(key), key_len);
+	}
+
+	inline void set_key(const std::string& key)
+	{
+		set_key(reinterpret_cast<const unsigned char*>(key.data()), key.size());
 	}
 
 	inline void set_salt(const unsigned char* salt, size_t salt_len)
@@ -315,13 +322,15 @@ private:
 		if (k.length() != N / 4)
 			memset(key + k.length(), 0, N / 4 - k.length());
 		update(key, sizeof(key));
+		zero_memory(key, sizeof(key));
 	}
 
 	inline void transform(const unsigned char* data, size_t num_blks, bool padding)
 	{
+		T M[16];
+		T v[16];
 		for (size_t blk = 0; blk < num_blks; blk++)
 		{
-			T M[16];
 			memcpy(M, data + blk * sizeof(M), sizeof(M));
 			uint64_t totalbytes = total / 8 + (padding ? 0 : (blk + 1) * N) / 4;
 			T t0 = static_cast<T>(totalbytes);
@@ -334,7 +343,6 @@ private:
 				f1 = fanout && (nodeoffset == fanout - 1 || nodedepth) ? static_cast<T>(-1) : 0;
 			}
 
-			T v[16];
 			memcpy(v, H.data(), sizeof(T) * 8);
 			v[8 + 0] = blake2_functions::IV<T>(0);
 			v[8 + 1] = blake2_functions::IV<T>(1);
@@ -370,7 +378,8 @@ private:
 			H[3] = H[3] ^ v[3] ^ v[3 + 8];
 			H[3 + 4] = H[3 + 4] ^ v[3 + 4] ^ v[3 + 8 + 4];
 		}
-
+		zero_memory(M, sizeof(M));
+		zero_memory(v, sizeof(v));
 	}
 
     friend class blake2p_provider<T, type, HS>;

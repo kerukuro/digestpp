@@ -5,8 +5,10 @@ This code is written by kerukuro and released into public domain.
 #ifndef DIGESTPP_DETAIL_FUNCTIONS_HPP
 #define DIGESTPP_DETAIL_FUNCTIONS_HPP
 
+#include <array>
 #include <cstdint>
 #include <cstring>
+#include <string>
 
 namespace digestpp
 {
@@ -110,12 +112,25 @@ inline void zero_memory(std::array<T, N>& ar)
 	zero_memory(ar.data(), ar.size() * sizeof(T));
 }
 
-// Clear memory occupied by std::string
+// Clear memory occupied by std::string (entire capacity)
 inline void zero_memory(std::string& s)
 {
-	if (!s.empty())
+	if (s.capacity())
+	{
+		s.resize(s.capacity(), '\0');
 		zero_memory(&s[0], s.size());
+	}
+	s.clear();
 }
+
+// RAII guard to zero a buffer on scope exit.
+struct scoped_zero
+{
+	scoped_zero(void* p, size_t n) : ptr(p), len(n) {}
+	~scoped_zero() { zero_memory(ptr, len); }
+	void* ptr;
+	size_t len;
+};
 
 
 } // namespace detail

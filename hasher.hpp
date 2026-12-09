@@ -15,6 +15,7 @@ This code is written by kerukuro and released into public domain.
 #include <iomanip>
 #include <cstdint>
 
+#include "detail/functions.hpp"
 #include "detail/traits.hpp"
 #include "detail/stream_width_fixer.hpp"
 #include "algorithm/mixin/null_mixin.hpp"
@@ -153,6 +154,7 @@ class hasher : public Mixin<HashProvider>
 	{
 		const int tmp_buffer_size = 65536;
 		unsigned char buffer[tmp_buffer_size];
+		detail::scoped_zero guard(buffer, sizeof(buffer));
 		while (istr.read(reinterpret_cast<T*>(buffer), sizeof(buffer)))
 		{
 			provider.update(buffer, sizeof(buffer));
@@ -274,6 +276,7 @@ class hasher : public Mixin<HashProvider>
 		if (!len)
 			return;
 		std::vector<unsigned char> hash(len);
+		detail::scoped_zero guard(hash.data(), hash.size());
 		provider.squeeze(&hash[0], len);
 		std::copy(hash.begin(), hash.end(), it);
 	}
@@ -354,6 +357,7 @@ class hasher : public Mixin<HashProvider>
 	{
 		HashProvider copy(provider);
 		std::vector<unsigned char> hash(provider.hash_size() / 8);
+		detail::scoped_zero guard(hash.data(), hash.size());
 		copy.final(&hash[0]);
 		std::copy(hash.begin(), hash.end(), it);
 	}

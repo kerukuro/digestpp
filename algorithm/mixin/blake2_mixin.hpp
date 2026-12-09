@@ -96,10 +96,7 @@ public:
 	 */
 	inline hasher<T, mixin::blake2_mixin>& set_key(const std::string& key)
 	{
-		auto& blake = static_cast<hasher<T, mixin::blake2_mixin>&>(*this);
-		blake.provider.set_key(key);
-		blake.provider.init();
-		return blake;
+		return set_key(key.data(), key.size());
 	}
 
 	/**
@@ -115,7 +112,10 @@ public:
 	template<typename C, typename std::enable_if<detail::is_byte<C>::value>::type* = nullptr>
 	inline hasher<T, mixin::blake2_mixin>& set_key(const C* key, size_t key_len)
 	{
-		return set_key(std::string(reinterpret_cast<const char*>(key), key_len));
+		auto& blake = static_cast<hasher<T, mixin::blake2_mixin>&>(*this);
+		blake.provider.set_key(reinterpret_cast<const unsigned char*>(key), key_len);
+		blake.provider.init();
+		return blake;
 	}
 };
 
