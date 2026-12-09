@@ -92,13 +92,14 @@ namespace streebog_functions
 	{
 		uint64_t m64[8];
 		memcpy(m64, m, 64);
-		bool carry = false, overflow = false;
+		uint64_t carry = 0;
 		for (int i = 0; i < 8; i++)
 		{
 			uint64_t t = h[i] + m64[i];
-			overflow = t < h[i] || t < m64[i];
-			h[i] = t + carry;
-			carry = overflow;
+			bool overflow = t < h[i];
+			uint64_t sum = t + carry;
+			carry = (overflow || sum < t) ? 1 : 0;
+			h[i] = sum;
 		}
 	}
 
