@@ -760,6 +760,24 @@ int basic_self_test()
 #endif
 	}
 
+	// Verify KMAC unkeyed / reset(true) / set_key(empty) equivalence (F-13)
+	{
+		std::string kmac128_unkeyed = digestpp::kmac128(256).absorb(ts).hexdigest();
+		digestpp::kmac128 k128(256);
+		k128.set_key("secret-key");
+		k128.reset(true);
+		errors += !compare("KMAC128 reset(true)", k128.absorb(ts).hexdigest(), kmac128_unkeyed);
+		k128.set_key("secret-key");
+		k128.set_key(static_cast<const unsigned char*>(nullptr), 0);
+		errors += !compare("KMAC128 clear key", k128.absorb(ts).hexdigest(), kmac128_unkeyed);
+
+		std::string kmac256_unkeyed = digestpp::kmac256(256).absorb(ts).hexdigest();
+		digestpp::kmac256 k256(256);
+		k256.set_key("secret-key");
+		k256.reset(true);
+		errors += !compare("KMAC256 reset(true)", k256.absorb(ts).hexdigest(), kmac256_unkeyed);
+	}
+
 	std::cout << "Self-test completed with " << errors << " errors." << std::endl;
 	return errors;
 }

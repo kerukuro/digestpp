@@ -59,7 +59,6 @@ public:
 	{
 		static_assert(B == 128 || B == 256, "KMAC only supports 128 and 256 bits");
 		validate_hash_size(hashsize, SIZE_MAX);
-		set_key(nullptr, 0);
 	}
 
 	template<bool xof=XOF, size_t hss=HS, typename std::enable_if<!xof && hss != 0>::type* = nullptr>
@@ -67,14 +66,12 @@ public:
 	{
 		static_assert(B == 128 || B == 256, "KMAC only supports 128 and 256 bits");
 		static_assert(hss % 8 == 0);
-		set_key(nullptr, 0);
 	}
 
 	template<bool xof=XOF, typename std::enable_if<xof>::type* = nullptr>
 	kmac_provider() : hs(0)
 	{
 		static_assert(B == 128 || B == 256, "KMAC only supports 128 and 256 bits");
-		set_key(nullptr, 0);
 	}
 
 	~kmac_provider()
@@ -84,6 +81,12 @@ public:
 
 	inline void set_key(const unsigned char* key, size_t key_len)
 	{
+		if (!key_len)
+		{
+			zero_memory(K);
+			K.clear();
+			return;
+		}
 		kmac_functions::bytepad<B>(key, key_len, K);
 	}
 
@@ -102,7 +105,18 @@ public:
 		squeezing = false;
 		shake.set_function_name("KMAC");
 		shake.init();
-		update(reinterpret_cast<const unsigned char*>(K.data()), K.length());
+		if (K.empty())
+		{
+			const size_t pad = B == 128 ? 168 : 136;
+			unsigned char empty_key[pad] = {};
+			size_t len = shake_functions::left_encode(pad, empty_key);
+			shake_functions::left_encode(0, empty_key + len);
+			update(empty_key, pad);
+		}
+		else
+		{
+			update(reinterpret_cast<const unsigned char*>(K.data()), K.length());
+		}
 	}
 
 	inline void update(const unsigned char* data, size_t len)
@@ -134,7 +148,7 @@ public:
 	{
 		shake.clear();
 		zero_memory(K);
-		set_key(nullptr, 0);
+		K.clear();
 	}
 
 	inline size_t hash_size() const
