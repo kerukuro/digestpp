@@ -223,7 +223,10 @@ public:
 		if (salt_len && salt_len != N / 32)
 			throw std::runtime_error("invalid salt length");
 
-		memcpy(&s[0], salt, salt_len);
+		if (salt_len)
+			memcpy(&s[0], salt, salt_len);
+		else
+			zero_memory(s);
 	}
 
 	inline void set_personalization(const unsigned char* personalization, size_t personalization_len)
@@ -231,7 +234,10 @@ public:
 		if (personalization_len && personalization_len != N / 32)
 			throw std::runtime_error("invalid personalization length");
 
-		memcpy(&p[0], personalization, personalization_len);
+		if (personalization_len)
+			memcpy(&p[0], personalization, personalization_len);
+		else
+			zero_memory(p);
 	}
 
 	inline void set_blake2p_params(uint8_t fo, uint8_t nd, uint8_t no)

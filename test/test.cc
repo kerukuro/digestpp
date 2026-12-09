@@ -700,6 +700,37 @@ int basic_self_test()
 		errors += !compare("static BLAKE2SP/256 reset(true)", ssp.absorb(ts).hexdigest(), ssp_unkeyed);
 	}
 
+	// Verify parameter clearing on ascon_cxof::reset(true) and blake2 set_salt/set_personalization (F-08)
+	{
+		digestpp::ascon_cxof cxof;
+		std::string uncustomized = digestpp::ascon_cxof().absorb(ts).hexsqueeze(64);
+		cxof.set_customization("domain-sep");
+		std::string customized = cxof.absorb(ts).hexsqueeze(64);
+		if (customized == uncustomized)
+		{
+			std::cerr << "ASCON-CXOF error: customization had no effect" << std::endl;
+			errors++;
+		}
+		cxof.reset(true);
+		errors += !compare("ASCON-CXOF reset(true)", cxof.absorb(ts).hexsqueeze(64), uncustomized);
+
+		std::string b2b_plain = digestpp::blake2b(256).absorb(ts).hexdigest();
+		digestpp::blake2b b2b(256);
+		b2b.set_salt("0123456789abcdef");
+		b2b.set_personalization("fedcba9876543210");
+		b2b.set_salt("", 0);
+		b2b.set_personalization(static_cast<const unsigned char*>(nullptr), 0);
+		errors += !compare("BLAKE2B clear salt/personalization", b2b.absorb(ts).hexdigest(), b2b_plain);
+
+		std::string b2s_plain = digestpp::blake2s(256).absorb(ts).hexdigest();
+		digestpp::blake2s b2s(256);
+		b2s.set_salt("01234567");
+		b2s.set_personalization("76543210");
+		b2s.set_salt(std::string());
+		b2s.set_personalization(std::string());
+		errors += !compare("BLAKE2S clear salt/personalization", b2s.absorb(ts).hexdigest(), b2s_plain);
+	}
+
 	std::cout << "Self-test completed with " << errors << " errors." << std::endl;
 	return errors;
 }

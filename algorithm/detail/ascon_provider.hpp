@@ -135,6 +135,8 @@ public:
 	{
 		zero_memory(H);
 		zero_memory(m);
+		zero_memory(Z);
+		Z.clear();
 	}
 
 	inline size_t hash_size() const { return 256; }
