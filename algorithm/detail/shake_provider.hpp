@@ -117,6 +117,8 @@ public:
 
 	inline void update(const unsigned char* data, size_t len)
 	{
+		if (squeezing)
+			throw std::runtime_error("cannot absorb after squeeze");
 		detail::absorb_bytes(data, len, rate / 8, rate / 8, m.data(), pos, total,
 			[this](const unsigned char* data, size_t len) { sha3_functions::transform<R>(data, len, A.data(), rate); });
 	}

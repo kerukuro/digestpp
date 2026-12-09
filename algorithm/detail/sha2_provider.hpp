@@ -100,7 +100,7 @@ public:
 		: hs(O)
 	{
 		static_assert((sizeof(t) == 4 && (o == 224 || o == 256))
-				|| (sizeof(t) == 8 && o > 0 && o <= 512 && o % 8 == 0));
+				|| (sizeof(t) == 8 && o > 0 && o <= 512 && o % 8 == 0), "invalid hash size");
 	}
 
 	template<typename t=T, size_t o=O, typename std::enable_if<sizeof(t) == 8 && !o>::type* = nullptr>

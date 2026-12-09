@@ -86,7 +86,7 @@ namespace blake2_functions
 			H[0] ^= 0x0000000001010000ULL;
 	}
 
-	inline void initX(std::array<uint32_t, 8>& H, size_t hs, size_t processed, size_t xoffset, uint32_t rhs)
+	inline void initX(std::array<uint32_t, 8>& H, size_t hs, size_t processed, uint32_t xoffset, uint32_t rhs)
 	{
 		memcpy(&H[0], blake2s_constants<void>::IV, 32);
 		H[0] ^= (rhs == std::numeric_limits<uint32_t>::max() ? static_cast<size_t>(32) : std::min(hs - processed, static_cast<size_t>(32)));
@@ -96,12 +96,12 @@ namespace blake2_functions
 		H[3] ^= static_cast<uint16_t>(rhs);
 	}
 
-	inline void initX(std::array<uint64_t, 8>& H, size_t hs, size_t processed, size_t xoffset, uint64_t rhs)
+	inline void initX(std::array<uint64_t, 8>& H, size_t hs, size_t processed, uint32_t xoffset, uint64_t rhs)
 	{
 		memcpy(&H[0], blake2b_constants<void>::IV, 64);
 		H[0] ^= (rhs == std::numeric_limits<uint64_t>::max() ? static_cast<size_t>(64) : std::min(hs - processed, static_cast<size_t>(64)));
 		H[0] ^= 0x0000004000000000ULL;
-		H[1] ^= xoffset;
+		H[1] ^= static_cast<uint64_t>(xoffset);
 		H[1] ^= rhs << 32;
 		H[2] ^= 0x0000000000004000ULL;
 	}
@@ -126,7 +126,7 @@ public:
 		if (type == blake2_type::hash)
 			detail::validate_hash_size(hashsize, N);
 		else if (type == blake2_type::x_hash)
-			detail::validate_hash_size(hashsize, N * sizeof(T) * 4 - 16);
+			detail::validate_hash_size(hashsize, x_hash_max_bits);
 
 		zero_memory(s);
 		zero_memory(p);
@@ -141,8 +141,8 @@ public:
 	{
 		static_assert(sizeof(T) == 8 || sizeof(T) == 4, "Invalid T size");
 
-		const size_t limit = type == blake2_type::hash ? N : type == blake2_type::x_hash ? N * sizeof(T) * 4 - 16 : SIZE_MAX;
-		static_assert(hss <= limit && hss > 0 && hss % 8 == 0);
+		const size_t limit = type == blake2_type::hash ? N : type == blake2_type::x_hash ? x_hash_max_bits : SIZE_MAX;
+		static_assert(hss <= limit && hss > 0 && hss % 8 == 0, "invalid hash size");
 
 		zero_memory(s);
 		zero_memory(p);
@@ -199,6 +199,8 @@ public:
 
 	inline void update(const unsigned char* data, size_t len)
 	{
+		if (squeezing)
+			throw std::runtime_error("cannot absorb after squeeze");
 		detail::absorb_bytes(data, len, N / 4, N / 4 + 1, m.data(), pos, total,
 			[this](const unsigned char* data, size_t len) { transform(data, len, false); });
 	}
@@ -273,7 +275,9 @@ public:
 		}
 		while (processed < hs)
 		{
-			blake2_functions::initX(H, hs, processed, xoffset++, type == blake2_type::xof ? static_cast<T>(-1) : static_cast<T>(hs));
+			if (xoffset > 0xFFFFFFFFULL)
+				throw std::runtime_error("maximum XOF output length exceeded");
+			blake2_functions::initX(H, hs, processed, static_cast<uint32_t>(xoffset++), type == blake2_type::xof ? static_cast<T>(-1) : static_cast<T>(hs));
 			H[4] ^= s[0];
 			H[5] ^= s[1];
 			H[6] ^= p[0];
@@ -391,6 +395,9 @@ private:
     friend class blake2p_provider<T, type, HS>;
 
 	constexpr static size_t N = sizeof(T) == 8 ? 512 : 256;
+	constexpr static size_t x_hash_max_bits = sizeof(T) == 8
+		? (sizeof(size_t) >= 8 ? static_cast<size_t>(0xFFFFFFFEULL * 8ULL) : SIZE_MAX)
+		: static_cast<size_t>(0xFFFEU * 8U);
 	std::array<T, 8> H;
 	std::array<T, 2> s;
 	std::array<T, 2> p;
@@ -399,7 +406,7 @@ private:
 	size_t pos;
 	uint64_t total;
 	size_t hs;
-	size_t xoffset;
+	uint64_t xoffset;
 	bool squeezing;
 	uint8_t fanout;
 	uint8_t nodedepth;

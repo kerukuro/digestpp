@@ -191,10 +191,10 @@ public:
 	}
 
 	template<size_t hss=HS, typename std::enable_if<hss != 0>::type* = nullptr>
-	skein_provider(size_t hashsize = N)
+	skein_provider()
 		: hs(hss)
 	{
-		static_assert(hss > 0 && hss % 8 == 0);
+		static_assert(hss > 0 && hss % 8 == 0, "invalid hash size");
 	}
 
 	~skein_provider()
@@ -253,6 +253,8 @@ public:
 
 	inline void update(const unsigned char* data, size_t len)
 	{
+		if (squeezing)
+			throw std::runtime_error("cannot absorb after squeeze");
 		detail::absorb_bytes(data, len, N / 8, N / 8 + 1, m.data(), pos, total,
 			[this](const unsigned char* data, size_t len) { transform(data, len, N / 8); });
 	}

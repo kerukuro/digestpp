@@ -85,7 +85,7 @@ public:
 		: hs(hss)
 	{
 		static_assert(sizeof(T) == 4 || sizeof(T) == 8, "LSH only supports 4 and 8 bits word size");
-		static_assert(hss <= N && hss > 0 && hss % 8 == 0);
+		static_assert(hss <= N && hss > 0 && hss % 8 == 0, "invalid hash size");
 	}
 
 	~lsh_provider()

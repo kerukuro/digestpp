@@ -79,11 +79,15 @@ public:
 	template<ascon_type t=type, typename std::enable_if<t == ascon_type::cxof>::type* = nullptr>
 	inline void set_customization(const std::string& customization)
 	{
+		if (customization.length() > 256)
+			throw std::runtime_error("customization string length cannot exceed 256 bytes");
 		Z = customization;
 	}
 
 	inline void update(const unsigned char* data, size_t len)
 	{
+		if (squeezing)
+			throw std::runtime_error("cannot absorb after squeeze");
 		detail::absorb_bytes(data, len, 8, 8, m.data(), pos, total,
 			[this](const unsigned char* data, size_t len) { transform(data, len); });
 	}

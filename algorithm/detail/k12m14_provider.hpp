@@ -54,6 +54,8 @@ public:
 
 	inline void update(const unsigned char* data, size_t len)
 	{
+		if (squeezing)
+			throw std::runtime_error("cannot absorb after squeeze");
 		detail::absorb_bytes(data, len, m.size(), m.size() + 1, m.data(), pos, total,
 			[this](const unsigned char* data, size_t len) { transform(data, len, len * 8192); });
 	}

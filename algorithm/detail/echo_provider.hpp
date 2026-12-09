@@ -171,7 +171,7 @@ public:
 	echo_provider()
 		: hs(hss)
 	{
-		static_assert(hss <= 512 && hss > 0 && hss % 8 == 0);
+		static_assert(hss <= 512 && hss > 0 && hss % 8 == 0, "invalid hash size");
 		zero_memory(salt);
 	}
 

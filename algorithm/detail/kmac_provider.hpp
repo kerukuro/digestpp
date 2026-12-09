@@ -65,7 +65,7 @@ public:
 	kmac_provider() : hs(hss)
 	{
 		static_assert(B == 128 || B == 256, "KMAC only supports 128 and 256 bits");
-		static_assert(hss % 8 == 0);
+		static_assert(hss % 8 == 0, "invalid hash size");
 	}
 
 	template<bool xof=XOF, typename std::enable_if<xof>::type* = nullptr>
@@ -121,6 +121,8 @@ public:
 
 	inline void update(const unsigned char* data, size_t len)
 	{
+		if (squeezing)
+			throw std::runtime_error("cannot absorb after squeeze");
 		shake.update(data, len);
 	}
 

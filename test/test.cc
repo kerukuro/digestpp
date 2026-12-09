@@ -158,6 +158,33 @@ bool xof_test(const std::string& name, const std::string& ts)
 		}
 	}
 
+	// Verify absorb() after squeeze() throws on all XOFs, and reset() allows absorbing again (F-14)
+	{
+		XOF xof_after(xof3);
+		xof_after.hexsqueeze(16);
+		bool threw = false;
+		try
+		{
+			xof_after.absorb("more");
+		}
+		catch (const std::runtime_error&)
+		{
+			threw = true;
+		}
+		if (!threw)
+		{
+			std::cerr << name << " error: absorb() after squeeze() did not throw" << std::endl;
+			return false;
+		}
+		xof_after.reset();
+		xof_after.absorb(ts);
+		if (xof_after.hexsqueeze(32) != s1.substr(0, 64))
+		{
+			std::cerr << name << " error: absorb() after reset() produced wrong output" << std::endl;
+			return false;
+		}
+	}
+
 #ifdef VERY_SLOW_TEST
 	for (size_t l1 = 1; l1 < 1000; l1++)
 	{
@@ -344,7 +371,7 @@ int basic_self_test()
 	errors += !update_test("Skein512-XOF", digestpp::skein512_xof());
 	errors += !update_test("Skein1024-XOF", digestpp::skein1024_xof());
 	errors += !update_test("ESCH256_XOF", digestpp::esch256_xof());
-	errors += !update_test("ESCH384_XOF", digestpp::esch256_xof());
+	errors += !update_test("ESCH384_XOF", digestpp::esch384_xof());
 
 	std::string ts = "The quick brown fox jumps over the lazy dog";
 
@@ -893,6 +920,53 @@ int basic_self_test()
 			std::cerr << "SHA256 digest(cbuf, 16) did not throw" << std::endl;
 			errors++;
 		}
+	}
+
+	// Verify remaining F-14 fixes: Ascon-CXOF customization limit, BLAKE2X limits, static_size::skein ctor
+	{
+		// Ascon-CXOF128 allows up to 256 bytes, rejects > 256 bytes
+		digestpp::ascon_cxof cxof;
+		cxof.set_customization(std::string(256, 'a'));
+		bool cxof_threw = false;
+		try { cxof.set_customization(std::string(257, 'a')); }
+		catch (const std::runtime_error&) { cxof_threw = true; }
+		if (!cxof_threw)
+		{
+			std::cerr << "ASCON-CXOF error: customization > 256 bytes did not throw" << std::endl;
+			errors++;
+		}
+
+		// BLAKE2X fixed-length limits: BLAKE2Xs up to 65534 bytes (524272 bits), BLAKE2Xb > 2046 bytes allowed
+		{
+			digestpp::blake2xs b2xs_ok(600 * 8); // previously rejected at 510 bytes
+			std::string d = b2xs_ok.absorb("x").hexdigest();
+			if (d.size() != 600 * 2)
+			{
+				std::cerr << "BLAKE2XS 600-byte digest unexpected length" << std::endl;
+				errors++;
+			}
+			bool b2xs_threw = false;
+			try { digestpp::blake2xs b2xs_bad(65535 * 8); (void)b2xs_bad; }
+			catch (const std::runtime_error&) { b2xs_threw = true; }
+			if (!b2xs_threw)
+			{
+				std::cerr << "BLAKE2XS error: > 65534 bytes did not throw" << std::endl;
+				errors++;
+			}
+
+			digestpp::blake2xb b2xb_ok(3000 * 8); // previously rejected at 2046 bytes
+			std::string db = b2xb_ok.absorb("x").hexdigest();
+			if (db.size() != 3000 * 2)
+			{
+				std::cerr << "BLAKE2XB 3000-byte digest unexpected length" << std::endl;
+				errors++;
+			}
+		}
+
+		// static_size::skein* must not accept a runtime hashsize constructor argument
+		static_assert(!std::is_constructible<digestpp::static_size::skein256<256>, size_t>::value, "static_size::skein256 must not accept runtime size");
+		static_assert(!std::is_constructible<digestpp::static_size::skein512<512>, size_t>::value, "static_size::skein512 must not accept runtime size");
+		static_assert(!std::is_constructible<digestpp::static_size::skein1024<512>, size_t>::value, "static_size::skein1024 must not accept runtime size");
 	}
 
 	std::cout << "Self-test completed with " << errors << " errors." << std::endl;

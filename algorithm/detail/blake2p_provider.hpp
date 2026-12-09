@@ -33,7 +33,7 @@ public:
 		if (type == blake2_type::hash)
 			detail::validate_hash_size(hashsize, N);
 		else if (type == blake2_type::x_hash)
-			detail::validate_hash_size(hashsize, N * sizeof(T) * 4 - 16);
+			detail::validate_hash_size(hashsize, x_hash_max_bits);
 		
 		main.set_blake2p_params(P, 1, 0);
 
@@ -50,8 +50,8 @@ public:
 	{
 		static_assert(sizeof(T) == 8 || sizeof(T) == 4, "Invalid T size");
 
-		const size_t limit = type == blake2_type::hash ? N : type == blake2_type::x_hash ? N * sizeof(T) * 4 - 16 : SIZE_MAX;
-		static_assert(hss <= limit && hss > 0 && hss % 8 == 0);
+		const size_t limit = type == blake2_type::hash ? N : type == blake2_type::x_hash ? x_hash_max_bits : SIZE_MAX;
+		static_assert(hss <= limit && hss > 0 && hss % 8 == 0, "invalid hash size");
 
 		main.set_blake2p_params(P, 1, 0);
 
@@ -83,6 +83,8 @@ public:
 
 	inline void update(const unsigned char* data, size_t len)
 	{
+		if (squeezing)
+			throw std::runtime_error("cannot absorb after squeeze");
 		detail::absorb_bytes(data, len, m.size(), m.size(), m.data(), pos, total,
 			[this](const unsigned char* data, size_t len) { transform(data, len); });
 	}
@@ -186,6 +188,9 @@ private:
 
 	constexpr static size_t N = sizeof(T) == 8 ? 512 : 256;
 	constexpr static size_t P = sizeof(T) == 8 ? 4 : 8;
+	constexpr static size_t x_hash_max_bits = sizeof(T) == 8
+		? (sizeof(size_t) >= 8 ? static_cast<size_t>(0xFFFFFFFEULL * 8ULL) : SIZE_MAX)
+		: static_cast<size_t>(0xFFFEU * 8U);
 	blake2_provider<T, type, HS> main;
 	std::array<blake2_provider<T, type, HS>, P> leaf;
 	std::array<unsigned char, 512> m;

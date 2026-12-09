@@ -162,7 +162,7 @@ public:
 	blake_provider()
 		: hs(hss)
 	{
-		static_assert(hss == 224 || hss == 256 || hss == 384 || hss == 512);
+		static_assert(hss == 224 || hss == 256 || hss == 384 || hss == 512, "invalid hash size");
 		zero_memory(u.H512);
 	}
 

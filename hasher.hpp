@@ -64,7 +64,8 @@ class hasher : public Mixin<HashProvider>
 	 * \param[in] hashsize Desired output digest size (in bits).
 	 * \throw std::runtime_error if the requested output size is not supported by the algorithm.
 	 */
-	template<typename H=HashProvider, typename std::enable_if<!detail::is_xof<H>::value>::type* = nullptr>
+	template<typename H=HashProvider,
+		typename std::enable_if<!detail::is_xof<H>::value && std::is_constructible<H, size_t>::value>::type* = nullptr>
 	hasher(size_t hashsize) : provider(hashsize)
 	{
 		provider.init();

@@ -116,7 +116,7 @@ public:
 	kupyna_provider()
 		: hs(hss)
 	{
-		static_assert(hss == 256 || hss == 512);
+		static_assert(hss == 256 || hss == 512, "invalid hash size");
 	}
 
 	~kupyna_provider()
