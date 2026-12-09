@@ -86,9 +86,9 @@ public:
 			pos = 0;
 		}
 		memset(&m[0] + pos, 0, 56 - pos);
-		memcpy(&m[0] + (64 - 8), &total, 64 / 8);
+		store_le<uint64_t>(&m[0] + (64 - 8), total);
 		transform(&m[0], 1);
-		memcpy(hash, H.data(), 16);
+		store_le_bytes(hash, H.data(), 0, 16);
 	}
 
 	inline void clear()
@@ -105,7 +105,7 @@ private:
 		for (uint64_t blk = 0; blk < num_blks; blk++)
 		{
 			uint32_t M[16];
-			memcpy(M, data + blk * sizeof(M), sizeof(M));
+			load_le_block(M, data + blk * sizeof(M), 16);
 			uint32_t a = H[0];
 			uint32_t b = H[1];
 			uint32_t c = H[2];

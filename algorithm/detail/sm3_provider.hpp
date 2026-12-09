@@ -89,12 +89,9 @@ public:
 			pos = 0;
 		}
 		memset(&m[pos], 0, 56 - pos);
-		uint64_t mlen = byteswap(total);
-		memcpy(&m[64 - 8], &mlen, 64 / 8);
+		store_be<uint64_t>(&m[64 - 8], total);
 		transform(m.data(), 1);
-		for (int i = 0; i < 8; i++)
-			H[i] = byteswap(H[i]);
-		memcpy(hash, H.data(), 32);
+		store_be_bytes(hash, H.data(), 0, 32);
 	}
 
 	inline void clear()
@@ -112,7 +109,7 @@ private:
 		{
 			uint32_t M[16];
 			for (uint32_t i = 0; i < 64 / 4; i++)
-				M[i] = byteswap(load_unaligned<uint32_t>(data + (blk * 16 + i) * sizeof(uint32_t)));
+				M[i] = load_be<uint32_t>(data + (blk * 16 + i) * sizeof(uint32_t));
 
 			uint32_t W[68];
 			uint32_t W2[64];

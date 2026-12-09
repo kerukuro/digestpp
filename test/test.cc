@@ -1006,6 +1006,121 @@ int basic_self_test()
 			digestpp::skein512(256).hexdigest());
 	}
 
+	// Verify endianness detection macro and byte-order helpers
+	{
+		uint32_t probe = 0x01020304u;
+		unsigned char probe_bytes[4];
+		std::memcpy(probe_bytes, &probe, sizeof(probe));
+		bool runtime_be = (probe_bytes[0] == 0x01u);
+		if (runtime_be != (DIGESTPP_BIG_ENDIAN != 0))
+		{
+			std::cerr << "DIGESTPP_BIG_ENDIAN mismatch with runtime byte order!" << std::endl;
+			errors++;
+		}
+
+		// Unaligned load_le / load_be / store_le / store_be for 16, 32, 64-bit
+		unsigned char raw[16] = {
+			0xff, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07,
+			0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f
+		};
+		if (digestpp::detail::load_le<uint16_t>(raw + 1) != 0x0201u ||
+			digestpp::detail::load_be<uint16_t>(raw + 1) != 0x0102u ||
+			digestpp::detail::load_le<uint32_t>(raw + 1) != 0x04030201u ||
+			digestpp::detail::load_be<uint32_t>(raw + 1) != 0x01020304u ||
+			digestpp::detail::load_le<uint64_t>(raw + 3) != 0x0a09080706050403ull ||
+			digestpp::detail::load_be<uint64_t>(raw + 3) != 0x030405060708090aull)
+		{
+			std::cerr << "load_le/load_be unaligned test failed" << std::endl;
+			errors++;
+		}
+
+		unsigned char tmp[16];
+		std::memset(tmp, 0, sizeof(tmp));
+		digestpp::detail::store_le<uint16_t>(tmp + 1, 0x0201u);
+		digestpp::detail::store_be<uint16_t>(tmp + 3, 0x0304u);
+		digestpp::detail::store_le<uint32_t>(tmp + 5, 0x08070605u);
+		digestpp::detail::store_be<uint64_t>(tmp + 7, 0x0708090a0b0c0d0eull);
+		if (tmp[1] != 0x01 || tmp[2] != 0x02 || tmp[3] != 0x03 || tmp[4] != 0x04 ||
+			tmp[5] != 0x05 || tmp[6] != 0x06 || tmp[7] != 0x07 || tmp[14] != 0x0e)
+		{
+			std::cerr << "store_le/store_be unaligned test failed" << std::endl;
+			errors++;
+		}
+
+		uint32_t blk32[3];
+		digestpp::detail::load_le_block(blk32, raw + 1, 3);
+		if (blk32[0] != 0x04030201u || blk32[1] != 0x08070605u || blk32[2] != 0x0c0b0a09u)
+		{
+			std::cerr << "load_le_block<uint32_t> test failed" << std::endl;
+			errors++;
+		}
+
+		// Exhaustive slice tests for store_le_bytes and store_be_bytes (uint32_t & uint64_t)
+		const uint32_t w32[4] = { 0x01020304u, 0x11121314u, 0x21222324u, 0x31323334u };
+		const unsigned char exp_le32[16] = {
+			0x04, 0x03, 0x02, 0x01, 0x14, 0x13, 0x12, 0x11,
+			0x24, 0x23, 0x22, 0x21, 0x34, 0x33, 0x32, 0x31
+		};
+		const unsigned char exp_be32[16] = {
+			0x01, 0x02, 0x03, 0x04, 0x11, 0x12, 0x13, 0x14,
+			0x21, 0x22, 0x23, 0x24, 0x31, 0x32, 0x33, 0x34
+		};
+		for (size_t off = 0; off <= 16; ++off)
+		{
+			for (size_t len = 0; len <= 16 - off; ++len)
+			{
+				unsigned char out[18];
+				std::memset(out, 0xaa, sizeof(out));
+				digestpp::detail::store_le_bytes(out + 1, w32, off, len);
+				if (out[0] != 0xaa || out[len + 1] != 0xaa || (len && std::memcmp(out + 1, exp_le32 + off, len) != 0))
+				{
+					std::cerr << "store_le_bytes<uint32_t> failed at off=" << off << " len=" << len << std::endl;
+					errors++;
+				}
+				std::memset(out, 0x55, sizeof(out));
+				digestpp::detail::store_be_bytes(out + 1, w32, off, len);
+				if (out[0] != 0x55 || out[len + 1] != 0x55 || (len && std::memcmp(out + 1, exp_be32 + off, len) != 0))
+				{
+					std::cerr << "store_be_bytes<uint32_t> failed at off=" << off << " len=" << len << std::endl;
+					errors++;
+				}
+			}
+		}
+
+		const uint64_t w64[3] = { 0x0102030405060708ull, 0x1112131415161718ull, 0x2122232425262728ull };
+		const unsigned char exp_le64[24] = {
+			0x08, 0x07, 0x06, 0x05, 0x04, 0x03, 0x02, 0x01,
+			0x18, 0x17, 0x16, 0x15, 0x14, 0x13, 0x12, 0x11,
+			0x28, 0x27, 0x26, 0x25, 0x24, 0x23, 0x22, 0x21
+		};
+		const unsigned char exp_be64[24] = {
+			0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08,
+			0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18,
+			0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28
+		};
+		for (size_t off = 0; off <= 24; ++off)
+		{
+			for (size_t len = 0; len <= 24 - off; ++len)
+			{
+				unsigned char out[26];
+				std::memset(out, 0xcc, sizeof(out));
+				digestpp::detail::store_le_bytes(out + 1, w64, off, len);
+				if (out[0] != 0xcc || out[len + 1] != 0xcc || (len && std::memcmp(out + 1, exp_le64 + off, len) != 0))
+				{
+					std::cerr << "store_le_bytes<uint64_t> failed at off=" << off << " len=" << len << std::endl;
+					errors++;
+				}
+				std::memset(out, 0x33, sizeof(out));
+				digestpp::detail::store_be_bytes(out + 1, w64, off, len);
+				if (out[0] != 0x33 || out[len + 1] != 0x33 || (len && std::memcmp(out + 1, exp_be64 + off, len) != 0))
+				{
+					std::cerr << "store_be_bytes<uint64_t> failed at off=" << off << " len=" << len << std::endl;
+					errors++;
+				}
+			}
+		}
+	}
+
 	std::cout << "Self-test completed with " << errors << " errors." << std::endl;
 	return errors;
 }

@@ -62,7 +62,6 @@ public:
 	inline void final(unsigned char* hash)
 	{
 		total += pos * 8;
-		uint64_t mlen = byteswap(total);
 		m[pos++] = 0x80;
 		if (pos > 32)
 		{
@@ -72,9 +71,9 @@ public:
 			pos = 0;
 		}
 		memset(&m[pos], 0, 56 - pos);
-		memcpy(&m[64 - 8], &mlen, 64 / 8);
+		store_be<uint64_t>(&m[64 - 8], total);
 		transform(m.data(), 1);
-		memcpy(hash, h.data(), hash_size() / 8);
+		store_le_bytes(hash, h.data(), 0, hash_size() / 8);
 	}
 
 	inline void clear()
@@ -93,7 +92,7 @@ private:
 			uint64_t K[8], state[8], M[8];
 
 			memcpy(K, h.data(), sizeof(K));
-			memcpy(M, mp, sizeof(M));
+			load_le_block(M, mp, 8);
 			for (int i = 0; i < 8; ++i)
 				state[i] = h[i] ^ M[i];
 

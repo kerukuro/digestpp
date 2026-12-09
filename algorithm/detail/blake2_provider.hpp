@@ -226,7 +226,7 @@ public:
 			throw std::runtime_error("invalid salt length");
 
 		if (salt_len)
-			memcpy(&s[0], salt, salt_len);
+			load_le_block(s.data(), salt, 2);
 		else
 			zero_memory(s);
 	}
@@ -237,7 +237,7 @@ public:
 			throw std::runtime_error("invalid personalization length");
 
 		if (personalization_len)
-			memcpy(&p[0], personalization, personalization_len);
+			load_le_block(p.data(), personalization, 2);
 		else
 			zero_memory(p);
 	}
@@ -263,13 +263,13 @@ public:
 			if (N / 4 != pos)
 				memset(&m[pos], 0, N / 4 - pos);
 			transform(m.data(), 1, true);
-			memcpy(&m[0], H.data(), N / 8);
+			store_le_bytes(m.data(), H.data(), 0, N / 8);
 			pos = N / 8;
 		}
 		else if (pos < N / 8)
 		{
 			size_t to_copy = std::min(hs, N / 8 - pos);
-			memcpy(hash, reinterpret_cast<unsigned char*>(H.data()) + pos, to_copy);
+			store_le_bytes(hash, H.data(), pos, to_copy);
 			processed += to_copy;
 			pos += to_copy;
 		}
@@ -286,7 +286,7 @@ public:
 			memset(&m[N / 8], 0, m.size() - N / 8);
 			transform(m.data(), 1, true);
 			pos = std::min(hs - processed, N / 8);
-			memcpy(hash + processed, H.data(), pos);
+			store_le_bytes(hash + processed, H.data(), 0, pos);
 			processed += pos;
 		}
 	}
@@ -300,7 +300,7 @@ public:
 			if (N / 4 != pos)
 				memset(&m[pos], 0, N / 4 - pos);
 			transform(m.data(), 1, true);
-			memcpy(hash, H.data(), hss / 8);
+			store_le_bytes(hash, H.data(), 0, hss / 8);
 		}
 		else
 			squeeze(hash, hss / 8);
@@ -341,7 +341,7 @@ private:
 		T v[16];
 		for (size_t blk = 0; blk < num_blks; blk++)
 		{
-			memcpy(M, data + blk * sizeof(M), sizeof(M));
+			load_le_block(M, data + blk * sizeof(M), 16);
 			uint64_t totalbytes = total / 8 + (padding ? 0ULL : static_cast<uint64_t>(blk + 1) * (N / 4));
 			T t0 = static_cast<T>(totalbytes);
 			T t1 = N == 512 ? 0 : static_cast<T>(totalbytes >> 32);

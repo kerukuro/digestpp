@@ -151,13 +151,13 @@ public:
 			pos = 0;
 		}
 		memset(&m[pos], 0, limit - pos);
-		memcpy(&m[limit - 12], &total, sizeof(uint64_t));
+		store_le<uint64_t>(&m[limit - 12], total);
 		memset(&m[limit - 4], 0, 4);
 
 		transform(m.data(), 1);
 		outputTransform();
 
-		memcpy(hash, reinterpret_cast<const unsigned char*>(h.data()) + limit - hash_size() / 8, hash_size() / 8);
+		store_le_bytes(hash, h.data(), limit - hash_size() / 8, hash_size() / 8);
 	}
 
 	inline void clear()
@@ -184,7 +184,7 @@ private:
 		for (size_t blk = 0; blk < num_blks; blk++)
 		{
 			uint64_t M[16];
-			memcpy(M, mp + block_bytes() * blk, block_bytes());
+			load_le_block(M, mp + block_bytes() * blk, hs > 256 ? 16 : 8);
 			if (hs > 256)
 				kupyna_functions::transform<16>(&h[0], M);
 			else

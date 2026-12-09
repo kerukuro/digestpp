@@ -67,12 +67,14 @@ public:
 		if (type == ascon_type::cxof)
 		{
 			uint64_t Z0 = static_cast<uint64_t>(Z.length()) * 8;
-			update(reinterpret_cast<const unsigned char*>(&Z0), sizeof(Z0));
-			Z0 = 1ull;
+			unsigned char z0_buf[8];
+			store_le<uint64_t>(z0_buf, Z0);
+			update(z0_buf, sizeof(z0_buf));
 			if (!Z.empty())
 				update(reinterpret_cast<const unsigned char*>(Z.data()), Z.length());
 			size_t pad = Z.length() % 8;
-			update(reinterpret_cast<const unsigned char*>(&Z0), 8 - pad);
+			unsigned char pad_buf[8] = { 0x01 };
+			update(pad_buf, 8 - pad);
 		}
 	}
 
@@ -111,7 +113,7 @@ public:
 		else if (pos < r)
 		{
 			size_t to_copy = std::min(hs, r - pos);
-			memcpy(hash, reinterpret_cast<unsigned char*>(H.data()) + pos, to_copy);
+			store_le_bytes(hash, H.data(), pos, to_copy);
 			processed += to_copy;
 			pos += to_copy;
 		}
@@ -125,7 +127,7 @@ public:
 			if (processed)
 				transform(m.data(), 1);
 			pos = std::min(hs - processed, r);
-			memcpy(hash + processed, H.data(), pos);
+			store_le_bytes(hash + processed, H.data(), 0, pos);
 			processed += pos;
 		}
 	}
@@ -151,7 +153,7 @@ private:
 	{
 		for (size_t blk = 0; blk < num_blks; blk++)
 		{
-			H[0] ^= load_unaligned<uint64_t>(data + blk * sizeof(uint64_t));
+			H[0] ^= load_le<uint64_t>(data + blk * sizeof(uint64_t));
 
 			for (int i = 0; i < 12; i++)
 			{

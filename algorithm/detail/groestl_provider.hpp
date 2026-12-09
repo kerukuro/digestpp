@@ -155,15 +155,11 @@ public:
 		}
 		memset(&m[pos], 0, limit - 8 - pos);
 		total += (block_bytes() - pos) * 8;
-		uint64_t mlen = byteswap(total / 8 / block_bytes());
-		memcpy(&m[limit - 8], &mlen, 64 / 8);
+		store_be<uint64_t>(&m[limit - 8], total / 8 / block_bytes());
 		transform(m.data(), 1);
 		outputTransform();
 
-		const unsigned char* s = reinterpret_cast<const unsigned char*>(h.data());
-		for (size_t i = limit - hash_size() / 8, j = 0; i < limit; i++, j++) {
-			hash[j] = s[i];
-		}
+		store_le_bytes(hash, h.data(), limit - hash_size() / 8, hash_size() / 8);
 	}
 
 	inline void clear()
@@ -190,7 +186,7 @@ private:
 		for (size_t blk = 0; blk < num_blks; blk++)
 		{
 			uint64_t M[16];
-			memcpy(M, mp + block_bytes() * blk, block_bytes());
+			load_le_block(M, mp + block_bytes() * blk, hs > 256 ? 16 : 8);
 			if (hs > 256)
 				groestl_functions::transform<16>(&h[0], M);
 			else

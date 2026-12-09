@@ -35,7 +35,7 @@ namespace streebog_functions
 	static inline void lps_block(uint64_t* block)
 	{
 		unsigned char ch[64];
-		memcpy(ch, block, 64);
+		store_le_bytes(ch, block, 0, 64);
 
 		block[0] = lps<0>(ch);
 		block[1] = lps<1>(ch);
@@ -64,7 +64,7 @@ namespace streebog_functions
 		uint64_t tmp[8];
 		uint64_t m64[8];
 		memcpy(tmp, K, 64);
-		memcpy(m64, m, 64);
+		load_le_block(m64, m, 8);
 		xor_blocks(K, m64);
 		for (int i = 0; i < 12; i++)
 		{
@@ -80,7 +80,7 @@ namespace streebog_functions
 		uint64_t hN[8];
 		uint64_t m64[8];
 		memcpy(hN, h, 64);
-		memcpy(m64, m, 64);
+		load_le_block(m64, m, 8);
 		hN[0] ^= N;
 		lps_block(hN);
 		e(hN, m);
@@ -91,7 +91,7 @@ namespace streebog_functions
 	static inline void addm(const unsigned char* m, uint64_t* h)
 	{
 		uint64_t m64[8];
-		memcpy(m64, m, 64);
+		load_le_block(m64, m, 8);
 		uint64_t carry = 0;
 		for (int i = 0; i < 8; i++)
 		{
@@ -152,12 +152,17 @@ public:
 		transform(&m[0], 1, false);
 		total += (pos - 1) * 8;
 
-		memcpy(&m[0], &total, sizeof(total));
+		store_le<uint64_t>(&m[0], total);
 		memset(&m[sizeof(total)], 0, 64 - sizeof(total));
 		transform(&m[0], 1, true);
+#if DIGESTPP_BIG_ENDIAN
+		store_le_bytes(m.data(), S.data(), 0, 64);
+		transform(m.data(), 1, true);
+#else
 		transform(reinterpret_cast<const unsigned char*>(&S[0]), 1, true);
+#endif
 
-		memcpy(hash, &h[8 - hash_size()/64], hash_size() / 8);
+		store_le_bytes(hash, h.data(), 64 - hash_size() / 8, hash_size() / 8);
 	}
 
 	inline void clear()

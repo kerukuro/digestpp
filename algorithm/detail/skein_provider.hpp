@@ -240,7 +240,7 @@ public:
 		m[3] = 0x33;
 		m[4] = 0x01;
 		uint64_t size64 = XOF ? static_cast<uint64_t>(-1) : hs;
-		memcpy(&m[8], &size64, 8);
+		store_le<uint64_t>(&m[8], size64);
 		transform(m.data(), 1, 32);
 		pos = 0;
 		total = 0;
@@ -280,7 +280,7 @@ public:
 		else if (pos < N / 8)
 		{
 			size_t to_copy = std::min(hs, N / 8 - pos);
-			memcpy(hash, reinterpret_cast<unsigned char*>(H.data()) + pos, to_copy);
+			store_le_bytes(hash, H.data(), pos, to_copy);
 			processed += to_copy;
 			pos += to_copy;
 		}
@@ -289,10 +289,10 @@ public:
 			pos = std::min(hs - processed, N / 8);
 			tweak[0] = 0;
 			tweak[1] = 255ULL << 56;
-			memcpy(&m[0], &total, 8);
+			store_le<uint64_t>(&m[0], total);
 			memcpy(&H[0], hbk.data(), N / 8);
 			transform(m.data(), 1, 8);
-			memcpy(hash + processed, H.data(), pos);
+			store_le_bytes(hash + processed, H.data(), 0, pos);
 			processed += pos;
 			++total;
 		}
@@ -332,7 +332,7 @@ private:
 
 		for (uint64_t b = 0; b < num_blks; b++)
 		{
-			memcpy(M, mp + b * sizeof(M), sizeof(M));
+			load_le_block(M, mp + b * sizeof(M), N / 64);
 			memcpy(keys, H.data(), sizeof(uint64_t) * N / 64);
 			memcpy(tweaks, tweak.data(), sizeof(uint64_t) * 2);
 			tweaks[0] += reallen;

@@ -147,7 +147,7 @@ public:
 		else if (pos < 16)
 		{
 			size_t to_copy = std::min(hss, 16 - pos);
-			memcpy(hash, reinterpret_cast<unsigned char*>(H.data()) + pos, to_copy);
+			store_le_bytes(hash, H.data(), pos, to_copy);
 			processed += to_copy;
 			pos += to_copy;
 			total = 0;
@@ -158,7 +158,7 @@ public:
 			if (!total)
 				esch_functions::sparkle(H, hs > 256 ? 8 : 6, hs > 256 ? 8 : 7);
 			pos = std::min(hss - processed, static_cast<size_t>(16));
-			memcpy(hash + processed, H.data(), pos);
+			store_le_bytes(hash + processed, H.data(), 0, pos);
 			processed += pos;
 			total = 0;
 		}
@@ -184,7 +184,7 @@ private:
 		for (size_t blk = 0; blk < num_blks; blk++)
 		{
 			uint32_t M[4];
-			memcpy(M, data + blk * sizeof(M), sizeof(M));
+			load_le_block(M, data + blk * sizeof(M), 4);
 			uint32_t x = M[0] ^ M[2];
 			uint32_t y = M[1] ^ M[3];
 			x = rotate_right(x ^ (x << 16), 16);

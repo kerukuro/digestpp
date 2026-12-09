@@ -126,7 +126,7 @@ public:
 		T h[N / 2];
 		for (size_t i = 0; i < 8; ++i)
 			h[i] = cv[i] ^ cv[i + 8];
-		memcpy(hash, h, hash_size() / 8);
+		store_le_bytes(hash, h, 0, hash_size() / 8);
 	}
 
 	inline void clear()
@@ -144,7 +144,12 @@ private:
 
 	inline void msgexpand(const unsigned char* mp)
 	{
+#if DIGESTPP_BIG_ENDIAN
+		load_le_block(msgexp[0].data(), mp, 16);
+		load_le_block(msgexp[1].data(), mp + 16 * sizeof(T), 16);
+#else
 		memcpy(msgexp.data(), mp, block_bytes());
+#endif
 		for (size_t i = 2; i < NS + 1; i++)
 		{
 			msgexp[i][0] = msgexp[i - 1][0] + msgexp[i - 2][3];

@@ -199,43 +199,46 @@ public:
 			throw std::runtime_error("invalid salt length");
 
 		if (salt_len)
-			memcpy(this->salt.data(), salt, salt_len);
+			load_le_block(this->salt.data(), salt, 2);
 		else
 			memset(this->salt.data(), 0, 16);
 	}
 
 	inline void update(const unsigned char* data, size_t len)
 	{
-		detail::absorb_bytes(data, len, block_bytes(), block_bytes(), reinterpret_cast<unsigned char*>(h.data()) + 256 - block_bytes(), pos, total,
+		detail::absorb_bytes(data, len, block_bytes(), block_bytes(), msg_buf(), pos, total,
 			[this](const unsigned char* data, size_t num_blks) { transform(data, num_blks, true, static_cast<uint64_t>(block_bytes()) * num_blks); });
 	}
 
 	inline void final(unsigned char* hash)
 	{
-		unsigned char* m = reinterpret_cast<unsigned char*>(h.data()) + 256 - block_bytes();
+		unsigned char* mbuf = msg_buf();
 		total += pos * 8;
-		m[pos++] = 0x80;
+		mbuf[pos++] = 0x80;
 		size_t limit = block_bytes();
 		if (pos > limit - 18)
 		{
 			if (limit != pos)
-				memset(&m[pos], 0, limit - pos);
-			transform(m, 1, true, 0);
+				memset(&mbuf[pos], 0, limit - pos);
+			transform(mbuf, 1, true, 0);
 			pos = 0;
 		}
-		memset(&m[pos], 0, limit - 18 - pos);
+		memset(&mbuf[pos], 0, limit - 18 - pos);
 		uint16_t hsize = static_cast<uint16_t>(hs);
-		memcpy(&m[limit - 18], &hsize, sizeof(hsize));
-		memcpy(&m[limit - 16], &total, sizeof(total));
-		memset(&m[limit - 8], 0, 8);
-		transform(m, 1, pos > 1, 0);
+		store_le<uint16_t>(&mbuf[limit - 18], hsize);
+		store_le<uint64_t>(&mbuf[limit - 16], total);
+		memset(&mbuf[limit - 8], 0, 8);
+		transform(mbuf, 1, pos > 1, 0);
 
-		memcpy(hash, reinterpret_cast<unsigned char*>(h.data()), hash_size() / 8);
+		store_le_bytes(hash, h.data(), 0, hash_size() / 8);
 	}
 
 	inline void clear()
 	{
 		zero_memory(h);
+#if DIGESTPP_BIG_ENDIAN
+		zero_memory(m);
+#endif
 		zero_memory(salt);
 	}
 
@@ -244,9 +247,20 @@ public:
 private:
 	inline size_t block_bytes() const { return (hs > 256 ? 1024 : 1536) / 8; }
 
+	inline unsigned char* msg_buf()
+	{
+#if DIGESTPP_BIG_ENDIAN
+		return m.data();
+#else
+		return reinterpret_cast<unsigned char*>(h.data()) + 256 - block_bytes();
+#endif
+	}
+
 	inline void transform(const unsigned char* mp, size_t num_blks, bool addedbits, uint64_t addtototal)
 	{
-		unsigned char* m = reinterpret_cast<unsigned char*>(h.data()) + 256 - block_bytes();
+#if !DIGESTPP_BIG_ENDIAN
+		unsigned char* mbuf = msg_buf();
+#endif
 		for (size_t blk = 0; blk < num_blks; blk++)
 		{
 			uint64_t w[32];
@@ -257,10 +271,14 @@ private:
 				uint64_t delta = std::min(addtototal, static_cast<uint64_t>(block_bytes()));
 				counter = total + (static_cast<uint64_t>(blk) * block_bytes() + delta) * 8;
 				addtototal -= delta;
-
-				if (m != mp)
-					memcpy(m, mp + block_bytes() * blk, delta);
+#if !DIGESTPP_BIG_ENDIAN
+				if (mbuf != mp)
+					memcpy(mbuf, mp + block_bytes() * blk, delta);
+#endif
 			}
+#if DIGESTPP_BIG_ENDIAN
+			load_le_block(&h[32 - block_bytes() / 8], mp + block_bytes() * blk, block_bytes() / 8);
+#endif
 			memcpy(w, h.data(), sizeof(w));
 			int rounds = hs > 256 ? 10 : 8;
 			for (int l = 0; l < rounds; l++)
@@ -278,6 +296,9 @@ private:
 	}
 
 	std::array<uint64_t, 32> h;
+#if DIGESTPP_BIG_ENDIAN
+	std::array<unsigned char, 192> m;
+#endif
 	std::array<uint64_t, 2> salt;
 	size_t hs;
 	size_t pos;

@@ -82,7 +82,7 @@ namespace blake_functions
 		{
 			T M[16];
 			for (int i = 0; i < 16; i++)
-				M[i] = byteswap(load_unaligned<T>(data + (blk * 16 + i) * sizeof(T)));
+				M[i] = load_be<T>(data + (blk * 16 + i) * sizeof(T));
 
 			uint64_t totalbytes = total + (!final ? static_cast<uint64_t>(blk + 1) * sizeof(M) * 8 : 0);
 			T t0 = static_cast<T>(totalbytes);
@@ -138,7 +138,7 @@ namespace blake_functions
 	{
 		if (saltlen)
 			for (int i = 0; i < 4; i++)
-				H[8 + i] = byteswap(load_unaligned<T>(salt + i * sizeof(T)));
+				H[8 + i] = load_be<T>(salt + i * sizeof(T));
 		else
 			H[8] = H[9] = H[10] = H[11] = 0;
 	}
@@ -258,23 +258,14 @@ public:
 			memset(&m[pos], 0, messageend - pos);
 			m[messageend] = truncated ? 0x00 : 0x01;
 		}
-		uint64_t mlen = byteswap(total);
 		if (block_bytes() == 128)
 			memset(&m[128 - 16], 0, sizeof(uint64_t));
-		memcpy(&m[block_bytes() - 8], &mlen, sizeof(uint64_t));
+		store_be<uint64_t>(&m[block_bytes() - 8], total);
 		transform(m.data(), 1, padding, true);
 		if (hs > 256)
-		{
-			for (int i = 0; i < 8; i++)
-				u.H512[i] = byteswap(u.H512[i]);
-			memcpy(hash, u.H512.data(), hash_size()/8);
-		}
+			store_be_bytes(hash, u.H512.data(), 0, hash_size() / 8);
 		else
-		{
-			for (int i = 0; i < 8; i++)
-				u.H256[i] = byteswap(u.H256[i]);
-			memcpy(hash, u.H256.data(), hash_size()/8);
-		}
+			store_be_bytes(hash, u.H256.data(), 0, hash_size() / 8);
 	}
 
 	inline void clear()

@@ -151,11 +151,10 @@ public:
 			pos = 0;
 		}
 		memset(&m[0] + pos, 0, 56 - pos);
-		uint64_t mlen = byteswap(total);
-		memcpy(&m[0] + (64 - 8), &mlen, 64 / 8);
+		store_be<uint64_t>(&m[0] + (64 - 8), total);
 		transform(&m[0], 1);
 
-		memcpy(hash, reinterpret_cast<unsigned char*>(H.data()) + 128 - hash_size() / 8, hash_size() / 8);
+		store_le_bytes(hash, H.data(), 128 - hash_size() / 8, hash_size() / 8);
 	}
 
 	inline void clear()
@@ -172,7 +171,7 @@ private:
 		for (uint64_t blk = 0; blk < num_blks; blk++)
 		{
 			uint64_t M[8];
-			memcpy(M, mp + blk * sizeof(M), sizeof(M));
+			load_le_block(M, mp + blk * sizeof(M), 8);
 			H[0] ^= M[0];
 			H[1] ^= M[1];
 			H[2] ^= M[2];

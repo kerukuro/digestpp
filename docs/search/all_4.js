@@ -25,5 +25,7 @@ var searchData=
   ['digestpp_3a_3adetail_3a_3awhirlpool_5ffunctions_22',['whirlpool_functions',['../namespacedigestpp_1_1detail_1_1whirlpool__functions.html',1,'digestpp::detail']]],
   ['digestpp_3a_3amixin_23',['mixin',['../namespacedigestpp_1_1mixin.html',1,'digestpp']]],
   ['digestpp_3a_3astatic_5fsize_24',['static_size',['../namespacedigestpp_1_1static__size.html',1,'digestpp']]],
-  ['documentation_25',['Reference documentation',['../index.html#autotoc_md22',1,'']]]
+  ['digestpp_5falways_5finline_25',['DIGESTPP_ALWAYS_INLINE',['../functions_8hpp.html#a6216c22fe68d403138cb261c88d6f8eb',1,'functions.hpp']]],
+  ['digestpp_5fbig_5fendian_26',['DIGESTPP_BIG_ENDIAN',['../functions_8hpp.html#a83fd5fd1036fe4e56523d0c2603ce13d',1,'functions.hpp']]],
+  ['documentation_27',['Reference documentation',['../index.html#autotoc_md22',1,'']]]
 ];

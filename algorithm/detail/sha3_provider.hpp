@@ -111,7 +111,7 @@ namespace sha3_functions
 		for (uint64_t blk = 0; blk < num_blks; blk++)
 		{
 			for (size_t i = 0; i < r64; i++)
-				A[i] ^= load_unaligned<uint64_t>(data + blk * r + i * sizeof(uint64_t));
+				A[i] ^= load_le<uint64_t>(data + blk * r + i * sizeof(uint64_t));
 
 			transform<R>(A);
 		}
@@ -168,7 +168,7 @@ public:
 			memset(&m[pos], 0, r - pos);
 		m[r - 1] |= 0x80;
 		sha3_functions::transform<24>(m.data(), 1, A.data(), rate);
-		memcpy(hash, A.data(), hash_size() / 8);
+		store_le_bytes(hash, A.data(), 0, hash_size() / 8);
 	}
 
 	inline size_t hash_size() const

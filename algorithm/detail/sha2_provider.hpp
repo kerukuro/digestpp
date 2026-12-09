@@ -185,8 +185,6 @@ public:
 		update(tmp, len);
 		unsigned char buf[512 / 8];
 		final(buf);
-		for (int i = 0; i < 8; i++)
-			H[i] = byteswap(H[i]);
 		pos = 0;
 		total = 0;
 	}
@@ -208,12 +206,9 @@ public:
 			pos = 0;
 		}
 		memset(&m[pos], 0, N / 4 - pos);
-		uint64_t mlen = byteswap(total);
-		memcpy(&m[N / 4 - 8], &mlen, 64 / 8);
+		store_be<uint64_t>(&m[N / 4 - 8], total);
 		transform(m.data(), 1);
-		for (int i = 0; i < 8; i++)
-			H[i] = byteswap(H[i]);
-		memcpy(hash, &H[0], hs/8);
+		store_be_bytes(hash, H.data(), 0, hs / 8);
 	}
 
 	inline void clear()
@@ -231,7 +226,7 @@ private:
 		{
 			T M[16];
 			for (int i = 0; i < 16; i++)
-				M[i] = byteswap(load_unaligned<T>(data + (blk * 16 + i) * sizeof(T)));
+				M[i] = load_be<T>(data + (blk * 16 + i) * sizeof(T));
 
 			const int rounds = N == 512 ? 80 : 64;
 			T W[rounds];
