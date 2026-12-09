@@ -72,9 +72,11 @@ public:
 		total = 0;
 		squeezing = false;
 
+		main.set_blake2p_params(static_cast<uint8_t>(P), 1, 0);
 		main.init();
 		for (size_t p = 0; p < P; p++)
 		{
+			leaf[p].set_blake2p_params(static_cast<uint8_t>(P), 0, static_cast<uint8_t>(p));
 			leaf[p].init();
 		}
 	}

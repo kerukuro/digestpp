@@ -665,6 +665,41 @@ int basic_self_test()
 	errors += !compare("BLAKE2SP/256", digestpp::blake2sp(256).set_key(key, sizeof(key)).absorb(hex, 513).hexdigest(),
 		"e6ec2fae4a044d4e002470f98e77d73d1c981d60512e4f2a2ba2f7c486365c28");
 
+	// Verify reset(true) preserves BLAKE2bp / BLAKE2sp tree parameters (F-04)
+	{
+		digestpp::blake2bp bp(512);
+		std::string bp_unkeyed = bp.absorb(ts).hexdigest();
+		bp.reset(true);
+		errors += !compare("BLAKE2BP/512 reset(true) unkeyed", bp.absorb(ts).hexdigest(), bp_unkeyed);
+		bp.reset(true);
+		bp.set_key(key, sizeof(key));
+		std::string bp_keyed_ref = digestpp::blake2bp(512).set_key(key, sizeof(key)).absorb(ts).hexdigest();
+		errors += !compare("BLAKE2BP/512 reset(true) keyed", bp.absorb(ts).hexdigest(), bp_keyed_ref);
+		bp.reset(true);
+		errors += !compare("BLAKE2BP/512 reset(true) after key", bp.absorb(ts).hexdigest(), bp_unkeyed);
+
+		digestpp::blake2sp sp(256);
+		std::string sp_unkeyed = sp.absorb(hex, 513).hexdigest();
+		sp.reset(true);
+		errors += !compare("BLAKE2SP/256 reset(true) unkeyed", sp.absorb(hex, 513).hexdigest(), sp_unkeyed);
+		sp.reset(true);
+		sp.set_key(key, sizeof(key));
+		errors += !compare("BLAKE2SP/256 reset(true) keyed", sp.absorb(hex, 513).hexdigest(),
+			"e6ec2fae4a044d4e002470f98e77d73d1c981d60512e4f2a2ba2f7c486365c28");
+		sp.reset(true);
+		errors += !compare("BLAKE2SP/256 reset(true) after key", sp.absorb(hex, 513).hexdigest(), sp_unkeyed);
+
+		digestpp::static_size::blake2bp<256> sbp;
+		std::string sbp_unkeyed = sbp.absorb(ts).hexdigest();
+		sbp.reset(true);
+		errors += !compare("static BLAKE2BP/256 reset(true)", sbp.absorb(ts).hexdigest(), sbp_unkeyed);
+
+		digestpp::static_size::blake2sp<256> ssp;
+		std::string ssp_unkeyed = ssp.absorb(ts).hexdigest();
+		ssp.reset(true);
+		errors += !compare("static BLAKE2SP/256 reset(true)", ssp.absorb(ts).hexdigest(), ssp_unkeyed);
+	}
+
 	std::cout << "Self-test completed with " << errors << " errors." << std::endl;
 	return errors;
 }
