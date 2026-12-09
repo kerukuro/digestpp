@@ -104,9 +104,13 @@ public:
 				update(reinterpret_cast<const unsigned char*>(S.data()), S.length());
 			total += S.length() + N.length();
 
-			len = r - (total % r);
-			memset(buf, 0, len);
-			update(buf, len);
+			size_t rem = total % r;
+			if (rem)
+			{
+				len = r - rem;
+				memset(buf, 0, len);
+				update(buf, len);
+			}
 		}
 	}
 
