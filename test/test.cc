@@ -1,5 +1,6 @@
 
 #include <digestpp/digestpp.hpp>
+#include <algorithm>
 #include <iostream>
 #include <numeric>
 #include <sstream>
@@ -117,7 +118,7 @@ bool xof_test(const std::string& name, const std::string& ts)
 	return true;
 }
 
-void test_examples()
+int test_examples()
 {
 	int errors = 0;
 
@@ -152,9 +153,10 @@ void test_examples()
 	errors += !compare("CSHAKE256", res, "202501c95942b134284eb379fc95841dc2439da8ed7f5206fc8a9ce87b77d0cc6a0ee7431a69eb1295f4f5e292ad63b6f0163d624f9586dc43c0a2fe7b4136f5");
 
 	std::cout << "Example-test completed with " << errors << " errors." << std::endl;
+	return errors;
 }
 
-void basic_self_test()
+int basic_self_test()
 {
 	int errors = 0;
 
@@ -549,12 +551,15 @@ void basic_self_test()
 		"e6ec2fae4a044d4e002470f98e77d73d1c981d60512e4f2a2ba2f7c486365c28");
 
 	std::cout << "Self-test completed with " << errors << " errors." << std::endl;
+	return errors;
 }
 
 int main()
 {
+	int errors = 0;
 	std::cout << "Now doing example-test..." << std::endl;
-	test_examples();
+	errors += test_examples();
 	std::cout << "Now doing self-test, this can take a while..." << std::endl;
-	basic_self_test();
+	errors += basic_self_test();
+	return std::min(errors, 255);
 }

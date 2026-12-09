@@ -129,12 +129,17 @@ void set_key(const std::string& key, H& hasher)
 }
 
 template<typename H>
-void test_vectors(const H& hasher, const char* name, const char* filename)
+size_t test_vectors(const H& hasher, const char* name, const char* filename)
 {
 	H copy(hasher);
 	std::ifstream file(filename, std::ios::in);
+	if (!file.is_open())
+	{
+		std::cerr << name << ": File not found or cannot be opened: " << filename << std::endl;
+		return 1;
+	}
 	std::string line;
-	unsigned int count = 0, failed = 0, success = 0;
+	size_t count = 0, failed = 0, success = 0;
 	std::string::size_type msgbytes = 0;
 	while (std::getline(file, line))
 	{
@@ -192,7 +197,11 @@ void test_vectors(const H& hasher, const char* name, const char* filename)
 	if (failed)
 		std::cout << failed << "/" << count << " FAILED";
 	if (!success && !failed)
-		std::cout << "No tests found. Make sure that file " << filename << " exists.";
+	{
+		std::cout << "No tests found. Make sure that file " << filename << " exists." << std::endl;
+		return 1;
+	}
 	std::cout << std::endl;
+	return failed;
 }
 
