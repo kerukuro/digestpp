@@ -123,6 +123,8 @@ public:
 
 	inline void squeeze(unsigned char* hash, size_t hss)
 	{
+		if (!hss)
+			return;
 		size_t processed = 0;
 		if (!squeezing)
 		{
@@ -138,6 +140,7 @@ public:
 				H[(hs+128)/64 - 1] ^= (XOF ? 0x6000000 : 0x2000000);
 
 			transform(m.data(), 1, true);
+			pos = 0;
 		}
 		else if (pos < 16)
 		{

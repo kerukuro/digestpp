@@ -236,6 +236,8 @@ public:
 
 	inline void squeeze(unsigned char* hash, size_t hs)
 	{
+		if (!hs)
+			return;
 		size_t processed = 0;
 		if (!squeezing)
 		{
@@ -247,6 +249,7 @@ public:
 				memset(&m[pos], 0, N / 4 - pos);
 			transform(m.data(), 1, true);
 			memcpy(&m[0], H.data(), N / 8);
+			pos = N / 8;
 		}
 		else if (pos < N / 8)
 		{

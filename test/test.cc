@@ -94,6 +94,69 @@ bool xof_test(const std::string& name, const std::string& ts)
 		return false;
 	}
 
+	// Verify zero-length squeeze before first squeeze, mid-block, and on block boundaries
+	{
+		XOF xof_zero(xof3);
+		xof_zero.squeeze(static_cast<unsigned char*>(nullptr), 0);
+		if (!xof_zero.hexsqueeze(0).empty())
+		{
+			std::cerr << name << " error: hexsqueeze(0) returned non-empty string" << std::endl;
+			return false;
+		}
+		std::vector<unsigned char> empty_out;
+		xof_zero.squeeze(0, std::back_inserter(empty_out));
+		if (!empty_out.empty())
+		{
+			std::cerr << name << " error: squeeze(0, it) wrote bytes" << std::endl;
+			return false;
+		}
+		const size_t chunks[] = { 1, 7, 8, 16, 32, 64, 128, 136, 168, 440 };
+		std::string s_zero;
+		for (size_t chunk : chunks)
+		{
+			s_zero += xof_zero.hexsqueeze(chunk);
+			xof_zero.squeeze(static_cast<unsigned char*>(nullptr), 0);
+			s_zero += xof_zero.hexsqueeze(0);
+		}
+		if (s1 != s_zero)
+		{
+			std::cerr << name << " error: zero-length squeeze corrupted XOF output" << std::endl;
+			std::cerr << "s1:     " << s1 << std::endl;
+			std::cerr << "s_zero: " << s_zero << std::endl;
+			return false;
+		}
+		for (size_t boundary : { 8u, 16u, 32u, 64u, 128u, 136u, 168u })
+		{
+			XOF xof_b(xof3);
+			std::string sb = xof_b.hexsqueeze(boundary);
+			xof_b.squeeze(static_cast<unsigned char*>(nullptr), 0);
+			sb += xof_b.hexsqueeze(32);
+			if (sb != s1.substr(0, (boundary + 32) * 2))
+			{
+				std::cerr << name << " error: zero-length squeeze at boundary " << boundary << " corrupted XOF output" << std::endl;
+				return false;
+			}
+		}
+	}
+
+	// Verify zero-length squeeze on empty and 1-byte inputs
+	for (const std::string& input : { std::string(), std::string("a") })
+	{
+		XOF xof_ref, xof_z;
+		xof_ref.absorb(input);
+		xof_z.absorb(input);
+		xof_z.squeeze(static_cast<unsigned char*>(nullptr), 0);
+		std::string ref = xof_ref.hexsqueeze(128);
+		std::string actual = xof_z.hexsqueeze(128);
+		if (ref != actual)
+		{
+			std::cerr << name << " error: zero-length squeeze failed for input len " << input.size() << std::endl;
+			std::cerr << "ref:    " << ref << std::endl;
+			std::cerr << "actual: " << actual << std::endl;
+			return false;
+		}
+	}
+
 #ifdef VERY_SLOW_TEST
 	for (size_t l1 = 1; l1 < 1000; l1++)
 	{
@@ -116,6 +179,16 @@ bool xof_test(const std::string& name, const std::string& ts)
 #endif
 
 	return true;
+}
+
+template<typename XOF>
+bool keyed_xof_zero_squeeze_test(const std::string& name)
+{
+	XOF ref, test;
+	ref.set_key("secret-key-0123456789").absorb("x");
+	test.set_key("secret-key-0123456789").absorb("x");
+	test.squeeze(static_cast<unsigned char*>(nullptr), 0);
+	return compare(name, test.hexsqueeze(128), ref.hexsqueeze(128));
 }
 
 int test_examples()
@@ -219,6 +292,8 @@ int basic_self_test()
 
 	std::string ts = "The quick brown fox jumps over the lazy dog";
 
+	errors += !xof_test<digestpp::ascon_xof>("ASCON-XOF", ts);
+	errors += !xof_test<digestpp::ascon_cxof>("ASCON-CXOF", ts);
 	errors += !xof_test<digestpp::shake128>("SHAKE128", ts);
 	errors += !xof_test<digestpp::shake256>("SHAKE256", ts);
 	errors += !xof_test<digestpp::cshake128>("cSHAKE128", ts);
@@ -234,6 +309,15 @@ int basic_self_test()
 	errors += !xof_test<digestpp::skein1024_xof>("Skein1024-XOF", ts);
 	errors += !xof_test<digestpp::esch256_xof>("ESCH256_XOF", ts);
 	errors += !xof_test<digestpp::esch384_xof>("ESCH384_XOF", ts);
+
+	// Verify keyed XOFs do not leak state or corrupt output on zero-length squeeze
+	errors += !keyed_xof_zero_squeeze_test<digestpp::blake2xb_xof>("BLAKE2XB-XOF keyed zero-squeeze");
+	errors += !keyed_xof_zero_squeeze_test<digestpp::blake2xs_xof>("BLAKE2XS-XOF keyed zero-squeeze");
+	errors += !keyed_xof_zero_squeeze_test<digestpp::skein256_xof>("Skein256-XOF keyed zero-squeeze");
+	errors += !keyed_xof_zero_squeeze_test<digestpp::skein512_xof>("Skein512-XOF keyed zero-squeeze");
+	errors += !keyed_xof_zero_squeeze_test<digestpp::skein1024_xof>("Skein1024-XOF keyed zero-squeeze");
+	errors += !keyed_xof_zero_squeeze_test<digestpp::kmac128_xof>("KMAC128-XOF keyed zero-squeeze");
+	errors += !keyed_xof_zero_squeeze_test<digestpp::kmac256_xof>("KMAC256-XOF keyed zero-squeeze");
 
 	errors += !compare("BLAKE/256", digestpp::blake(256).absorb(ts).hexdigest(),
 		"7576698ee9cad30173080678e5965916adbb11cb5245d386bf1ffda1cb26c9d7");

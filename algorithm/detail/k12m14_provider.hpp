@@ -60,6 +60,8 @@ public:
 
 	inline void squeeze(unsigned char* hash, size_t hs)
 	{
+		if (!hs)
+			return;
 		if (!squeezing)
 		{
 			unsigned char buf[B / 4];

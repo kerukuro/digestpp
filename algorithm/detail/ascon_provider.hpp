@@ -90,6 +90,8 @@ public:
 
 	inline void squeeze(unsigned char* hash, size_t hs)
 	{
+		if (!hs)
+			return;
 		size_t r = rate / 8;
 		size_t processed = 0;
 		if (!squeezing)
@@ -100,6 +102,7 @@ public:
 			transform(m.data(), 1);
 			memset(m.data(), 0, r);
 			squeezing = true;
+			pos = 0;
 		}
 		else if (pos < r)
 		{

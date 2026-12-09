@@ -127,6 +127,8 @@ public:
 
 	inline void squeeze(unsigned char* hash, size_t hs)
 	{
+		if (!hs)
+			return;
 		size_t r = rate / 8;
 		size_t processed = 0;
 		if (!squeezing)
@@ -137,6 +139,7 @@ public:
 			m[r - 1] |= 0x80;
 			sha3_functions::transform<R>(m.data(), 1, A.data(), rate);
 			squeezing = true;
+			pos = 0;
 		}
 		else if (pos < r)
 		{

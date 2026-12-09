@@ -108,6 +108,8 @@ public:
 
 	inline void squeeze(unsigned char* hash, size_t hs)
 	{
+		if (!hs)
+			return;
 		size_t processed = 0;
 		if (!squeezing)
 		{

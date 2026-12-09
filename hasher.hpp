@@ -205,6 +205,8 @@ class hasher : public Mixin<HashProvider>
 		typename std::enable_if<detail::is_byte<T>::value && detail::is_xof<H>::value>::type* = nullptr>
 	inline void squeeze(T* buf, size_t len)
 	{
+		if (!len)
+			return;
 		provider.squeeze(reinterpret_cast<unsigned char*>(buf), len);
 	}
 
@@ -269,6 +271,8 @@ class hasher : public Mixin<HashProvider>
 	template<typename OI, typename H=HashProvider, typename std::enable_if<detail::is_xof<H>::value>::type* = nullptr>
 	inline void squeeze(size_t len, OI it)
 	{
+		if (!len)
+			return;
 		std::vector<unsigned char> hash(len);
 		provider.squeeze(&hash[0], len);
 		std::copy(hash.begin(), hash.end(), it);
