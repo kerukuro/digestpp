@@ -339,11 +339,14 @@ class hasher : public Mixin<HashProvider>
 		typename std::enable_if<detail::is_byte<T>::value && !detail::is_xof<H>::value>::type* = nullptr>
 	inline void digest(T* buf, size_t len) const
 	{
+		if (!buf)
+			throw std::runtime_error("Null buffer");
+
 		if (len < provider.hash_size() / 8)
 			throw std::runtime_error("Invalid buffer size");
 
 		HashProvider copy(provider);
-		copy.final(buf);
+		copy.final(reinterpret_cast<unsigned char*>(buf));
 	}
 
 	/**

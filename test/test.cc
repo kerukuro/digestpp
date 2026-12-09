@@ -853,6 +853,48 @@ int basic_self_test()
 		}
 	}
 
+	// Verify hasher::digest(T*, size_t) supports all byte types and rejects nullptr / undersized buffers (F-14)
+	{
+		digestpp::sha256 h;
+		h.absorb(ts);
+		unsigned char ubuf[32] = {};
+		char cbuf[32] = {};
+		signed char sbuf[32] = {};
+		h.digest(ubuf, sizeof(ubuf));
+		h.digest(cbuf, sizeof(cbuf));
+		h.digest(sbuf, sizeof(sbuf));
+		if (memcmp(ubuf, cbuf, 32) != 0 || memcmp(ubuf, sbuf, 32) != 0)
+		{
+			std::cerr << "SHA256 digest(T*, size_t) mismatch across byte types" << std::endl;
+			errors++;
+		}
+#if (defined(_HAS_STD_BYTE) && _HAS_STD_BYTE) || (defined(__cpp_lib_byte) && __cpp_lib_byte >= 201603)
+		std::byte bbuf[32] = {};
+		h.digest(bbuf, sizeof(bbuf));
+		if (memcmp(ubuf, bbuf, 32) != 0)
+		{
+			std::cerr << "SHA256 digest(std::byte*, size_t) mismatch" << std::endl;
+			errors++;
+		}
+#endif
+		bool null_threw = false;
+		try { h.digest(static_cast<char*>(nullptr), 32); }
+		catch (const std::runtime_error&) { null_threw = true; }
+		if (!null_threw)
+		{
+			std::cerr << "SHA256 digest(nullptr, 32) did not throw" << std::endl;
+			errors++;
+		}
+		bool small_threw = false;
+		try { h.digest(cbuf, 16); }
+		catch (const std::runtime_error&) { small_threw = true; }
+		if (!small_threw)
+		{
+			std::cerr << "SHA256 digest(cbuf, 16) did not throw" << std::endl;
+			errors++;
+		}
+	}
+
 	std::cout << "Self-test completed with " << errors << " errors." << std::endl;
 	return errors;
 }
