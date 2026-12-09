@@ -83,9 +83,18 @@ install(
 )
 
 if(CMAKE_PROJECT_NAME STREQUAL PROJECT_NAME)
+    set(DIGESTPP_IS_TOP_LEVEL ON)
     include(CTest)
-    if(BUILD_TESTING)
-        add_subdirectory(test)
+else()
+    set(DIGESTPP_IS_TOP_LEVEL OFF)
+endif()
+
+option(DIGESTPP_BUILD_TESTS "Build digestpp tests" ${DIGESTPP_IS_TOP_LEVEL})
+
+if(DIGESTPP_BUILD_TESTS AND (NOT DIGESTPP_IS_TOP_LEVEL OR BUILD_TESTING))
+    if(NOT DIGESTPP_IS_TOP_LEVEL)
+        enable_testing()
     endif()
+    add_subdirectory(test)
 endif()
 
