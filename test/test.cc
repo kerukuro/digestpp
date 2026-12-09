@@ -1,6 +1,7 @@
 
 #include <digestpp/digestpp.hpp>
 #include <algorithm>
+#include <fstream>
 #include <iostream>
 #include <numeric>
 #include <sstream>
@@ -224,6 +225,26 @@ class can_absorb_iter
 	static std::false_type test(...);
 public:
 	static constexpr bool value = std::is_same<decltype(test<H, IT>(0)), std::true_type>::value;
+};
+
+class failing_streambuf : public std::streambuf
+{
+public:
+	failing_streambuf(size_t bytes_before_fail) : remaining(bytes_before_fail) {}
+protected:
+	int_type underflow() override
+	{
+		if (remaining == 0)
+			throw std::ios_base::failure("simulated stream read error");
+		size_t n = std::min(remaining, sizeof(buf));
+		std::fill(buf, buf + n, 'A');
+		remaining -= n;
+		setg(buf, buf, buf + n);
+		return traits_type::to_int_type(buf[0]);
+	}
+private:
+	size_t remaining;
+	char buf[1024];
 };
 
 int test_examples()
@@ -776,6 +797,60 @@ int basic_self_test()
 		k256.set_key("secret-key");
 		k256.reset(true);
 		errors += !compare("KMAC256 reset(true)", k256.absorb(ts).hexdigest(), kmac256_unkeyed);
+	}
+
+	// Verify absorb(std::istream&) normal reads and error handling
+	{
+		// Small, exact 64 KiB, and > 64 KiB streams
+		for (size_t sz : { size_t(0), size_t(43), size_t(65536), size_t(70000) })
+		{
+			std::string data(sz, 'x');
+			std::istringstream iss(data);
+			errors += !compare("SHA256 istream",
+				digestpp::sha256().absorb(iss).hexdigest(),
+				digestpp::sha256().absorb(data).hexdigest());
+		}
+
+		// Unopened ifstream (failbit without eofbit) must throw std::runtime_error
+		{
+			std::ifstream missing;
+			missing.setstate(std::ios::failbit);
+			bool threw = false;
+			try
+			{
+				digestpp::sha256().absorb(missing);
+			}
+			catch (const std::runtime_error&)
+			{
+				threw = true;
+			}
+			if (!threw)
+			{
+				std::cerr << "SHA256 istream error: failed stream did not throw" << std::endl;
+				errors++;
+			}
+		}
+
+		// Mid-stream I/O error (badbit after partial read < 64 KiB and > 64 KiB) must throw std::runtime_error
+		for (size_t fail_at : { size_t(1024), size_t(70000) })
+		{
+			failing_streambuf sbuf(fail_at);
+			std::istream bad_stream(&sbuf);
+			bool threw = false;
+			try
+			{
+				digestpp::sha256().absorb(bad_stream);
+			}
+			catch (const std::runtime_error&)
+			{
+				threw = true;
+			}
+			if (!threw)
+			{
+				std::cerr << "SHA256 istream error: badbit at " << fail_at << " did not throw" << std::endl;
+				errors++;
+			}
+		}
 	}
 
 	std::cout << "Self-test completed with " << errors << " errors." << std::endl;

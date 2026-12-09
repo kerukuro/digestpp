@@ -142,6 +142,7 @@ class hasher : public Mixin<HashProvider>
 	/**
 	 * \brief Absorbs bytes from std::istream
 	 * \param[in] istr Stream to absorb
+	 * \throw std::runtime_error if a stream error occurs (badbit, or failbit without eofbit)
 	 * \return Reference to *this
 	 * @par Example:
 	 * @code // Calculate SHA-256 digest of a file and output it in hex format
@@ -152,6 +153,9 @@ class hasher : public Mixin<HashProvider>
 	template<typename T, typename std::enable_if<detail::is_byte<T>::value>::type* = nullptr>
 	inline hasher& absorb(std::basic_istream<T>& istr)
 	{
+		if (istr.bad() || (istr.fail() && !istr.eof()))
+			throw std::runtime_error("stream read error");
+
 		const int tmp_buffer_size = 65536;
 		unsigned char buffer[tmp_buffer_size];
 		detail::scoped_zero guard(buffer, sizeof(buffer));
@@ -159,10 +163,13 @@ class hasher : public Mixin<HashProvider>
 		{
 			provider.update(buffer, sizeof(buffer));
 		}
-		size_t gcount = istr.gcount();
-		if (gcount)
+		if (istr.bad() || (istr.fail() && !istr.eof()))
+			throw std::runtime_error("stream read error");
+
+		std::streamsize gcount = istr.gcount();
+		if (gcount > 0)
 		{
-			provider.update(buffer, gcount);
+			provider.update(buffer, static_cast<size_t>(gcount));
 		}
 		return *this;
 	}

@@ -50,7 +50,8 @@ void example4()
 void example5()
 {
 	std::ifstream file("filename", std::ios_base::in | std::ios_base::binary);
-	std::cout << digestpp::sha256().absorb(file).hexdigest() << std::endl;
+	if (file)
+		std::cout << digestpp::sha256().absorb(file).hexdigest() << std::endl;
 }
 
 //  Output to std::vector

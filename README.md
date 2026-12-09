@@ -57,7 +57,7 @@ unsigned char buf[32] = {0};
 std::cout << digestpp::sha512(256).absorb(buf, sizeof(buf)).hexdigest() << std::endl;
 ````
 ### Hashing Files
-Read and hash a file directly using `std::ifstream`:
+Read and hash a file directly using `std::ifstream` (throws `std::runtime_error` on stream I/O errors or an unopened file):
 ````cpp
 std::ifstream file("filename", std::ios_base::in | std::ios_base::binary);
 std::cout << digestpp::sha256().absorb(file).hexdigest() << std::endl;
