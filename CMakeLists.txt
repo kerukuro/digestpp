@@ -11,17 +11,60 @@ add_library(digestpp INTERFACE)
 add_library(digestpp::digestpp ALIAS digestpp)
 
 set(VIRTUAL_INCLUDE_DIR "${CMAKE_CURRENT_BINARY_DIR}/_generated_include")
+set(_digestpp_virtual_dir "${VIRTUAL_INCLUDE_DIR}/digestpp")
+file(MAKE_DIRECTORY "${_digestpp_virtual_dir}")
 
-file(COPY
-    "${CMAKE_CURRENT_SOURCE_DIR}/algorithm"
-    "${CMAKE_CURRENT_SOURCE_DIR}/detail"
-    DESTINATION "${VIRTUAL_INCLUDE_DIR}/digestpp"
-)
-file(COPY
-    "${CMAKE_CURRENT_SOURCE_DIR}/digestpp.hpp"
-    "${CMAKE_CURRENT_SOURCE_DIR}/hasher.hpp"
-    DESTINATION "${VIRTUAL_INCLUDE_DIR}/digestpp"
-)
+set(_digestpp_link_ok TRUE)
+foreach(_item IN ITEMS algorithm detail digestpp.hpp hasher.hpp)
+    set(_src "${CMAKE_CURRENT_SOURCE_DIR}/${_item}")
+    set(_dst "${_digestpp_virtual_dir}/${_item}")
+    set(_needs_link TRUE)
+    if(IS_SYMLINK "${_dst}")
+        file(READ_SYMLINK "${_dst}" _existing_target)
+        if(_existing_target STREQUAL _src)
+            set(_needs_link FALSE)
+        else()
+            file(REMOVE "${_dst}")
+        endif()
+    elseif(EXISTS "${_dst}")
+        file(REMOVE_RECURSE "${_dst}")
+    endif()
+    if(_needs_link)
+        file(CREATE_LINK "${_src}" "${_dst}" SYMBOLIC RESULT _link_res)
+        if(NOT _link_res EQUAL 0)
+            set(_digestpp_link_ok FALSE)
+            break()
+        endif()
+    endif()
+endforeach()
+
+if(NOT _digestpp_link_ok)
+    file(REMOVE_RECURSE "${_digestpp_virtual_dir}")
+    file(MAKE_DIRECTORY "${_digestpp_virtual_dir}")
+    file(GLOB_RECURSE _digestpp_headers CONFIGURE_DEPENDS
+        RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/digestpp.hpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/hasher.hpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/algorithm/*.hpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/detail/*.hpp"
+    )
+    set(_digestpp_generated_headers "")
+    foreach(_hdr IN LISTS _digestpp_headers)
+        set(_src "${CMAKE_CURRENT_SOURCE_DIR}/${_hdr}")
+        set(_dst "${_digestpp_virtual_dir}/${_hdr}")
+        get_filename_component(_dst_dir "${_dst}" DIRECTORY)
+        add_custom_command(
+            OUTPUT "${_dst}"
+            COMMAND "${CMAKE_COMMAND}" -E make_directory "${_dst_dir}"
+            COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${_src}" "${_dst}"
+            DEPENDS "${_src}"
+            VERBATIM
+        )
+        list(APPEND _digestpp_generated_headers "${_dst}")
+    endforeach()
+    add_custom_target(digestpp_headers DEPENDS ${_digestpp_generated_headers})
+    add_dependencies(digestpp digestpp_headers)
+endif()
 
 target_include_directories(digestpp INTERFACE
     $<BUILD_INTERFACE:${VIRTUAL_INCLUDE_DIR}>
