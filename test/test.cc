@@ -969,6 +969,43 @@ int basic_self_test()
 		static_assert(!std::is_constructible<digestpp::static_size::skein1024<512>, size_t>::value, "static_size::skein1024 must not accept runtime size");
 	}
 
+	// Verify zero-length nullptr inputs across absorb, squeeze, and all raw-pointer mixins (F-12)
+	{
+		const unsigned char* nullp = nullptr;
+		std::vector<unsigned char> out;
+		errors += !compare("SHA256 absorb(nullptr, 0)",
+			digestpp::sha256().absorb(nullp, 0).hexdigest(),
+			digestpp::sha256().hexdigest());
+		digestpp::shake256 sh;
+		sh.absorb(nullp, 0);
+		sh.squeeze(0, std::back_inserter(out));
+		errors += !compare("SHAKE256 nullptr/0", sh.hexsqueeze(32), digestpp::shake256().hexsqueeze(32));
+		errors += !compare("ASCON-CXOF nullptr/0",
+			digestpp::ascon_cxof().set_customization(nullp, 0).absorb(nullp, 0).hexsqueeze(32),
+			digestpp::ascon_cxof().hexsqueeze(32));
+		errors += !compare("BLAKE nullptr/0",
+			digestpp::blake(256).set_salt(nullp, 0).absorb(nullp, 0).hexdigest(),
+			digestpp::blake(256).hexdigest());
+		errors += !compare("BLAKE2B nullptr/0",
+			digestpp::blake2b(256).set_salt(nullp, 0).set_personalization(nullp, 0).set_key(nullp, 0).absorb(nullp, 0).hexdigest(),
+			digestpp::blake2b(256).hexdigest());
+		errors += !compare("cSHAKE256 nullptr/0",
+			digestpp::cshake256().set_function_name(nullp, 0).set_customization(nullp, 0).absorb(nullp, 0).hexsqueeze(32),
+			digestpp::cshake256().hexsqueeze(32));
+		errors += !compare("ECHO nullptr/0",
+			digestpp::echo(256).set_salt(nullp, 0).absorb(nullp, 0).hexdigest(),
+			digestpp::echo(256).hexdigest());
+		errors += !compare("K12 nullptr/0",
+			digestpp::k12().set_customization(nullp, 0).absorb(nullp, 0).hexsqueeze(32),
+			digestpp::k12().hexsqueeze(32));
+		errors += !compare("KMAC256 nullptr/0",
+			digestpp::kmac256(256).set_key(nullp, 0).set_customization(nullp, 0).absorb(nullp, 0).hexdigest(),
+			digestpp::kmac256(256).hexdigest());
+		errors += !compare("Skein512 nullptr/0",
+			digestpp::skein512(256).set_personalization(nullp, 0).set_key(nullp, 0).set_nonce(nullp, 0).absorb(nullp, 0).hexdigest(),
+			digestpp::skein512(256).hexdigest());
+	}
+
 	std::cout << "Self-test completed with " << errors << " errors." << std::endl;
 	return errors;
 }

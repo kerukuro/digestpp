@@ -43,7 +43,7 @@ public:
 	template<typename C, typename std::enable_if<detail::is_byte<C>::value>::type* = nullptr>
 	inline hasher<T, mixin::skein_mixin>& set_personalization(const C* personalization, size_t personalization_len)
 	{
-		return set_personalization(std::string(reinterpret_cast<const char*>(personalization), personalization_len));
+		return set_personalization(personalization_len ? std::string(reinterpret_cast<const char*>(personalization), personalization_len) : std::string());
 	}
 
 	/**
@@ -97,7 +97,7 @@ public:
 	template<typename C, typename std::enable_if<detail::is_byte<C>::value>::type* = nullptr>
 	inline hasher<T, mixin::skein_mixin>& set_nonce(const C* nonce, size_t nonce_len)
 	{
-		return set_nonce(std::string(reinterpret_cast<const char*>(nonce), nonce_len));
+		return set_nonce(nonce_len ? std::string(reinterpret_cast<const char*>(nonce), nonce_len) : std::string());
 	}
 };
 

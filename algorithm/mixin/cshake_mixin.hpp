@@ -43,7 +43,7 @@ public:
 	template<typename C, typename std::enable_if<detail::is_byte<C>::value>::type* = nullptr>
 	inline hasher<T, mixin::cshake_mixin>& set_function_name(const C* function_name, size_t function_name_len)
 	{
-		return set_function_name(std::string(reinterpret_cast<const char*>(function_name), function_name_len));
+		return set_function_name(function_name_len ? std::string(reinterpret_cast<const char*>(function_name), function_name_len) : std::string());
 	}
 
 	/**
@@ -70,7 +70,7 @@ public:
 	template<typename C, typename std::enable_if<detail::is_byte<C>::value>::type* = nullptr>
 	inline hasher<T, mixin::cshake_mixin>& set_customization(const C* customization, size_t customization_len)
 	{
-		return set_customization(std::string(reinterpret_cast<const char*>(customization), customization_len));
+		return set_customization(customization_len ? std::string(reinterpret_cast<const char*>(customization), customization_len) : std::string());
 	}
 };
 

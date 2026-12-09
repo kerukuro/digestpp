@@ -44,7 +44,7 @@ public:
 	template<typename C, typename std::enable_if<detail::is_byte<C>::value>::type* = nullptr>
 	inline hasher<T, mixin::k12m14_mixin>& set_customization(const C* customization, size_t customization_len)
 	{
-		return set_customization(std::string(reinterpret_cast<const char*>(customization), customization_len));
+		return set_customization(customization_len ? std::string(reinterpret_cast<const char*>(customization), customization_len) : std::string());
 	}
 };
 
