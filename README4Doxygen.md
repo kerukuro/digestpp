@@ -98,8 +98,10 @@ std::cout << xof.absorb("data").hexsqueeze(64) << std::endl; // Get 64 bytes as 
 ### Constant-Time Digest Comparison
 Use `digestpp::constant_time_equal` when comparing MACs or digests to avoid timing side channels:
 ````cpp
+std::string expected_mac = "26a40267e115c0eefd22a20e003353747146a031c1c382cf64080f8c0509a7a8";
 std::string mac = digestpp::kmac256(256).set_key("secret").absorb("data").hexdigest();
 bool ok = digestpp::constant_time_equal(mac, expected_mac);
+std::cout << "MAC is valid: " << ok << std::endl;
 ````
 
 ## Hasher class
