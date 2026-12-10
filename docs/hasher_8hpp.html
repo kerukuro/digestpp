@@ -87,7 +87,8 @@ $(function(){ initResizable(false); });
 <div class="header">
   <div class="summary">
 <a href="#nested-classes">Classes</a> &#124;
-<a href="#namespaces">Namespaces</a>  </div>
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">hasher.hpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
@@ -104,6 +105,9 @@ $(function(){ initResizable(false); });
 <code>#include &quot;<a class="el" href="traits_8hpp_source.html">detail/traits.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="stream__width__fixer_8hpp_source.html">detail/stream_width_fixer.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="null__mixin_8hpp_source.html">algorithm/mixin/null_mixin.hpp</a>&quot;</code><br />
+<code>#include &lt;cstddef&gt;</code><br />
+<code>#include &lt;stdexcept&gt;</code><br />
+<code>#include &lt;type_traits&gt;</code><br />
 </div>
 <p><a href="hasher_8hpp_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
@@ -118,6 +122,25 @@ Namespaces</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedigestpp.html">digestpp</a></td></tr>
 <tr class="memdesc:namespacedigestpp"><td class="mdescLeft">&#160;</td><td class="mdescRight">digestpp namespace <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:accd9f45d98f46d5b2de95c2f57517e87" id="r_accd9f45d98f46d5b2de95c2f57517e87"><td class="memTemplParams" colspan="2">template&lt;typename T , typename std::enable_if&lt; <a class="el" href="structdigestpp_1_1detail_1_1is__byte.html">detail::is_byte</a>&lt; T &gt;::value &gt;::type *  = nullptr&gt; </td></tr>
+<tr class="memitem:accd9f45d98f46d5b2de95c2f57517e87"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedigestpp.html#accd9f45d98f46d5b2de95c2f57517e87">digestpp::constant_time_equal</a> (const T *a, const T *b, size_t len) noexcept</td></tr>
+<tr class="memdesc:accd9f45d98f46d5b2de95c2f57517e87"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compare two byte buffers of equal length in constant time.  <br /></td></tr>
+<tr class="separator:accd9f45d98f46d5b2de95c2f57517e87"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3d8a8390e5f1cd122d05419982c22a3a" id="r_a3d8a8390e5f1cd122d05419982c22a3a"><td class="memTemplParams" colspan="2">template&lt;typename T , typename std::enable_if&lt; <a class="el" href="structdigestpp_1_1detail_1_1is__byte.html">detail::is_byte</a>&lt; T &gt;::value &gt;::type *  = nullptr&gt; </td></tr>
+<tr class="memitem:a3d8a8390e5f1cd122d05419982c22a3a"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedigestpp.html#a3d8a8390e5f1cd122d05419982c22a3a">digestpp::constant_time_equal</a> (const std::basic_string&lt; T &gt; &amp;a, const std::basic_string&lt; T &gt; &amp;b) noexcept</td></tr>
+<tr class="memdesc:a3d8a8390e5f1cd122d05419982c22a3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compare two byte strings in constant time (with respect to their contents).  <br /></td></tr>
+<tr class="separator:a3d8a8390e5f1cd122d05419982c22a3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a94fed53e6d39c39d5f6f444691fc39ea" id="r_a94fed53e6d39c39d5f6f444691fc39ea"><td class="memTemplParams" colspan="2">template&lt;typename T , typename std::enable_if&lt; <a class="el" href="structdigestpp_1_1detail_1_1is__byte.html">detail::is_byte</a>&lt; T &gt;::value &gt;::type *  = nullptr&gt; </td></tr>
+<tr class="memitem:a94fed53e6d39c39d5f6f444691fc39ea"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedigestpp.html#a94fed53e6d39c39d5f6f444691fc39ea">digestpp::constant_time_equal</a> (const std::vector&lt; T &gt; &amp;a, const std::vector&lt; T &gt; &amp;b) noexcept</td></tr>
+<tr class="memdesc:a94fed53e6d39c39d5f6f444691fc39ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compare two byte vectors in constant time (with respect to their contents).  <br /></td></tr>
+<tr class="separator:a94fed53e6d39c39d5f6f444691fc39ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6a9281c51476f3ac7e9084c8cdef2b05" id="r_a6a9281c51476f3ac7e9084c8cdef2b05"><td class="memTemplParams" colspan="2">template&lt;typename T , size_t N, typename std::enable_if&lt; <a class="el" href="structdigestpp_1_1detail_1_1is__byte.html">detail::is_byte</a>&lt; T &gt;::value &gt;::type *  = nullptr&gt; </td></tr>
+<tr class="memitem:a6a9281c51476f3ac7e9084c8cdef2b05"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedigestpp.html#a6a9281c51476f3ac7e9084c8cdef2b05">digestpp::constant_time_equal</a> (const std::array&lt; T, N &gt; &amp;a, const std::array&lt; T, N &gt; &amp;b) noexcept</td></tr>
+<tr class="memdesc:a6a9281c51476f3ac7e9084c8cdef2b05"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compare two fixed-size byte arrays in constant time.  <br /></td></tr>
+<tr class="separator:a6a9281c51476f3ac7e9084c8cdef2b05"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 </div><!-- contents -->
 <!-- start footer part -->

@@ -350,15 +350,34 @@ struct scoped_zero
 	size_t len;
 };
 
-// Encode a byte buffer as a lowercase hexadecimal string (locale-independent).
+// Prevent the compiler from reasoning about a value to introduce secret-dependent branches.
+template<typename T>
+DIGESTPP_ALWAYS_INLINE T ct_barrier(T val) noexcept
+{
+#if defined(__GNUC__) || defined(__clang__)
+	__asm__ __volatile__("" : "+r"(val));
+	return val;
+#else
+	volatile T v = val;
+	return v;
+#endif
+}
+
+// Convert a 4-bit nibble (0..15) to lowercase ASCII hex without branches or table lookups.
+DIGESTPP_ALWAYS_INLINE char nibble_to_hex(uint32_t nibble) noexcept
+{
+	uint32_t mask = ct_barrier(static_cast<uint32_t>(9u - nibble)) >> 31;
+	return static_cast<char>('0' + nibble + mask * 39u);
+}
+
+// Encode a byte buffer as a lowercase hexadecimal string (locale-independent, table-free).
 inline std::string bytes_to_hex(const unsigned char* data, size_t len)
 {
-	static const char hex[] = "0123456789abcdef";
 	std::string res(len * 2, '\0');
 	for (size_t i = 0; i < len; ++i)
 	{
-		res[2 * i] = hex[data[i] >> 4];
-		res[2 * i + 1] = hex[data[i] & 0x0fu];
+		res[2 * i] = nibble_to_hex(static_cast<uint32_t>(data[i] >> 4));
+		res[2 * i + 1] = nibble_to_hex(static_cast<uint32_t>(data[i] & 0x0fu));
 	}
 	return res;
 }

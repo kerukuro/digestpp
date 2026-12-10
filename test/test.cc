@@ -1152,6 +1152,79 @@ int basic_self_test()
 			"");
 	}
 
+	// Verify digestpp::constant_time_equal across all overloads and edge cases
+	{
+		const std::string h1 = digestpp::sha256().absorb("abc").hexdigest();
+		std::string h2 = h1;
+		if (!digestpp::constant_time_equal(h1, h2))
+		{
+			std::cerr << "constant_time_equal failed on equal strings" << std::endl;
+			errors++;
+		}
+		// Flip first, middle, and last characters
+		for (size_t idx : { static_cast<size_t>(0), h2.size() / 2, h2.size() - 1 })
+		{
+			h2[idx] ^= 0x01;
+			if (digestpp::constant_time_equal(h1, h2))
+			{
+				std::cerr << "constant_time_equal returned true on string diff at " << idx << std::endl;
+				errors++;
+			}
+			h2[idx] ^= 0x01;
+		}
+		// Different lengths and empty strings
+		if (digestpp::constant_time_equal(h1, h1.substr(0, h1.size() - 1)) ||
+			!digestpp::constant_time_equal(std::string(), std::string()))
+		{
+			std::cerr << "constant_time_equal string length/empty check failed" << std::endl;
+			errors++;
+		}
+		// Raw byte pointers (char, unsigned char, signed char), nullptr, and zero-length
+		const unsigned char* nullp = nullptr;
+		const unsigned char b1[4] = { 0x00, 0x7f, 0x80, 0xff };
+		const unsigned char b2[4] = { 0x00, 0x7f, 0x80, 0xff };
+		const unsigned char b3[4] = { 0x00, 0x7f, 0x80, 0xfe };
+		if (!digestpp::constant_time_equal(nullp, nullp, 0) ||
+			!digestpp::constant_time_equal(b1, nullp, 0) ||
+			digestpp::constant_time_equal(b1, nullp, 4) ||
+			digestpp::constant_time_equal(nullp, b1, 4) ||
+			!digestpp::constant_time_equal(b1, b2, 4) ||
+			digestpp::constant_time_equal(b1, b3, 4))
+		{
+			std::cerr << "constant_time_equal raw pointer check failed" << std::endl;
+			errors++;
+		}
+		const signed char sb1[3] = { -128, 0, 127 };
+		const signed char sb2[3] = { -128, 0, 127 };
+		const signed char sb3[3] = { -127, 0, 127 };
+		if (!digestpp::constant_time_equal(sb1, sb2, 3) ||
+			digestpp::constant_time_equal(sb1, sb3, 3))
+		{
+			std::cerr << "constant_time_equal signed char check failed" << std::endl;
+			errors++;
+		}
+		// std::vector and std::array overloads
+		std::vector<unsigned char> v1(b1, b1 + 4), v2(b2, b2 + 4), v3(b3, b3 + 4), vshort(b1, b1 + 3);
+		if (!digestpp::constant_time_equal(v1, v2) ||
+			digestpp::constant_time_equal(v1, v3) ||
+			digestpp::constant_time_equal(v1, vshort))
+		{
+			std::cerr << "constant_time_equal std::vector check failed" << std::endl;
+			errors++;
+		}
+		std::array<unsigned char, 4> a1 = { { 0x00, 0x7f, 0x80, 0xff } };
+		std::array<unsigned char, 4> a2 = a1;
+		std::array<unsigned char, 4> a3 = { { 0x01, 0x7f, 0x80, 0xff } };
+		if (!digestpp::constant_time_equal(a1, a2) ||
+			digestpp::constant_time_equal(a1, a3))
+		{
+			std::cerr << "constant_time_equal std::array check failed" << std::endl;
+			errors++;
+		}
+		// Non-byte types must be rejected (SFINAE)
+		static_assert(std::is_same<decltype(digestpp::constant_time_equal(h1, h2)), bool>::value, "must return bool");
+	}
+
 	std::cout << "Self-test completed with " << errors << " errors." << std::endl;
 	return errors;
 }

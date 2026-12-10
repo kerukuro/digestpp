@@ -95,6 +95,12 @@ digestpp::cshake256 xof;
 xof.set_customization("My Custom Protocol");
 std::cout << xof.absorb("data").hexsqueeze(64) << std::endl; // Get 64 bytes as hex
 ````
+### Constant-Time Digest Comparison
+Use `digestpp::constant_time_equal` when comparing MACs or digests to avoid timing side channels:
+````cpp
+std::string mac = digestpp::kmac256(256).set_key("secret").absorb("data").hexdigest();
+bool ok = digestpp::constant_time_equal(mac, expected_mac);
+````
 
 ## Hasher class
 
@@ -291,7 +297,7 @@ A: BLAKE2 has many variants that produce incompatible digests for the same outpu
 
 * Included providers are written in standard C++ and may be slower than SIMD optimized implementations.
 * Only complete bytes are supported for input and output.
-* No attempts were made to make the implementation of every algorithm constant time.
+* Five table-based algorithms (ECHO, Grøstl, Kupyna, Whirlpool, and Streebog) are not constant time. All other 16 algorithms are constant time.
 
 ## Thread Safety
 

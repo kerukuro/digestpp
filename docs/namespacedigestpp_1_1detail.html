@@ -313,6 +313,11 @@ Functions</h2></td></tr>
 <tr class="separator:adfef2df85dc85e29757c41300e5d66c2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a961b4f8c8473385730e8482b1c510136" id="r_a961b4f8c8473385730e8482b1c510136"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a961b4f8c8473385730e8482b1c510136">zero_memory</a> (std::string &amp;s)</td></tr>
 <tr class="separator:a961b4f8c8473385730e8482b1c510136"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1320db8e194325ea269775950141f430" id="r_a1320db8e194325ea269775950141f430"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
+<tr class="memitem:a1320db8e194325ea269775950141f430"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="functions_8hpp.html#a6216c22fe68d403138cb261c88d6f8eb">DIGESTPP_ALWAYS_INLINE</a> T&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a1320db8e194325ea269775950141f430">ct_barrier</a> (T val) noexcept</td></tr>
+<tr class="separator:a1320db8e194325ea269775950141f430"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afeefae01795c21f0d7a8b07e41131e51" id="r_afeefae01795c21f0d7a8b07e41131e51"><td class="memItemLeft" align="right" valign="top"><a class="el" href="functions_8hpp.html#a6216c22fe68d403138cb261c88d6f8eb">DIGESTPP_ALWAYS_INLINE</a> char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afeefae01795c21f0d7a8b07e41131e51">nibble_to_hex</a> (uint32_t nibble) noexcept</td></tr>
+<tr class="separator:afeefae01795c21f0d7a8b07e41131e51"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a97c27ea5705c9db60b8fd9b2777773eb" id="r_a97c27ea5705c9db60b8fd9b2777773eb"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a97c27ea5705c9db60b8fd9b2777773eb">bytes_to_hex</a> (const unsigned char *data, size_t len)</td></tr>
 <tr class="separator:a97c27ea5705c9db60b8fd9b2777773eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aedfa6029832a6d884e6c287138b4bb08" id="r_aedfa6029832a6d884e6c287138b4bb08"><td class="memTemplParams" colspan="2">template&lt;typename T , size_t N&gt; </td></tr>
@@ -546,6 +551,33 @@ template&lt;typename T , typename TF &gt; </div>
 
 </div>
 </div>
+<a id="a1320db8e194325ea269775950141f430" name="a1320db8e194325ea269775950141f430"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1320db8e194325ea269775950141f430">&#9670;&#160;</a></span>ct_barrier()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="functions_8hpp.html#a6216c22fe68d403138cb261c88d6f8eb">DIGESTPP_ALWAYS_INLINE</a> T digestpp::detail::ct_barrier </td>
+          <td>(</td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>val</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a228e41315c6c861ec7c7672b5d17450b" name="a228e41315c6c861ec7c7672b5d17450b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a228e41315c6c861ec7c7672b5d17450b">&#9670;&#160;</a></span>from_be()</h2>
 
@@ -665,6 +697,31 @@ template&lt;typename T &gt; </div>
           <td></td>
         </tr>
       </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afeefae01795c21f0d7a8b07e41131e51" name="afeefae01795c21f0d7a8b07e41131e51"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afeefae01795c21f0d7a8b07e41131e51">&#9670;&#160;</a></span>nibble_to_hex()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="functions_8hpp.html#a6216c22fe68d403138cb261c88d6f8eb">DIGESTPP_ALWAYS_INLINE</a> char digestpp::detail::nibble_to_hex </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>nibble</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 </div>

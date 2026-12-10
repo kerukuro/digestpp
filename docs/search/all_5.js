@@ -31,6 +31,6 @@ var searchData=
   ['example9_28',['example9',['../examples_8cc.html#a074faec0db51eadaee218427c7d5d885',1,'examples.cc']]],
   ['examples_29',['Examples',['../index.html#autotoc_md2',1,'']]],
   ['examples_2ecc_30',['examples.cc',['../examples_8cc.html',1,'']]],
-  ['extendable_20output_20functions_31',['Extendable output functions',['../index.html#autotoc_md18',1,'']]],
+  ['extendable_20output_20functions_31',['Extendable output functions',['../index.html#autotoc_md19',1,'']]],
   ['extendable_20output_20functions_20xof_32',['Extendable Output Functions (XOF)',['../index.html#autotoc_md12',1,'']]]
 ];

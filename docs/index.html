@@ -127,9 +127,9 @@ Working with Strings</h2>
 <div class="line">x.<a class="code hl_function" href="classdigestpp_1_1hasher.html#a24dd992942efbd02af353366e186625e">absorb</a>(<span class="stringliteral">&quot;The quick brown fox &quot;</span>);</div>
 <div class="line">x.<a class="code hl_function" href="classdigestpp_1_1hasher.html#a24dd992942efbd02af353366e186625e">absorb</a>(<span class="stringliteral">&quot;jumps over the lazy dog&quot;</span>);</div>
 <div class="line">std::cout &lt;&lt; x.<a class="code hl_function" href="classdigestpp_1_1hasher.html#a1bc08bdd98e7580e14f8f9b971708c54">hexdigest</a>() &lt;&lt; std::endl;</div>
-<div class="ttc" id="aclassdigestpp_1_1hasher_html"><div class="ttname"><a href="classdigestpp_1_1hasher.html">digestpp::hasher</a></div><div class="ttdoc">Main class template implementing the public API for hashing.</div><div class="ttdef"><b>Definition</b> hasher.hpp:39</div></div>
-<div class="ttc" id="aclassdigestpp_1_1hasher_html_a1bc08bdd98e7580e14f8f9b971708c54"><div class="ttname"><a href="classdigestpp_1_1hasher.html#a1bc08bdd98e7580e14f8f9b971708c54">digestpp::hasher::hexdigest</a></div><div class="ttdeci">std::string hexdigest() const</div><div class="ttdoc">Return hex digest of absorbed data.</div><div class="ttdef"><b>Definition</b> hasher.hpp:395</div></div>
-<div class="ttc" id="aclassdigestpp_1_1hasher_html_a24dd992942efbd02af353366e186625e"><div class="ttname"><a href="classdigestpp_1_1hasher.html#a24dd992942efbd02af353366e186625e">digestpp::hasher::absorb</a></div><div class="ttdeci">hasher &amp; absorb(const T *data, size_t len)</div><div class="ttdoc">Absorbs bytes from a C-style pointer to character buffer.</div><div class="ttdef"><b>Definition</b> hasher.hpp:88</div></div>
+<div class="ttc" id="aclassdigestpp_1_1hasher_html"><div class="ttname"><a href="classdigestpp_1_1hasher.html">digestpp::hasher</a></div><div class="ttdoc">Main class template implementing the public API for hashing.</div><div class="ttdef"><b>Definition</b> hasher.hpp:42</div></div>
+<div class="ttc" id="aclassdigestpp_1_1hasher_html_a1bc08bdd98e7580e14f8f9b971708c54"><div class="ttname"><a href="classdigestpp_1_1hasher.html#a1bc08bdd98e7580e14f8f9b971708c54">digestpp::hasher::hexdigest</a></div><div class="ttdeci">std::string hexdigest() const</div><div class="ttdoc">Return hex digest of absorbed data.</div><div class="ttdef"><b>Definition</b> hasher.hpp:398</div></div>
+<div class="ttc" id="aclassdigestpp_1_1hasher_html_a24dd992942efbd02af353366e186625e"><div class="ttname"><a href="classdigestpp_1_1hasher.html#a24dd992942efbd02af353366e186625e">digestpp::hasher::absorb</a></div><div class="ttdeci">hasher &amp; absorb(const T *data, size_t len)</div><div class="ttdoc">Absorbs bytes from a C-style pointer to character buffer.</div><div class="ttdef"><b>Definition</b> hasher.hpp:91</div></div>
 </div><!-- fragment --> <h2><a class="anchor" id="autotoc_md6"></a>
 Hashing Binary Data</h2>
 <p>Absorb data from standard containers (like <code>std::vector</code>) or raw C-arrays: </p><div class="fragment"><div class="line"><span class="comment">// From a vector&lt;unsigned char&gt;</span></div>
@@ -175,7 +175,13 @@ cSHAKE-256 with customization:</h3>
 <div class="fragment"><div class="line"><a class="code hl_class" href="classdigestpp_1_1hasher.html">digestpp::cshake256</a> xof;</div>
 <div class="line">xof.set_customization(<span class="stringliteral">&quot;My Custom Protocol&quot;</span>);</div>
 <div class="line">std::cout &lt;&lt; xof.absorb(<span class="stringliteral">&quot;data&quot;</span>).hexsqueeze(64) &lt;&lt; std::endl; <span class="comment">// Get 64 bytes as hex</span></div>
-</div><!-- fragment --><h1><a class="anchor" id="autotoc_md15"></a>
+</div><!-- fragment --> <h2><a class="anchor" id="autotoc_md15"></a>
+Constant-Time Digest Comparison</h2>
+<p>Use <code><a class="el" href="namespacedigestpp.html#accd9f45d98f46d5b2de95c2f57517e87" title="Compare two byte buffers of equal length in constant time.">digestpp::constant_time_equal</a></code> when comparing MACs or digests to avoid timing side channels: </p><div class="fragment"><div class="line">std::string mac = <a class="code hl_typedef" href="group___k_m_a_c.html#ga6f9055e092dd623dc74cf4b0588cb437">digestpp::kmac256</a>(256).set_key(<span class="stringliteral">&quot;secret&quot;</span>).absorb(<span class="stringliteral">&quot;data&quot;</span>).hexdigest();</div>
+<div class="line"><span class="keywordtype">bool</span> ok = <a class="code hl_function" href="namespacedigestpp.html#accd9f45d98f46d5b2de95c2f57517e87">digestpp::constant_time_equal</a>(mac, expected_mac);</div>
+<div class="ttc" id="agroup___k_m_a_c_html_ga6f9055e092dd623dc74cf4b0588cb437"><div class="ttname"><a href="group___k_m_a_c.html#ga6f9055e092dd623dc74cf4b0588cb437">digestpp::kmac256</a></div><div class="ttdeci">hasher&lt; detail::kmac_provider&lt; 256, false &gt;, mixin::kmac_mixin &gt; kmac256</div><div class="ttdoc">KMAC256 in hash mode.</div><div class="ttdef"><b>Definition</b> kmac.hpp:125</div></div>
+<div class="ttc" id="anamespacedigestpp_html_accd9f45d98f46d5b2de95c2f57517e87"><div class="ttname"><a href="namespacedigestpp.html#accd9f45d98f46d5b2de95c2f57517e87">digestpp::constant_time_equal</a></div><div class="ttdeci">bool constant_time_equal(const T *a, const T *b, size_t len) noexcept</div><div class="ttdoc">Compare two byte buffers of equal length in constant time.</div><div class="ttdef"><b>Definition</b> hasher.hpp:443</div></div>
+</div><!-- fragment --><h1><a class="anchor" id="autotoc_md16"></a>
 Hasher class</h1>
 <p>Hasher is the main class template implementing the public API for hashing.</p>
 <p>It has two template parameters:</p><ul>
@@ -261,9 +267,9 @@ Hasher class</h1>
 <div class="line"><span class="keyword">typedef</span> hasher&lt;detail::blake_provider, detail::blake_mixin&gt; blake;</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// ...</span></div>
-</div><!-- fragment --><h1><a class="anchor" id="autotoc_md16"></a>
+</div><!-- fragment --><h1><a class="anchor" id="autotoc_md17"></a>
 Supported algorithms</h1>
-<h2><a class="anchor" id="autotoc_md17"></a>
+<h2><a class="anchor" id="autotoc_md18"></a>
 Hash functions</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -329,7 +335,7 @@ Hash functions</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">N/A   </td><td class="markdownTableBodyNone"><a class="el" href="group___whirlpool.html#ga9b36dbe93f2f5dd08638f108d94f7b14" title="Whirlpool hash function.">digestpp::whirlpool</a>   </td><td class="markdownTableBodyNone">Whirlpool   </td><td class="markdownTableBodyNone">✅Secure   </td><td class="markdownTableBodyNone">512   </td><td class="markdownTableBodyNone">-   </td></tr>
 </table>
-<h2><a class="anchor" id="autotoc_md18"></a>
+<h2><a class="anchor" id="autotoc_md19"></a>
 Extendable output functions</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -373,7 +379,7 @@ Extendable output functions</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><a class="el" href="group___skein.html#gaf11db7a8a4a8458bdfbeae3cccf9f389" title="Skein1024 in XOF mode.">digestpp::skein1024_xof</a>   </td><td class="markdownTableBodyNone">Skein1024 in XOF mode   </td><td class="markdownTableBodyNone">✅Secure   </td><td class="markdownTableBodyNone">personalization, key, nonce   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md19"></a>
+<h1><a class="anchor" id="autotoc_md20"></a>
 Design rationale in questions and answers</h1>
 <p>Q: What is the difference between a hash function with variable output size and an extendable output function (XOF)?</p>
 <p>A: Hash functions require the digest size to be known at the moment of initialization and normally produce unrelated outputs for different digest sizes. For example, <code>blake2b(256)</code> and <code>blake2b(512)</code> produce completely different digests. XOFs are functions that do not need to know the output size in advance and can produce outputs of arbitrary length. Bytes generated by XOFs depend only on the input data, not on the digest size. It is generally recommended to use hash functions instead of XOFs when the output size is known in advance.</p>
@@ -389,14 +395,14 @@ Design rationale in questions and answers</h1>
 <p>A: Skein256, Skein512, and Skein1024 are different algorithms. Each of them can produce digests of any size. The outputs are unrelated, e.g., <code>skein256(256)</code> != <code>skein512(256)</code> != <code>skein1024(256)</code>. Internally all Skein variants are implemented using one template class.</p>
 <p>Q: Why are there so many typedefs for the BLAKE2 hash function?</p>
 <p>A: BLAKE2 has many variants that produce incompatible digests for the same output sizes. We support different variants via different typedefs. For the 512-bit version, <code>blake2b</code> is the oldest algorithm, which can produce digests of any size up to 512 bits. <code>blake2xb</code> can be used to produce larger digests but requires the output size to be known in advance; it can't be merged with <code>blake2b</code> because their outputs are different for the same digest sizes. <code>blake2xb_xof</code> can be used in XOF mode when the output size is not known in advance. Then there is a 256-bit version <code>blake2s</code> which supports all these variants as well. Internally all BLAKE2 variants are implemented using one template class.</p>
-<h1><a class="anchor" id="autotoc_md20"></a>
+<h1><a class="anchor" id="autotoc_md21"></a>
 Known limitations</h1>
 <ul>
 <li>Included providers are written in standard C++ and may be slower than SIMD optimized implementations.</li>
 <li>Only complete bytes are supported for input and output.</li>
-<li>No attempts were made to make the implementation of every algorithm constant time.</li>
+<li>Five table-based algorithms (ECHO, Grøstl, Kupyna, Whirlpool, and Streebog) are not constant time. All other 16 algorithms are constant time.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md21"></a>
+<h1><a class="anchor" id="autotoc_md22"></a>
 Thread Safety</h1>
 <p>The library follows standard C++ thread safety guarantees:</p>
 <ul>
@@ -404,7 +410,7 @@ Thread Safety</h1>
 <li><b>Shared objects:</b> It is <b>not</b> safe to modify a single <code>hasher</code> instance from multiple threads concurrently. Methods that modify the internal state (such as <code>absorb</code>, <code>squeeze</code>, <code>reset</code>) require external synchronization (e.g., using <code>std::mutex</code>) if called from different threads on the same object.</li>
 <li><b>Const methods:</b> It is safe to call <code>const</code> methods (such as <code>digest</code>, <code>hexdigest</code>) from multiple threads, provided the object is not being modified by another thread at the same time.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md22"></a>
+<h1><a class="anchor" id="autotoc_md23"></a>
 Reference documentation</h1>
 <p>Reference documentation is here: <a href="https://kerukuro.github.io/digestpp/">https://kerukuro.github.io/digestpp/</a> </p>
 </div></div><!-- PageDoc -->

@@ -2,7 +2,7 @@ var searchData=
 [
   ['operator_3c_3c_0',['operator&lt;&lt;',['../namespacedigestpp_1_1detail.html#aedfa6029832a6d884e6c287138b4bb08',1,'digestpp::detail']]],
   ['options_1',['Output Options',['../index.html#autotoc_md8',1,'']]],
-  ['output_20functions_2',['Extendable output functions',['../index.html#autotoc_md18',1,'']]],
+  ['output_20functions_2',['Extendable output functions',['../index.html#autotoc_md19',1,'']]],
   ['output_20functions_20xof_3',['Extendable Output Functions (XOF)',['../index.html#autotoc_md12',1,'']]],
   ['output_20options_4',['Output Options',['../index.html#autotoc_md8',1,'']]],
   ['output_20size_20runtime_20vs_20compile_20time_5',['Specifying Output Size (Runtime vs Compile-time)',['../index.html#autotoc_md4',1,'']]],

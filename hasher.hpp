@@ -428,6 +428,80 @@ private:
 	HashProvider provider;
 };
 
+/**
+ * \brief Compare two byte buffers of equal length in constant time.
+ *
+ * Compares all \p len bytes without early exit to avoid timing side channels
+ * when verifying MACs or cryptographic digests.
+ *
+ * \param[in] a Pointer to the first byte buffer (char, signed char, or unsigned char)
+ * \param[in] b Pointer to the second byte buffer (char, signed char, or unsigned char)
+ * \param[in] len Number of bytes to compare
+ * \return true if both buffers contain identical bytes (or if \p len is 0), false otherwise
+ */
+template<typename T, typename std::enable_if<detail::is_byte<T>::value>::type* = nullptr>
+inline bool constant_time_equal(const T* a, const T* b, size_t len) noexcept
+{
+	if (!len)
+		return true;
+	if (!a || !b)
+		return false;
+	uint32_t diff = 0;
+	for (size_t i = 0; i < len; ++i)
+		diff |= static_cast<uint32_t>(static_cast<unsigned char>(a[i]) ^ static_cast<unsigned char>(b[i]));
+	diff = detail::ct_barrier(diff);
+	return static_cast<bool>((~diff & (diff - 1u)) >> 31);
+}
+
+/**
+ * \brief Compare two byte strings in constant time (with respect to their contents).
+ *
+ * Returns false immediately if the string lengths differ; otherwise compares all
+ * bytes without early exit.
+ *
+ * \param[in] a First string (e.g., hex or binary digest)
+ * \param[in] b Second string
+ * \return true if the strings have equal length and identical contents, false otherwise
+ */
+template<typename T, typename std::enable_if<detail::is_byte<T>::value>::type* = nullptr>
+inline bool constant_time_equal(const std::basic_string<T>& a, const std::basic_string<T>& b) noexcept
+{
+	if (a.size() != b.size())
+		return false;
+	return constant_time_equal(a.data(), b.data(), a.size());
+}
+
+/**
+ * \brief Compare two byte vectors in constant time (with respect to their contents).
+ *
+ * Returns false immediately if the vector sizes differ; otherwise compares all
+ * bytes without early exit.
+ *
+ * \param[in] a First byte vector
+ * \param[in] b Second byte vector
+ * \return true if the vectors have equal size and identical contents, false otherwise
+ */
+template<typename T, typename std::enable_if<detail::is_byte<T>::value>::type* = nullptr>
+inline bool constant_time_equal(const std::vector<T>& a, const std::vector<T>& b) noexcept
+{
+	if (a.size() != b.size())
+		return false;
+	return constant_time_equal(a.data(), b.data(), a.size());
+}
+
+/**
+ * \brief Compare two fixed-size byte arrays in constant time.
+ *
+ * \param[in] a First byte array
+ * \param[in] b Second byte array
+ * \return true if both arrays contain identical bytes, false otherwise
+ */
+template<typename T, size_t N, typename std::enable_if<detail::is_byte<T>::value>::type* = nullptr>
+inline bool constant_time_equal(const std::array<T, N>& a, const std::array<T, N>& b) noexcept
+{
+	return constant_time_equal(a.data(), b.data(), N);
+}
+
 
 } // namespace digestpp
 

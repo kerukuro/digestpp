@@ -88,7 +88,8 @@ $(function(){ initResizable(false); });
   <div class="summary">
 <a href="#namespaces">Namespaces</a> &#124;
 <a href="#nested-classes">Classes</a> &#124;
-<a href="#typedef-members">Typedefs</a>  </div>
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">digestpp Namespace Reference</div></div>
 </div><!--header-->
 <div class="contents">
@@ -260,10 +261,203 @@ Typedefs</h2></td></tr>
 <tr class="memitem:ga9b36dbe93f2f5dd08638f108d94f7b14" id="r_ga9b36dbe93f2f5dd08638f108d94f7b14"><td class="memItemLeft" align="right" valign="top">typedef <a class="el" href="classdigestpp_1_1hasher.html">hasher</a>&lt; <a class="el" href="classdigestpp_1_1detail_1_1whirlpool__provider.html">detail::whirlpool_provider</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___whirlpool.html#ga9b36dbe93f2f5dd08638f108d94f7b14">whirlpool</a></td></tr>
 <tr class="memdesc:ga9b36dbe93f2f5dd08638f108d94f7b14"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whirlpool hash function.  <br /></td></tr>
 <tr class="separator:ga9b36dbe93f2f5dd08638f108d94f7b14"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:accd9f45d98f46d5b2de95c2f57517e87" id="r_accd9f45d98f46d5b2de95c2f57517e87"><td class="memTemplParams" colspan="2">template&lt;typename T , typename std::enable_if&lt; <a class="el" href="structdigestpp_1_1detail_1_1is__byte.html">detail::is_byte</a>&lt; T &gt;::value &gt;::type *  = nullptr&gt; </td></tr>
+<tr class="memitem:accd9f45d98f46d5b2de95c2f57517e87"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#accd9f45d98f46d5b2de95c2f57517e87">constant_time_equal</a> (const T *a, const T *b, size_t len) noexcept</td></tr>
+<tr class="memdesc:accd9f45d98f46d5b2de95c2f57517e87"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compare two byte buffers of equal length in constant time.  <br /></td></tr>
+<tr class="separator:accd9f45d98f46d5b2de95c2f57517e87"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3d8a8390e5f1cd122d05419982c22a3a" id="r_a3d8a8390e5f1cd122d05419982c22a3a"><td class="memTemplParams" colspan="2">template&lt;typename T , typename std::enable_if&lt; <a class="el" href="structdigestpp_1_1detail_1_1is__byte.html">detail::is_byte</a>&lt; T &gt;::value &gt;::type *  = nullptr&gt; </td></tr>
+<tr class="memitem:a3d8a8390e5f1cd122d05419982c22a3a"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a3d8a8390e5f1cd122d05419982c22a3a">constant_time_equal</a> (const std::basic_string&lt; T &gt; &amp;a, const std::basic_string&lt; T &gt; &amp;b) noexcept</td></tr>
+<tr class="memdesc:a3d8a8390e5f1cd122d05419982c22a3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compare two byte strings in constant time (with respect to their contents).  <br /></td></tr>
+<tr class="separator:a3d8a8390e5f1cd122d05419982c22a3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a94fed53e6d39c39d5f6f444691fc39ea" id="r_a94fed53e6d39c39d5f6f444691fc39ea"><td class="memTemplParams" colspan="2">template&lt;typename T , typename std::enable_if&lt; <a class="el" href="structdigestpp_1_1detail_1_1is__byte.html">detail::is_byte</a>&lt; T &gt;::value &gt;::type *  = nullptr&gt; </td></tr>
+<tr class="memitem:a94fed53e6d39c39d5f6f444691fc39ea"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a94fed53e6d39c39d5f6f444691fc39ea">constant_time_equal</a> (const std::vector&lt; T &gt; &amp;a, const std::vector&lt; T &gt; &amp;b) noexcept</td></tr>
+<tr class="memdesc:a94fed53e6d39c39d5f6f444691fc39ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compare two byte vectors in constant time (with respect to their contents).  <br /></td></tr>
+<tr class="separator:a94fed53e6d39c39d5f6f444691fc39ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6a9281c51476f3ac7e9084c8cdef2b05" id="r_a6a9281c51476f3ac7e9084c8cdef2b05"><td class="memTemplParams" colspan="2">template&lt;typename T , size_t N, typename std::enable_if&lt; <a class="el" href="structdigestpp_1_1detail_1_1is__byte.html">detail::is_byte</a>&lt; T &gt;::value &gt;::type *  = nullptr&gt; </td></tr>
+<tr class="memitem:a6a9281c51476f3ac7e9084c8cdef2b05"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a6a9281c51476f3ac7e9084c8cdef2b05">constant_time_equal</a> (const std::array&lt; T, N &gt; &amp;a, const std::array&lt; T, N &gt; &amp;b) noexcept</td></tr>
+<tr class="memdesc:a6a9281c51476f3ac7e9084c8cdef2b05"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compare two fixed-size byte arrays in constant time.  <br /></td></tr>
+<tr class="separator:a6a9281c51476f3ac7e9084c8cdef2b05"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>digestpp namespace </p>
-</div></div><!-- contents -->
+</div><h2 class="groupheader">Function Documentation</h2>
+<a id="a6a9281c51476f3ac7e9084c8cdef2b05" name="a6a9281c51476f3ac7e9084c8cdef2b05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a9281c51476f3ac7e9084c8cdef2b05">&#9670;&#160;</a></span>constant_time_equal() <span class="overload">[1/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T , size_t N, typename std::enable_if&lt; <a class="el" href="structdigestpp_1_1detail_1_1is__byte.html">detail::is_byte</a>&lt; T &gt;::value &gt;::type *  = nullptr&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool digestpp::constant_time_equal </td>
+          <td>(</td>
+          <td class="paramtype">const std::array&lt; T, N &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::array&lt; T, N &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compare two fixed-size byte arrays in constant time. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">a</td><td>First byte array </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">b</td><td>Second byte array </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true if both arrays contain identical bytes, false otherwise </dd></dl>
+
+</div>
+</div>
+<a id="a3d8a8390e5f1cd122d05419982c22a3a" name="a3d8a8390e5f1cd122d05419982c22a3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d8a8390e5f1cd122d05419982c22a3a">&#9670;&#160;</a></span>constant_time_equal() <span class="overload">[2/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T , typename std::enable_if&lt; <a class="el" href="structdigestpp_1_1detail_1_1is__byte.html">detail::is_byte</a>&lt; T &gt;::value &gt;::type *  = nullptr&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool digestpp::constant_time_equal </td>
+          <td>(</td>
+          <td class="paramtype">const std::basic_string&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::basic_string&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compare two byte strings in constant time (with respect to their contents). </p>
+<p>Returns false immediately if the string lengths differ; otherwise compares all bytes without early exit.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">a</td><td>First string (e.g., hex or binary digest) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">b</td><td>Second string </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true if the strings have equal length and identical contents, false otherwise </dd></dl>
+
+</div>
+</div>
+<a id="a94fed53e6d39c39d5f6f444691fc39ea" name="a94fed53e6d39c39d5f6f444691fc39ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94fed53e6d39c39d5f6f444691fc39ea">&#9670;&#160;</a></span>constant_time_equal() <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T , typename std::enable_if&lt; <a class="el" href="structdigestpp_1_1detail_1_1is__byte.html">detail::is_byte</a>&lt; T &gt;::value &gt;::type *  = nullptr&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool digestpp::constant_time_equal </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compare two byte vectors in constant time (with respect to their contents). </p>
+<p>Returns false immediately if the vector sizes differ; otherwise compares all bytes without early exit.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">a</td><td>First byte vector </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">b</td><td>Second byte vector </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true if the vectors have equal size and identical contents, false otherwise </dd></dl>
+
+</div>
+</div>
+<a id="accd9f45d98f46d5b2de95c2f57517e87" name="accd9f45d98f46d5b2de95c2f57517e87"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#accd9f45d98f46d5b2de95c2f57517e87">&#9670;&#160;</a></span>constant_time_equal() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T , typename std::enable_if&lt; <a class="el" href="structdigestpp_1_1detail_1_1is__byte.html">detail::is_byte</a>&lt; T &gt;::value &gt;::type *  = nullptr&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool digestpp::constant_time_equal </td>
+          <td>(</td>
+          <td class="paramtype">const T *</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T *</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compare two byte buffers of equal length in constant time. </p>
+<p>Compares all <code>len</code> bytes without early exit to avoid timing side channels when verifying MACs or cryptographic digests.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">a</td><td>Pointer to the first byte buffer (char, signed char, or unsigned char) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">b</td><td>Pointer to the second byte buffer (char, signed char, or unsigned char) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">len</td><td>Number of bytes to compare </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true if both buffers contain identical bytes (or if <code>len</code> is 0), false otherwise </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
 Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.12.0

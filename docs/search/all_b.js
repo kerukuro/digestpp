@@ -20,7 +20,7 @@ var searchData=
   ['kmac_5fmixin_2ehpp_17',['kmac_mixin.hpp',['../kmac__mixin_8hpp.html',1,'']]],
   ['kmac_5fprovider_18',['kmac_provider',['../classdigestpp_1_1detail_1_1kmac__provider.html',1,'digestpp::detail::kmac_provider&lt; B, XOF, HS &gt;'],['../classdigestpp_1_1detail_1_1kmac__provider.html#a97d3bb7f302dc60669a0fb94b3a3efb6',1,'digestpp::detail::kmac_provider::kmac_provider(size_t hashsize)'],['../classdigestpp_1_1detail_1_1kmac__provider.html#ae554aa8b14a16811ab95f925e57bfe5f',1,'digestpp::detail::kmac_provider::kmac_provider()'],['../classdigestpp_1_1detail_1_1kmac__provider.html#a7e6988329ba762c5c2a4df42e1bf6ad2',1,'digestpp::detail::kmac_provider::kmac_provider()']]],
   ['kmac_5fprovider_2ehpp_19',['kmac_provider.hpp',['../kmac__provider_8hpp.html',1,'']]],
-  ['known_20limitations_20',['Known limitations',['../index.html#autotoc_md20',1,'']]],
+  ['known_20limitations_20',['Known limitations',['../index.html#autotoc_md21',1,'']]],
   ['kstrv4_21',['KStRv4',['../structdigestpp_1_1detail_1_1skein__functions_3_014_01_4.html#afd36c4aa21f2a1547e1aab934e77448c',1,'digestpp::detail::skein_functions&lt; 4 &gt;::KStRv4()'],['../structdigestpp_1_1detail_1_1skein__functions_3_018_01_4.html#afe25777587feaff15801deb942bae6a5',1,'digestpp::detail::skein_functions&lt; 8 &gt;::KStRv4()'],['../structdigestpp_1_1detail_1_1skein__functions_3_0116_01_4.html#a3794bdbc51d1b1e894307ded4f827779',1,'digestpp::detail::skein_functions&lt; 16 &gt;::KStRv4()']]],
   ['kt128_22',['kt128',['../group___kangaroo_twelve.html#ga6bbb5bfec126f8ac26885a14ea760bad',1,'digestpp']]],
   ['kt256_23',['kt256',['../group___kangaroo_twelve.html#gac77fd2c57cdfccb9409d6bab5e9edf30',1,'digestpp']]],

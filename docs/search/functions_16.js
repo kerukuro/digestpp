@@ -1,4 +1,6 @@
 var searchData=
 [
-  ['zero_5fmemory_0',['zero_memory',['../namespacedigestpp_1_1detail.html#ad8488e9d80053587ba18105e5f4cde02',1,'digestpp::detail::zero_memory(void *v, size_t n)'],['../namespacedigestpp_1_1detail.html#adfef2df85dc85e29757c41300e5d66c2',1,'digestpp::detail::zero_memory(std::array&lt; T, N &gt; &amp;ar)'],['../namespacedigestpp_1_1detail.html#a961b4f8c8473385730e8482b1c510136',1,'digestpp::detail::zero_memory(std::string &amp;s)']]]
+  ['xof_5ftest_0',['xof_test',['../test_8cc.html#aad4c9ed7ee543abab746339593e5b4c9',1,'test.cc']]],
+  ['xor_5fblocks_1',['xor_blocks',['../namespacedigestpp_1_1detail_1_1streebog__functions.html#ae631bc2f5ec43d8718d87baabae33261',1,'digestpp::detail::streebog_functions']]],
+  ['xorf_2',['xorf',['../namespacedigestpp_1_1detail_1_1sm3__functions.html#a41b7fda080f9e4ec8b332e2c258fdd4d',1,'digestpp::detail::sm3_functions']]]
 ];
