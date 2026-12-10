@@ -54,14 +54,15 @@ namespace groestl_functions
 	}
 
 	template<int R>
-	static inline void transform(uint64_t* h, const uint64_t* m)
+	static inline void transform(uint64_t* h, const unsigned char* mp)
 	{
 		uint64_t AQ1[R], AQ2[R], AP1[R], AP2[R];
 
 		for (int column = 0; column < R; column++)
 		{
-			AP1[column] = h[column] ^ m[column];
-			AQ1[column] = m[column];
+			uint64_t mc = load_le<uint64_t>(mp + column * sizeof(uint64_t));
+			AP1[column] = h[column] ^ mc;
+			AQ1[column] = mc;
 		}
 
 		for (uint64_t r = 0; r < (R == 16 ? 14 : 10); r += 2)
@@ -185,12 +186,10 @@ private:
 	{
 		for (size_t blk = 0; blk < num_blks; blk++)
 		{
-			uint64_t M[16];
-			load_le_block(M, mp + block_bytes() * blk, hs > 256 ? 16 : 8);
 			if (hs > 256)
-				groestl_functions::transform<16>(&h[0], M);
+				groestl_functions::transform<16>(&h[0], mp + block_bytes() * blk);
 			else
-				groestl_functions::transform<8>(&h[0], M);
+				groestl_functions::transform<8>(&h[0], mp + block_bytes() * blk);
 		}
 	}
 

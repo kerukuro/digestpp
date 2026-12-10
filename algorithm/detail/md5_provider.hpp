@@ -18,27 +18,41 @@ namespace detail
 
 namespace md5_functions
 {
-	static inline void roundf(int round, uint32_t& a, uint32_t& b, uint32_t& c, uint32_t& d, const uint32_t* M)
+	DIGESTPP_ALWAYS_INLINE uint32_t load_word(const uint32_t* M, size_t i)
 	{
-		a = b + rotate_left(a + (d ^ (b & (c ^ d))) + md5_constants<void>::K[round] + M[round],
+		return M[i];
+	}
+
+	DIGESTPP_ALWAYS_INLINE uint32_t load_word(const unsigned char* M, size_t i)
+	{
+		return load_le<uint32_t>(M + i * sizeof(uint32_t));
+	}
+
+	template<typename Ptr>
+	static inline void roundf(int round, uint32_t& a, uint32_t& b, uint32_t& c, uint32_t& d, const Ptr* M)
+	{
+		a = b + rotate_left(a + (d ^ (b & (c ^ d))) + md5_constants<void>::K[round] + load_word(M, round),
 				md5_constants<void>::S[round]);
 	}
 
-	static inline void roundg(int round, uint32_t& a, uint32_t& b, uint32_t& c, uint32_t& d, const uint32_t* M)
+	template<typename Ptr>
+	static inline void roundg(int round, uint32_t& a, uint32_t& b, uint32_t& c, uint32_t& d, const Ptr* M)
 	{
-		a = b + rotate_left(a + (c ^ (d & (b ^ c))) + md5_constants<void>::K[round] + M[(5 * round + 1) % 16],
+		a = b + rotate_left(a + (c ^ (d & (b ^ c))) + md5_constants<void>::K[round] + load_word(M, (5 * round + 1) % 16),
 				md5_constants<void>::S[round]);
 	}
 
-	static inline void roundh(int round, uint32_t& a, uint32_t& b, uint32_t& c, uint32_t& d, const uint32_t* M)
+	template<typename Ptr>
+	static inline void roundh(int round, uint32_t& a, uint32_t& b, uint32_t& c, uint32_t& d, const Ptr* M)
 	{
-		a = b + rotate_left(a + (b ^ c ^ d) + md5_constants<void>::K[round] + M[(3 * round + 5) % 16],
+		a = b + rotate_left(a + (b ^ c ^ d) + md5_constants<void>::K[round] + load_word(M, (3 * round + 5) % 16),
 				md5_constants<void>::S[round]);
 	}
 
-	static inline void roundi(int round, uint32_t& a, uint32_t& b, uint32_t& c, uint32_t& d, const uint32_t* M)
+	template<typename Ptr>
+	static inline void roundi(int round, uint32_t& a, uint32_t& b, uint32_t& c, uint32_t& d, const Ptr* M)
 	{
-		a = b + rotate_left(a + (c ^ (b | ~d)) + md5_constants<void>::K[round] + M[(7 * round) % 16],
+		a = b + rotate_left(a + (c ^ (b | ~d)) + md5_constants<void>::K[round] + load_word(M, (7 * round) % 16),
 				md5_constants<void>::S[round]);
 	}
 
@@ -104,8 +118,12 @@ private:
 	{
 		for (uint64_t blk = 0; blk < num_blks; blk++)
 		{
+#if DIGESTPP_BIG_ENDIAN
 			uint32_t M[16];
 			load_le_block(M, data + blk * sizeof(M), 16);
+#else
+			const unsigned char* M = data + blk * 64;
+#endif
 			uint32_t a = H[0];
 			uint32_t b = H[1];
 			uint32_t c = H[2];

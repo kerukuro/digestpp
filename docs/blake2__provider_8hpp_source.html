@@ -529,37 +529,40 @@ $(function(){ initResizable(false); });
 <div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span>            H[3] = H[3] ^ v[3] ^ v[3 + 8];</div>
 <div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span>            H[3 + 4] = H[3 + 4] ^ v[3 + 4] ^ v[3 + 8 + 4];</div>
 <div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span>        }</div>
-<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span>        <a class="code hl_function" href="namespacedigestpp_1_1detail.html#ad8488e9d80053587ba18105e5f4cde02">zero_memory</a>(M, <span class="keyword">sizeof</span>(M));</div>
-<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span>        <a class="code hl_function" href="namespacedigestpp_1_1detail.html#ad8488e9d80053587ba18105e5f4cde02">zero_memory</a>(v, <span class="keyword">sizeof</span>(v));</div>
-<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span>    }</div>
-<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span> </div>
-<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span>    <span class="keyword">friend</span> <span class="keyword">class </span><a class="code hl_class" href="classdigestpp_1_1detail_1_1blake2p__provider.html">blake2p_provider</a>&lt;T, type, HS&gt;;</div>
-<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span> </div>
-<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span>    <span class="keyword">constexpr</span> <span class="keyword">static</span> <span class="keywordtype">size_t</span> N = <span class="keyword">sizeof</span>(T) == 8 ? 512 : 256;</div>
-<div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span>    <span class="keyword">constexpr</span> <span class="keyword">static</span> <span class="keywordtype">size_t</span> x_hash_max_bits = <span class="keyword">sizeof</span>(T) == 8</div>
-<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span>        ? (<span class="keyword">sizeof</span>(<span class="keywordtype">size_t</span>) &gt;= 8 ? <span class="keyword">static_cast&lt;</span><span class="keywordtype">size_t</span><span class="keyword">&gt;</span>(0xFFFFFFFEULL * 8ULL) : SIZE_MAX)</div>
-<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span>        : <span class="keyword">static_cast&lt;</span><span class="keywordtype">size_t</span><span class="keyword">&gt;</span>(0xFFFEU * 8U);</div>
-<div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span>    std::array&lt;T, 8&gt; H;</div>
-<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span>    std::array&lt;T, 2&gt; s;</div>
-<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span>    std::array&lt;T, 2&gt; p;</div>
-<div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span>    std::string k;</div>
-<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span>    std::array&lt;<span class="keywordtype">unsigned</span> char, N / 4&gt; m;</div>
-<div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span>    <span class="keywordtype">size_t</span> pos;</div>
-<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span>    uint64_t total;</div>
-<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span>    <span class="keywordtype">size_t</span> hs;</div>
-<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span>    uint64_t xoffset;</div>
-<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span>    <span class="keywordtype">bool</span> squeezing;</div>
-<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span>    uint8_t fanout;</div>
-<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span>    uint8_t nodedepth;</div>
-<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span>    uint8_t nodeoffset;</div>
-<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span>};</div>
+<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span>        <span class="keywordflow">if</span> (!k.empty())</div>
+<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span>        {</div>
+<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span>            <a class="code hl_function" href="namespacedigestpp_1_1detail.html#ad8488e9d80053587ba18105e5f4cde02">zero_memory</a>(M, <span class="keyword">sizeof</span>(M));</div>
+<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span>            <a class="code hl_function" href="namespacedigestpp_1_1detail.html#ad8488e9d80053587ba18105e5f4cde02">zero_memory</a>(v, <span class="keyword">sizeof</span>(v));</div>
+<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span>        }</div>
+<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span>    }</div>
+<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span> </div>
+<div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span>    <span class="keyword">friend</span> <span class="keyword">class </span><a class="code hl_class" href="classdigestpp_1_1detail_1_1blake2p__provider.html">blake2p_provider</a>&lt;T, type, HS&gt;;</div>
+<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span> </div>
+<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span>    <span class="keyword">constexpr</span> <span class="keyword">static</span> <span class="keywordtype">size_t</span> N = <span class="keyword">sizeof</span>(T) == 8 ? 512 : 256;</div>
+<div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span>    <span class="keyword">constexpr</span> <span class="keyword">static</span> <span class="keywordtype">size_t</span> x_hash_max_bits = <span class="keyword">sizeof</span>(T) == 8</div>
+<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span>        ? (<span class="keyword">sizeof</span>(<span class="keywordtype">size_t</span>) &gt;= 8 ? <span class="keyword">static_cast&lt;</span><span class="keywordtype">size_t</span><span class="keyword">&gt;</span>(0xFFFFFFFEULL * 8ULL) : SIZE_MAX)</div>
+<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span>        : <span class="keyword">static_cast&lt;</span><span class="keywordtype">size_t</span><span class="keyword">&gt;</span>(0xFFFEU * 8U);</div>
+<div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span>    std::array&lt;T, 8&gt; H;</div>
+<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span>    std::array&lt;T, 2&gt; s;</div>
+<div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span>    std::array&lt;T, 2&gt; p;</div>
+<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span>    std::string k;</div>
+<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span>    std::array&lt;<span class="keywordtype">unsigned</span> char, N / 4&gt; m;</div>
+<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span>    <span class="keywordtype">size_t</span> pos;</div>
+<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span>    uint64_t total;</div>
+<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span>    <span class="keywordtype">size_t</span> hs;</div>
+<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span>    uint64_t xoffset;</div>
+<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span>    <span class="keywordtype">bool</span> squeezing;</div>
+<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span>    uint8_t fanout;</div>
+<div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span>    uint8_t nodedepth;</div>
+<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span>    uint8_t nodeoffset;</div>
+<div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span>};</div>
 </div>
-<div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span> </div>
-<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span>} <span class="comment">// namespace detail</span></div>
-<div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span> </div>
-<div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span>} <span class="comment">// namespace digestpp</span></div>
-<div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span> </div>
-<div class="line"><a id="l00420" name="l00420"></a><span class="lineno">  420</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span> </div>
+<div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span>} <span class="comment">// namespace detail</span></div>
+<div class="line"><a id="l00420" name="l00420"></a><span class="lineno">  420</span> </div>
+<div class="line"><a id="l00421" name="l00421"></a><span class="lineno">  421</span>} <span class="comment">// namespace digestpp</span></div>
+<div class="line"><a id="l00422" name="l00422"></a><span class="lineno">  422</span> </div>
+<div class="line"><a id="l00423" name="l00423"></a><span class="lineno">  423</span><span class="preprocessor">#endif</span></div>
 <div class="ttc" id="aabsorb__data_8hpp_html"><div class="ttname"><a href="absorb__data_8hpp.html">absorb_data.hpp</a></div></div>
 <div class="ttc" id="ablake2__constants_8hpp_html"><div class="ttname"><a href="blake2__constants_8hpp.html">blake2_constants.hpp</a></div></div>
 <div class="ttc" id="aclassdigestpp_1_1detail_1_1blake2__provider_html"><div class="ttname"><a href="classdigestpp_1_1detail_1_1blake2__provider.html">digestpp::detail::blake2_provider</a></div><div class="ttdef"><b>Definition</b> blake2_provider.hpp:116</div></div>

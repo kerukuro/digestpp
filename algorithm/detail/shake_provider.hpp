@@ -69,11 +69,13 @@ public:
 
 	inline void set_function_name(const std::string& function_name)
 	{
+		zero_memory(N);
 		N = function_name;
 	}
 
 	inline void set_customization(const std::string& customization)
 	{
+		zero_memory(S);
 		S = customization;
 	}
 

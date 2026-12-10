@@ -204,11 +204,13 @@ public:
 
 	inline void set_personalization(const std::string& personalization)
 	{
+		zero_memory(p);
 		p = personalization;
 	}
 
 	inline void set_nonce(const std::string& nonce)
 	{
+		zero_memory(n);
 		n = nonce;
 	}
 
@@ -365,10 +367,13 @@ private:
 			for (int i = 0; i < N / 64; i++)
 				H[i] = G[i] ^ M[i];
 		}
-		zero_memory(keys, sizeof(keys));
-		zero_memory(tweaks, sizeof(tweaks));
-		zero_memory(M, sizeof(M));
-		zero_memory(G, sizeof(G));
+		if (!k.empty())
+		{
+			zero_memory(keys, sizeof(keys));
+			zero_memory(tweaks, sizeof(tweaks));
+			zero_memory(M, sizeof(M));
+			zero_memory(G, sizeof(G));
+		}
 	}
 
 	inline void inject_parameter(const std::string& p, uint64_t code)

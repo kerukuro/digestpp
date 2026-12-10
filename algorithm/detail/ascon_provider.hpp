@@ -83,6 +83,7 @@ public:
 	{
 		if (customization.length() > 256)
 			throw std::runtime_error("customization string length cannot exceed 256 bytes");
+		zero_memory(Z);
 		Z = customization;
 	}
 

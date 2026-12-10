@@ -40,6 +40,7 @@ public:
 
 	inline void set_customization(const std::string& customization)
 	{
+		zero_memory(S);
 		S = customization;
 	}
 

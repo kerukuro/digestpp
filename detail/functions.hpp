@@ -300,11 +300,17 @@ inline uint64_t rotate_left(uint64_t x, unsigned n)
 }
 
 // Clear memory, suppressing compiler optimizations.
-inline void zero_memory(void *v, size_t n) {
-	volatile unsigned char *p = static_cast<volatile unsigned char *>(v);
-	while (n--) {
-		*p++ = 0;
-	}
+inline void zero_memory(void *v, size_t n)
+{
+	if (!n)
+		return;
+#if defined(__GNUC__) || defined(__clang__)
+	std::memset(v, 0, n);
+	__asm__ __volatile__("" : : "r"(v) : "memory");
+#else
+	void* (*const volatile memset_fn)(void*, int, size_t) = std::memset;
+	memset_fn(v, 0, n);
+#endif
 }
 
 // Clear memory occupied by an array, suppressing compiler optimizations.
@@ -314,15 +320,15 @@ inline void zero_memory(std::array<T, N>& ar)
 	zero_memory(ar.data(), ar.size() * sizeof(T));
 }
 
-// Clear memory occupied by std::string (entire capacity)
+// Clear memory occupied by std::string (entire capacity when non-empty)
 inline void zero_memory(std::string& s)
 {
-	if (s.capacity())
+	if (!s.empty())
 	{
 		s.resize(s.capacity(), '\0');
 		zero_memory(&s[0], s.size());
+		s.clear();
 	}
-	s.clear();
 }
 
 // RAII guard to zero a buffer on scope exit.
