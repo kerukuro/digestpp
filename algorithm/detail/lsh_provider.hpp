@@ -10,6 +10,7 @@ This code is written by kerukuro and released into public domain.
 #include "../../detail/validate_hash_size.hpp"
 #include "constants/lsh_constants.hpp"
 #include <array>
+#include <type_traits>
 
 namespace digestpp
 {
@@ -99,7 +100,7 @@ public:
 		total = 0;
 
 		cv[0] = N / 8;
-		cv[1] = hs;
+		cv[1] = static_cast<T>(hs);
 		memset(&cv[2], 0, sizeof(T) * 14);
 		unsigned char msg[N / 2];
 		memset(msg, 0, sizeof(msg));

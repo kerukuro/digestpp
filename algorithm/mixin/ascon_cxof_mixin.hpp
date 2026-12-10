@@ -5,6 +5,10 @@ This code is written by kerukuro and released into public domain.
 #ifndef DIGESTPP_MIXIN_ASCON_CXOF_HPP
 #define DIGESTPP_MIXIN_ASCON_CXOF_HPP
 
+#include <cstddef>
+#include <string>
+#include "../../hasher.hpp"
+
 namespace digestpp
 {
 

@@ -19,6 +19,9 @@ This code is written by kerukuro and released into public domain.
 #include "detail/traits.hpp"
 #include "detail/stream_width_fixer.hpp"
 #include "algorithm/mixin/null_mixin.hpp"
+#include <cstddef>
+#include <stdexcept>
+#include <type_traits>
 
 namespace digestpp
 {

@@ -176,7 +176,7 @@ size_t test_vectors(const H& hasher, const char* name, const char* filename)
 		}
 		if (splitted.first == "MD")
 		{
-			std::transform(second.begin(), second.end(), second.begin(), [](unsigned char c) { return tolower(c); });
+			std::transform(second.begin(), second.end(), second.begin(), [](unsigned char c) { return static_cast<char>(tolower(c)); });
 			std::string actual = compute_vector(second, copy);
 			if (second != actual)
 			{

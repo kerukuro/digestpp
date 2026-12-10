@@ -5,10 +5,13 @@ This code is written by kerukuro and released into public domain.
 #ifndef DIGESTPP_PROVIDERS_SHAKE_HPP
 #define DIGESTPP_PROVIDERS_SHAKE_HPP
 
+#include <stdexcept>
+
 #include "../../detail/functions.hpp"
 #include "../../detail/absorb_data.hpp"
 #include "sha3_provider.hpp"
 #include <array>
+#include <algorithm>
 
 namespace digestpp
 {
@@ -88,21 +91,21 @@ public:
 			unsigned char buf[1024];
 			size_t r = rate / 8;
 			size_t len = shake_functions::left_encode(r, buf);
-			uint64_t total = len;
+			uint64_t encoded_len = len;
 			update(buf, len);
 			len = shake_functions::left_encode(static_cast<uint64_t>(N.length()) * 8, buf);
-			total += len;
+			encoded_len += len;
 			update(buf, len);
 			if (!N.empty())
 				update(reinterpret_cast<const unsigned char*>(N.data()), N.length());
 			len = shake_functions::left_encode(static_cast<uint64_t>(S.length()) * 8, buf);
 			update(buf, len);
-			total += len;
+			encoded_len += len;
 			if (!S.empty())
 				update(reinterpret_cast<const unsigned char*>(S.data()), S.length());
-			total += static_cast<uint64_t>(S.length()) + N.length();
+			encoded_len += static_cast<uint64_t>(S.length()) + N.length();
 
-			size_t rem = static_cast<size_t>(total % r);
+			size_t rem = static_cast<size_t>(encoded_len % r);
 			if (rem)
 			{
 				len = r - rem;

@@ -5,6 +5,10 @@ This code is written by kerukuro and released into public domain.
 #ifndef DIGESTPP_MIXINS_BLAKE_HPP
 #define DIGESTPP_MIXINS_BLAKE_HPP
 
+#include <cstddef>
+#include <string>
+#include "../../hasher.hpp"
+
 namespace digestpp
 {
 

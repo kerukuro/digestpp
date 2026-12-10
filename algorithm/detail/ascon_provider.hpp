@@ -5,11 +5,15 @@ This code is written by kerukuro and released into public domain.
 #ifndef DIGESTPP_PROVIDERS_ASCON_HPP
 #define DIGESTPP_PROVIDERS_ASCON_HPP
 
+#include <stdexcept>
+
 #include "../../detail/functions.hpp"
 #include "../../detail/absorb_data.hpp"
 #include "../../detail/validate_hash_size.hpp"
 #include "constants/ascon_constants.hpp"
 #include <array>
+#include <algorithm>
+#include <type_traits>
 
 namespace digestpp
 {

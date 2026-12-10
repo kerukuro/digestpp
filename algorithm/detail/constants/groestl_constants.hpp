@@ -5,6 +5,8 @@ This code is written by kerukuro and released into public domain.
 #ifndef DIGESTPP_PROVIDERS_GROESTL_CONSTANTS_HPP
 #define DIGESTPP_PROVIDERS_GROESTL_CONSTANTS_HPP
 
+#include <cstdint>
+
 namespace digestpp
 {
 

@@ -5,11 +5,15 @@ This code is written by kerukuro and released into public domain.
 #ifndef DIGESTPP_PROVIDERS_SKEIN_HPP
 #define DIGESTPP_PROVIDERS_SKEIN_HPP
 
+#include <stdexcept>
+
 #include "../../detail/functions.hpp"
 #include "../../detail/absorb_data.hpp"
 #include "../../detail/validate_hash_size.hpp"
 #include "constants/skein_constants.hpp"
 #include <array>
+#include <algorithm>
+#include <type_traits>
 
 namespace digestpp
 {
@@ -261,9 +265,9 @@ public:
 			[this](const unsigned char* data, size_t len) { transform(data, len, N / 8); });
 	}
 
-	inline void squeeze(unsigned char* hash, size_t hs)
+	inline void squeeze(unsigned char* hash, size_t len)
 	{
-		if (!hs)
+		if (!len)
 			return;
 		size_t processed = 0;
 		if (!squeezing)
@@ -281,14 +285,14 @@ public:
 		}
 		else if (pos < N / 8)
 		{
-			size_t to_copy = std::min(hs, N / 8 - pos);
+			size_t to_copy = std::min(len, N / 8 - pos);
 			store_le_bytes(hash, H.data(), pos, to_copy);
 			processed += to_copy;
 			pos += to_copy;
 		}
-		while (processed < hs)
+		while (processed < len)
 		{
-			pos = std::min(hs - processed, N / 8);
+			pos = std::min(len - processed, N / 8);
 			tweak[0] = 0;
 			tweak[1] = 255ULL << 56;
 			store_le<uint64_t>(&m[0], total);
@@ -376,13 +380,13 @@ private:
 		}
 	}
 
-	inline void inject_parameter(const std::string& p, uint64_t code)
+	inline void inject_parameter(const std::string& param, uint64_t code)
 	{
-		if (p.empty())
+		if (param.empty())
 			return;
 
 		tweak[1] = (1ULL << 62) | (code << 56);
-		update(reinterpret_cast<const unsigned char*>(p.data()), p.length());
+		update(reinterpret_cast<const unsigned char*>(param.data()), param.length());
 		tweak[1] |= 1ull << 63; // last block
 		if (pos < N / 8)
 			memset(&m[pos], 0, N / 8 - pos);

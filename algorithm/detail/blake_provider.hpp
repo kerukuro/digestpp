@@ -5,11 +5,14 @@ This code is written by kerukuro and released into public domain.
 #ifndef DIGESTPP_PROVIDERS_BLAKE_HPP
 #define DIGESTPP_PROVIDERS_BLAKE_HPP
 
+#include <stdexcept>
+
 #include "../../detail/functions.hpp"
 #include "../../detail/absorb_data.hpp"
 #include "../../detail/validate_hash_size.hpp"
 #include "constants/blake_constants.hpp"
 #include <array>
+#include <type_traits>
 
 namespace digestpp
 {

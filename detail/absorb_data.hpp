@@ -5,6 +5,9 @@ This code is written by kerukuro and released into public domain.
 #ifndef DIGESTPP_DETAIL_ABSORB_DATA_HPP
 #define DIGESTPP_DETAIL_ABSORB_DATA_HPP
 
+#include <cstddef>
+#include <cstring>
+
 namespace digestpp
 {
 

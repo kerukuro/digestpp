@@ -5,11 +5,15 @@ This code is written by kerukuro and released into public domain.
 #ifndef DIGESTPP_PROVIDERS_ECHO_HPP
 #define DIGESTPP_PROVIDERS_ECHO_HPP
 
+#include <stdexcept>
+
 #include "../../detail/functions.hpp"
 #include "../../detail/absorb_data.hpp"
 #include "../../detail/validate_hash_size.hpp"
 #include "constants/echo_constants.hpp"
 #include <array>
+#include <algorithm>
+#include <type_traits>
 
 namespace digestpp
 {
@@ -193,15 +197,15 @@ public:
 		}
 	}
 
-	inline void set_salt(const unsigned char* salt, size_t salt_len)
+	inline void set_salt(const unsigned char* s, size_t salt_len)
 	{
 		if (salt_len && salt_len != 16)
 			throw std::runtime_error("invalid salt length");
 
 		if (salt_len)
-			load_le_block(this->salt.data(), salt, 2);
+			load_le_block(salt.data(), s, 2);
 		else
-			memset(this->salt.data(), 0, 16);
+			memset(salt.data(), 0, 16);
 	}
 
 	inline void update(const unsigned char* data, size_t len)

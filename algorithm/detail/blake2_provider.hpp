@@ -5,12 +5,16 @@ This code is written by kerukuro and released into public domain.
 #ifndef DIGESTPP_PROVIDERS_BLAKE2_HPP
 #define DIGESTPP_PROVIDERS_BLAKE2_HPP
 
+#include <stdexcept>
+
 #include "../../detail/functions.hpp"
 #include "../../detail/absorb_data.hpp"
 #include "../../detail/validate_hash_size.hpp"
 #include "constants/blake2_constants.hpp"
 #include <array>
 #include <limits>
+#include <algorithm>
+#include <type_traits>
 
 namespace digestpp
 {
@@ -254,9 +258,9 @@ public:
 		hs = hashsize;
 	}
 
-	inline void squeeze(unsigned char* hash, size_t hs)
+	inline void squeeze(unsigned char* hash, size_t len)
 	{
-		if (!hs)
+		if (!len)
 			return;
 		size_t processed = 0;
 		if (!squeezing)
@@ -273,16 +277,16 @@ public:
 		}
 		else if (pos < N / 8)
 		{
-			size_t to_copy = std::min(hs, N / 8 - pos);
+			size_t to_copy = std::min(len, N / 8 - pos);
 			store_le_bytes(hash, H.data(), pos, to_copy);
 			processed += to_copy;
 			pos += to_copy;
 		}
-		while (processed < hs)
+		while (processed < len)
 		{
 			if (xoffset > 0xFFFFFFFFULL)
 				throw std::runtime_error("maximum XOF output length exceeded");
-			blake2_functions::initX(H, hs, processed, static_cast<uint32_t>(xoffset++), type == blake2_type::xof ? static_cast<T>(-1) : static_cast<T>(hs));
+			blake2_functions::initX(H, len, processed, static_cast<uint32_t>(xoffset++), type == blake2_type::xof ? static_cast<T>(-1) : static_cast<T>(len));
 			H[4] ^= s[0];
 			H[5] ^= s[1];
 			H[6] ^= p[0];
@@ -290,7 +294,7 @@ public:
 			total = N;
 			memset(&m[N / 8], 0, m.size() - N / 8);
 			transform(m.data(), 1, true);
-			pos = std::min(hs - processed, N / 8);
+			pos = std::min(len - processed, N / 8);
 			store_le_bytes(hash + processed, H.data(), 0, pos);
 			processed += pos;
 		}

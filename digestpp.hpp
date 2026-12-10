@@ -2,6 +2,9 @@
 This code is written by kerukuro and released into public domain.
 */
 
+#ifndef DIGESTPP_DIGESTPP_HPP
+#define DIGESTPP_DIGESTPP_HPP
+
 #include "hasher.hpp"
 #include "algorithm/sha2.hpp"
 #include "algorithm/sha3.hpp"
@@ -24,4 +27,6 @@ This code is written by kerukuro and released into public domain.
 #include "algorithm/echo.hpp"
 #include "algorithm/lsh.hpp"
 #include "algorithm/ascon.hpp"
+
+#endif // DIGESTPP_DIGESTPP_HPP
 

@@ -10,6 +10,7 @@ This code is written by kerukuro and released into public domain.
 #include "../../detail/validate_hash_size.hpp"
 #include "constants/sha3_constants.hpp"
 #include <array>
+#include <type_traits>
 
 namespace digestpp
 {

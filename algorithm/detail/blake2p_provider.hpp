@@ -5,12 +5,15 @@ This code is written by kerukuro and released into public domain.
 #ifndef DIGESTPP_PROVIDERS_BLAKE2P_HPP
 #define DIGESTPP_PROVIDERS_BLAKE2P_HPP
 
+#include <stdexcept>
+
 #include "../../detail/functions.hpp"
 #include "../../detail/absorb_data.hpp"
 #include "../../detail/validate_hash_size.hpp"
 #include "blake2_provider.hpp"
 #include <array>
 #include <limits>
+#include <type_traits>
 
 namespace digestpp
 {
@@ -115,16 +118,16 @@ public:
 			leaf[p].set_personalization(personalization, personalization_len);
 	}
 
-	inline void squeeze(unsigned char* hash, size_t hs)
+	inline void squeeze(unsigned char* hash, size_t len)
 	{
-		if (!hs)
+		if (!len)
 			return;
 		if (!squeezing)
 		{
 			squeezing = true;
 			finalize();
 		}
-		main.squeeze(hash, hs);
+		main.squeeze(hash, len);
 	}
 
 	inline void final(unsigned char* hash)

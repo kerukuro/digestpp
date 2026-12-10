@@ -5,6 +5,8 @@ This code is written by kerukuro and released into public domain.
 #ifndef DIGESTPP_DETAIL_FUNCTIONS_HPP
 #define DIGESTPP_DETAIL_FUNCTIONS_HPP
 
+#include <cstddef>
+
 #include <array>
 #include <cstdint>
 #include <cstring>

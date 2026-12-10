@@ -5,6 +5,11 @@ This code is written by kerukuro and released into public domain.
 #ifndef DIGESTPP_DETAIL_VALIDATE_HASH_SIZE_HPP
 #define DIGESTPP_DETAIL_VALIDATE_HASH_SIZE_HPP
 
+#include <algorithm>
+#include <cstddef>
+#include <initializer_list>
+#include <stdexcept>
+
 namespace digestpp
 {
 namespace detail

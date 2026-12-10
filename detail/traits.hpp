@@ -5,6 +5,8 @@ This code is written by kerukuro and released into public domain.
 #ifndef DIGESTPP_DETAIL_TRAITS_HPP
 #define DIGESTPP_DETAIL_TRAITS_HPP
 
+#include <type_traits>
+
 #include <cstddef> // needed for testing std::byte
 
 namespace digestpp

@@ -5,6 +5,10 @@ This code is written by kerukuro and released into public domain.
 #ifndef DIGESTPP_DETAIL_WIDTH_FIXER_HPP
 #define DIGESTPP_DETAIL_WIDTH_FIXER_HPP
 
+#include <cstddef>
+#include <iomanip>
+#include <ostream>
+
 namespace digestpp
 {
 namespace detail

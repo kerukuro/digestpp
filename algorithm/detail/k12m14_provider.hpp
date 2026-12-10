@@ -5,6 +5,8 @@ This code is written by kerukuro and released into public domain.
 #ifndef DIGESTPP_PROVIDERS_K12M14_HPP
 #define DIGESTPP_PROVIDERS_K12M14_HPP
 
+#include <stdexcept>
+
 #include "../../detail/functions.hpp"
 #include "../../detail/absorb_data.hpp"
 #include "shake_provider.hpp"

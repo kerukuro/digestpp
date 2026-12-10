@@ -5,7 +5,10 @@ This code is written by kerukuro and released into public domain.
 #ifndef DIGESTPP_PROVIDERS_KMAC_HPP
 #define DIGESTPP_PROVIDERS_KMAC_HPP
 
+#include <stdexcept>
+
 #include "shake_provider.hpp"
+#include <type_traits>
 
 namespace digestpp
 {
@@ -126,19 +129,19 @@ public:
 		shake.update(data, len);
 	}
 
-	inline void squeeze(unsigned char* hash, size_t hs)
+	inline void squeeze(unsigned char* hash, size_t len)
 	{
-		if (!hs)
+		if (!len)
 			return;
 		if (!squeezing)
 		{
 			unsigned char buf[32];
-			size_t len = shake_functions::right_encode(!XOF ? static_cast<uint64_t>(hs) * 8 : 0ULL, buf, false);
-			update(buf, len);
+			size_t rlen = shake_functions::right_encode(!XOF ? static_cast<uint64_t>(len) * 8 : 0ULL, buf, false);
+			update(buf, rlen);
 			zero_memory(buf, sizeof(buf));
 			squeezing = true;
 		}
-		shake.squeeze(hash, hs);
+		shake.squeeze(hash, len);
 	}
 
 	inline void final(unsigned char* hash)

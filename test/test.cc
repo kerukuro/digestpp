@@ -44,9 +44,8 @@ bool is_xof(const digestpp::hasher<H, M>&)
 template<typename H>
 bool update_test(const std::string& name, const H& h)
 {
-	H h1 = h;
 	std::array<unsigned char, 256> m;
-	std::iota(std::begin(m), std::end(m), 0);
+	std::iota(std::begin(m), std::end(m), static_cast<unsigned char>(0));
 
 	for (size_t l1 = 1; l1 < m.size() - 1; l1++)
 	{
@@ -287,12 +286,12 @@ int test_examples()
 	errors += !compare("BLAKE2B", res, "01718cec35cd3d796dd00020e0bfecb473ad23457d063b75eff29c0ffa2e58a9");
 
 	std::vector<unsigned char> v(100);
-	std::iota(v.begin(), v.end(), 0);
+	std::iota(v.begin(), v.end(), static_cast<unsigned char>(0));
 	res = digestpp::sha512().absorb(v.begin(), v.end()).hexdigest();
 	errors += !compare("SHA512", res, "af216a7122d29d6a7dc7b89c8b41c111e7c9a00781d4a867a1d75110b48a5a9c92a15d1dc2aeabb53b83bcffc50f44cfdcae29dc9984c8c84febd0189322be25");
 
 	unsigned char c[32];
-	std::iota(c, c + sizeof(c), 0);
+	std::iota(c, c + sizeof(c), static_cast<unsigned char>(0));
 	res = digestpp::sha512(256).absorb(c, sizeof(c)).hexdigest();
 	errors += !compare("SHA512/256", res, "b1915eae84b12616ce51d7e259b7aec3798d427a735bb13226d07119f651e981");
 
