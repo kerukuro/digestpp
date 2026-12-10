@@ -20,32 +20,28 @@ namespace shake_functions
 {
 	static inline size_t left_encode(uint64_t num, unsigned char* buf)
 	{
-		// first, calculate length
+		// first, calculate length (1..8 bytes for uint64_t)
 		unsigned char n = 1;
 		uint64_t tmp = num;
-		while (tmp >>= 8)
+		for (unsigned char k = 0; k < 7 && (tmp >>= 8); ++k)
 			++n;
 		buf[0] = n;
-		size_t result = n + 1;
-		size_t i = 0;
-		while (n)
-			buf[n--] = static_cast<unsigned char>(num >> (8*i++));
-		return result;
+		for (unsigned char i = 0; i < n; ++i)
+			buf[i + 1] = static_cast<unsigned char>(num >> (8 * (n - 1 - i)));
+		return static_cast<size_t>(n) + 1;
 	}
 
 	static inline size_t right_encode(uint64_t num, unsigned char* buf, bool k12)
 	{
-		// first, calculate length
-		unsigned char n = k12 ? num ? 1 : 0 : 1;
+		// first, calculate length (0..8 bytes for uint64_t)
+		unsigned char n = k12 ? (num ? 1 : 0) : 1;
 		uint64_t tmp = num;
-		while (tmp >>= 8)
+		for (unsigned char k = 0; k < 7 && (tmp >>= 8); ++k)
 			++n;
+		for (unsigned char i = 0; i < n; ++i)
+			buf[i] = static_cast<unsigned char>(num >> (8 * (n - 1 - i)));
 		buf[n] = n;
-		size_t result = n + 1;
-		size_t i = 0;
-		while (n--)
-			buf[n] = static_cast<unsigned char>(num >> (8*i++));
-		return result;
+		return static_cast<size_t>(n) + 1;
 	}
 
 } // namespace shake_functions

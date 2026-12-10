@@ -340,7 +340,7 @@ private:
 			tweaks[0] += reallen;
 			tweaks[2] = tweaks[0] ^ tweaks[1];
 			keys[N / 64] = 0x1BD11BDAA9FC1A22ULL;
-			for (int i = 0; i < N / 64; i++)
+			for (size_t i = 0; i < N / 64; i++)
 			{
 				keys[N / 64] ^= keys[i];
 				G[i] = M[i] + keys[i];
@@ -364,7 +364,7 @@ private:
 			tweak[0] = tweaks[0];
 			tweak[1] = tweaks[1];
 
-			for (int i = 0; i < N / 64; i++)
+			for (size_t i = 0; i < N / 64; i++)
 				H[i] = G[i] ^ M[i];
 		}
 		if (!k.empty())

@@ -19,10 +19,13 @@ inline void absorb_bytes(const unsigned char* data, size_t len, size_t bs, size_
 	if (pos && len >= bschk - pos)
 	{
 		if (bs > pos)
-			memcpy(m + pos, data, bs - pos);
+		{
+			size_t fill = bs - pos;
+			memcpy(m + pos, data, fill);
+			len -= fill;
+			data += fill;
+		}
 		transform(m, 1);
-		len -= bs - pos;
-		data += bs - pos;
 		total += static_cast<T>(bs) * 8;
 		pos = 0;
 	}

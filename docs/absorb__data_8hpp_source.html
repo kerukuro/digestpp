@@ -114,36 +114,39 @@ $(function(){ initResizable(false); });
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <span class="keywordflow">if</span> (pos &amp;&amp; len &gt;= bschk - pos)</div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    {</div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>        <span class="keywordflow">if</span> (bs &gt; pos)</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>            memcpy(m + pos, data, bs - pos);</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>        transform(m, 1);</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>        len -= bs - pos;</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>        data += bs - pos;</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>        total += <span class="keyword">static_cast&lt;</span>T<span class="keyword">&gt;</span>(bs) * 8;</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        pos = 0;</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    }</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keywordflow">if</span> (len &gt;= bschk)</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    {</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>        <span class="keywordtype">size_t</span> blocks = (len - (bschk - bs)) / bs;</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        <span class="keywordtype">size_t</span> bytes = blocks * bs;</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        transform(data, blocks);</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        len -= bytes;</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        data += bytes;</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        total += <span class="keyword">static_cast&lt;</span>T<span class="keyword">&gt;</span>(bytes) * 8;</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    }</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keywordflow">if</span> (len)</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    {</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        memcpy(m + pos, data, len);</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        pos += len;</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    }</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>}</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>        {</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>            <span class="keywordtype">size_t</span> fill = bs - pos;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>            memcpy(m + pos, data, fill);</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>            len -= fill;</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>            data += fill;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        }</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>        transform(m, 1);</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>        total += <span class="keyword">static_cast&lt;</span>T<span class="keyword">&gt;</span>(bs) * 8;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>        pos = 0;</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    }</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <span class="keywordflow">if</span> (len &gt;= bschk)</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    {</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        <span class="keywordtype">size_t</span> blocks = (len - (bschk - bs)) / bs;</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        <span class="keywordtype">size_t</span> bytes = blocks * bs;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        transform(data, blocks);</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        len -= bytes;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        data += bytes;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        total += <span class="keyword">static_cast&lt;</span>T<span class="keyword">&gt;</span>(bytes) * 8;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    }</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keywordflow">if</span> (len)</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    {</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        memcpy(m + pos, data, len);</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        pos += len;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    }</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>}</div>
 </div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>} <span class="comment">// namespace detail</span></div>
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>} <span class="comment">// namespace digestpp</span></div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="preprocessor">#endif </span><span class="comment">// DIGESTPP_DETAIL_ABSORB_DATA_HPP</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>} <span class="comment">// namespace detail</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>} <span class="comment">// namespace digestpp</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="preprocessor">#endif </span><span class="comment">// DIGESTPP_DETAIL_ABSORB_DATA_HPP</span></div>
 <div class="ttc" id="anamespacedigestpp_1_1detail_html_af3b82c44c556a2b83f594cec77069bc3"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#af3b82c44c556a2b83f594cec77069bc3">digestpp::detail::absorb_bytes</a></div><div class="ttdeci">void absorb_bytes(const unsigned char *data, size_t len, size_t bs, size_t bschk, unsigned char *m, size_t &amp;pos, T &amp;total, TF transform)</div><div class="ttdef"><b>Definition</b> absorb_data.hpp:16</div></div>
 <div class="ttc" id="anamespacedigestpp_html"><div class="ttname"><a href="namespacedigestpp.html">digestpp</a></div><div class="ttdoc">digestpp namespace</div><div class="ttdef"><b>Definition</b> ascon.hpp:14</div></div>
 </div><!-- fragment --></div><!-- contents -->

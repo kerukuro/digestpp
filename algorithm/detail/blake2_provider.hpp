@@ -249,6 +249,11 @@ public:
 		nodeoffset = no;
 	}
 
+	inline void set_blake2p_hashsize(size_t hashsize)
+	{
+		hs = hashsize;
+	}
+
 	inline void squeeze(unsigned char* hash, size_t hs)
 	{
 		if (!hs)

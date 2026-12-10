@@ -333,160 +333,168 @@ $(function(){ initResizable(false); });
 <div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>    <span class="keywordflow">if</span> (b != 0)</div>
 <div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>    {</div>
 <div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>        <span class="keywordtype">size_t</span> chunk = <span class="keyword">sizeof</span>(T) - b;</div>
-<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>        <span class="keywordflow">if</span> (chunk &gt; byte_len)</div>
-<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>            chunk = byte_len;</div>
-<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> tmp[<span class="keyword">sizeof</span>(T)];</div>
-<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>        <a class="code hl_function" href="namespacedigestpp_1_1detail.html#a20a9daea479b6e3f4ad832972e74ac53">store_le&lt;T&gt;</a>(tmp, src[w++]);</div>
-<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>        std::memcpy(dst, tmp + b, chunk);</div>
-<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>        out = chunk;</div>
-<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>    }</div>
-<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>    <span class="keywordflow">while</span> (byte_len - out &gt;= <span class="keyword">sizeof</span>(T))</div>
-<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>    {</div>
-<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>        <a class="code hl_function" href="namespacedigestpp_1_1detail.html#a20a9daea479b6e3f4ad832972e74ac53">store_le&lt;T&gt;</a>(dst + out, src[w++]);</div>
-<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>        out += <span class="keyword">sizeof</span>(T);</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>        <span class="keywordflow">if</span> (chunk &gt;= byte_len)</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>        {</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>            <span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> tmp[<span class="keyword">sizeof</span>(T)];</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>            <a class="code hl_function" href="namespacedigestpp_1_1detail.html#a20a9daea479b6e3f4ad832972e74ac53">store_le&lt;T&gt;</a>(tmp, src[w]);</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>            std::memcpy(dst, tmp + b, byte_len);</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>        }</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> tmp[<span class="keyword">sizeof</span>(T)];</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>        <a class="code hl_function" href="namespacedigestpp_1_1detail.html#a20a9daea479b6e3f4ad832972e74ac53">store_le&lt;T&gt;</a>(tmp, src[w++]);</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>        std::memcpy(dst, tmp + b, chunk);</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>        out = chunk;</div>
 <div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>    }</div>
-<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>    <span class="keywordflow">if</span> (out &lt; byte_len)</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>    <span class="keywordflow">if</span> (byte_len &gt;= <span class="keyword">sizeof</span>(T))</div>
 <div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>    {</div>
-<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> tmp[<span class="keyword">sizeof</span>(T)];</div>
-<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>        <a class="code hl_function" href="namespacedigestpp_1_1detail.html#a20a9daea479b6e3f4ad832972e74ac53">store_le&lt;T&gt;</a>(tmp, src[w]);</div>
-<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>        std::memcpy(dst + out, tmp, byte_len - out);</div>
-<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>    }</div>
-<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>}</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>        <span class="keywordflow">while</span> (out &lt;= byte_len - <span class="keyword">sizeof</span>(T))</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>        {</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>            <a class="code hl_function" href="namespacedigestpp_1_1detail.html#a20a9daea479b6e3f4ad832972e74ac53">store_le&lt;T&gt;</a>(dst + out, src[w++]);</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>            out += <span class="keyword">sizeof</span>(T);</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>        }</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>    }</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>    <span class="keywordflow">if</span> (out &lt; byte_len)</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>    {</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> tmp[<span class="keyword">sizeof</span>(T)];</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>        <a class="code hl_function" href="namespacedigestpp_1_1detail.html#a20a9daea479b6e3f4ad832972e74ac53">store_le&lt;T&gt;</a>(tmp, src[w]);</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>        std::memcpy(dst + out, tmp, byte_len - out);</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>    }</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>}</div>
 </div>
-<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span> </div>
-<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span><span class="comment">// Store byte_len bytes starting at byte_offset from big-endian word array src into dst</span></div>
-<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span><span class="comment">// without mutating src.</span></div>
-<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="foldopen" id="foldopen00239" data-start="{" data-end="}">
-<div class="line"><a id="l00239" name="l00239"></a><span class="lineno"><a class="line" href="namespacedigestpp_1_1detail.html#afa8a16db71634b629de77af313d0a601">  239</a></span><a class="code hl_define" href="functions_8hpp.html#a6216c22fe68d403138cb261c88d6f8eb">DIGESTPP_ALWAYS_INLINE</a> <span class="keywordtype">void</span> <a class="code hl_function" href="namespacedigestpp_1_1detail.html#afa8a16db71634b629de77af313d0a601">store_be_bytes</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">char</span>* dst, <span class="keyword">const</span> T* src, <span class="keywordtype">size_t</span> byte_offset, <span class="keywordtype">size_t</span> byte_len)</div>
-<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>{</div>
-<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span><span class="preprocessor">#if DIGESTPP_BIG_ENDIAN</span></div>
-<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>    <span class="keywordflow">if</span> (byte_len)</div>
-<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>        std::memcpy(dst, <span class="keyword">reinterpret_cast&lt;</span><span class="keyword">const </span><span class="keywordtype">unsigned</span> <span class="keywordtype">char</span>*<span class="keyword">&gt;</span>(src) + byte_offset, byte_len);</div>
-<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span><span class="preprocessor">#else</span></div>
-<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>    <span class="keywordtype">size_t</span> w = byte_offset / <span class="keyword">sizeof</span>(T);</div>
-<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>    <span class="keywordtype">size_t</span> b = byte_offset % <span class="keyword">sizeof</span>(T);</div>
-<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>    <span class="keywordtype">size_t</span> out = 0;</div>
-<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    <span class="keywordflow">if</span> (b != 0)</div>
-<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>    {</div>
-<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>        <span class="keywordflow">while</span> (out &lt; byte_len &amp;&amp; b &lt; <span class="keyword">sizeof</span>(T))</div>
-<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>        {</div>
-<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>            dst[out++] = <span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">char</span><span class="keyword">&gt;</span>((src[w] &gt;&gt; (8 * (<span class="keyword">sizeof</span>(T) - 1 - b))) &amp; 0xffu);</div>
-<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>            ++b;</div>
-<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>        }</div>
-<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>        <span class="keywordflow">if</span> (b == <span class="keyword">sizeof</span>(T))</div>
-<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>        {</div>
-<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>            ++w;</div>
-<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>            b = 0;</div>
-<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>        }</div>
-<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>    }</div>
-<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>    <span class="keywordflow">while</span> (byte_len - out &gt;= <span class="keyword">sizeof</span>(T))</div>
-<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>    {</div>
-<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>        <a class="code hl_function" href="namespacedigestpp_1_1detail.html#a2809374d8bd8a5ec8506f6f603c89878">store_be&lt;T&gt;</a>(dst + out, src[w++]);</div>
-<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>        out += <span class="keyword">sizeof</span>(T);</div>
-<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>    }</div>
-<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>    <span class="keywordflow">while</span> (out &lt; byte_len)</div>
-<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>    {</div>
-<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>        dst[out++] = <span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">char</span><span class="keyword">&gt;</span>((src[w] &gt;&gt; (8 * (<span class="keyword">sizeof</span>(T) - 1 - b))) &amp; 0xffu);</div>
-<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>        ++b;</div>
-<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>    }</div>
-<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>}</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span> </div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span><span class="comment">// Store byte_len bytes starting at byte_offset from big-endian word array src into dst</span></div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span><span class="comment">// without mutating src.</span></div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="foldopen" id="foldopen00247" data-start="{" data-end="}">
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno"><a class="line" href="namespacedigestpp_1_1detail.html#afa8a16db71634b629de77af313d0a601">  247</a></span><a class="code hl_define" href="functions_8hpp.html#a6216c22fe68d403138cb261c88d6f8eb">DIGESTPP_ALWAYS_INLINE</a> <span class="keywordtype">void</span> <a class="code hl_function" href="namespacedigestpp_1_1detail.html#afa8a16db71634b629de77af313d0a601">store_be_bytes</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">char</span>* dst, <span class="keyword">const</span> T* src, <span class="keywordtype">size_t</span> byte_offset, <span class="keywordtype">size_t</span> byte_len)</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>{</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span><span class="preprocessor">#if DIGESTPP_BIG_ENDIAN</span></div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>    <span class="keywordflow">if</span> (byte_len)</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>        std::memcpy(dst, <span class="keyword">reinterpret_cast&lt;</span><span class="keyword">const </span><span class="keywordtype">unsigned</span> <span class="keywordtype">char</span>*<span class="keyword">&gt;</span>(src) + byte_offset, byte_len);</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span><span class="preprocessor">#else</span></div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>    <span class="keywordtype">size_t</span> w = byte_offset / <span class="keyword">sizeof</span>(T);</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>    <span class="keywordtype">size_t</span> b = byte_offset % <span class="keyword">sizeof</span>(T);</div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>    <span class="keywordtype">size_t</span> out = 0;</div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>    <span class="keywordflow">if</span> (b != 0)</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>    {</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>        <span class="keywordflow">while</span> (out &lt; byte_len &amp;&amp; b &lt; <span class="keyword">sizeof</span>(T))</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>        {</div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>            dst[out++] = <span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">char</span><span class="keyword">&gt;</span>((src[w] &gt;&gt; (8 * (<span class="keyword">sizeof</span>(T) - 1 - b))) &amp; 0xffu);</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>            ++b;</div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>        }</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>        <span class="keywordflow">if</span> (b == <span class="keyword">sizeof</span>(T))</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>        {</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>            ++w;</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>            b = 0;</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>        }</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>    }</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>    <span class="keywordflow">while</span> (byte_len - out &gt;= <span class="keyword">sizeof</span>(T))</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>    {</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>        <a class="code hl_function" href="namespacedigestpp_1_1detail.html#a2809374d8bd8a5ec8506f6f603c89878">store_be&lt;T&gt;</a>(dst + out, src[w++]);</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>        out += <span class="keyword">sizeof</span>(T);</div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>    }</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>    <span class="keywordflow">while</span> (out &lt; byte_len)</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>    {</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>        dst[out++] = <span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">char</span><span class="keyword">&gt;</span>((src[w] &gt;&gt; (8 * (<span class="keyword">sizeof</span>(T) - 1 - b))) &amp; 0xffu);</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>        ++b;</div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>    }</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>}</div>
 </div>
-<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span> </div>
-<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span><span class="comment">// Rotate 32-bit unsigned integer to the right.</span></div>
-<div class="foldopen" id="foldopen00275" data-start="{" data-end="}">
-<div class="line"><a id="l00275" name="l00275"></a><span class="lineno"><a class="line" href="namespacedigestpp_1_1detail.html#a0c07fbe81a54efccc9a70d731948ceb1">  275</a></span><span class="keyword">inline</span> uint32_t <a class="code hl_function" href="namespacedigestpp_1_1detail.html#a0c07fbe81a54efccc9a70d731948ceb1">rotate_right</a>(uint32_t x, <span class="keywordtype">unsigned</span> n)</div>
-<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>{</div>
-<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>    n &amp;= 31u;</div>
-<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>    <span class="keywordflow">return</span> (x &gt;&gt; n) | (x &lt;&lt; ((32u - n) &amp; 31u));</div>
-<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>}</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span> </div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span><span class="comment">// Rotate 32-bit unsigned integer to the right.</span></div>
+<div class="foldopen" id="foldopen00283" data-start="{" data-end="}">
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno"><a class="line" href="namespacedigestpp_1_1detail.html#a0c07fbe81a54efccc9a70d731948ceb1">  283</a></span><span class="keyword">inline</span> uint32_t <a class="code hl_function" href="namespacedigestpp_1_1detail.html#a0c07fbe81a54efccc9a70d731948ceb1">rotate_right</a>(uint32_t x, <span class="keywordtype">unsigned</span> n)</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>{</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>    n &amp;= 31u;</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>    <span class="keywordflow">return</span> (x &gt;&gt; n) | (x &lt;&lt; ((32u - n) &amp; 31u));</div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>}</div>
 </div>
-<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span> </div>
-<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span><span class="comment">// Rotate 32-bit unsigned integer to the left.</span></div>
-<div class="foldopen" id="foldopen00282" data-start="{" data-end="}">
-<div class="line"><a id="l00282" name="l00282"></a><span class="lineno"><a class="line" href="namespacedigestpp_1_1detail.html#a84771e45cb8254ce81de4d3faaad2d69">  282</a></span><span class="keyword">inline</span> uint32_t <a class="code hl_function" href="namespacedigestpp_1_1detail.html#a84771e45cb8254ce81de4d3faaad2d69">rotate_left</a>(uint32_t x, <span class="keywordtype">unsigned</span> n)</div>
-<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>{</div>
-<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>    n &amp;= 31u;</div>
-<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>    <span class="keywordflow">return</span> (x &lt;&lt; n) | (x &gt;&gt; ((32u - n) &amp; 31u));</div>
-<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>}</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span> </div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span><span class="comment">// Rotate 32-bit unsigned integer to the left.</span></div>
+<div class="foldopen" id="foldopen00290" data-start="{" data-end="}">
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno"><a class="line" href="namespacedigestpp_1_1detail.html#a84771e45cb8254ce81de4d3faaad2d69">  290</a></span><span class="keyword">inline</span> uint32_t <a class="code hl_function" href="namespacedigestpp_1_1detail.html#a84771e45cb8254ce81de4d3faaad2d69">rotate_left</a>(uint32_t x, <span class="keywordtype">unsigned</span> n)</div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>{</div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>    n &amp;= 31u;</div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>    <span class="keywordflow">return</span> (x &lt;&lt; n) | (x &gt;&gt; ((32u - n) &amp; 31u));</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>}</div>
 </div>
-<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span> </div>
-<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span><span class="comment">// Rotate 64-bit unsigned integer to the right.</span></div>
-<div class="foldopen" id="foldopen00289" data-start="{" data-end="}">
-<div class="line"><a id="l00289" name="l00289"></a><span class="lineno"><a class="line" href="namespacedigestpp_1_1detail.html#a21b81407cf214cda050e015e244b3966">  289</a></span><span class="keyword">inline</span> uint64_t <a class="code hl_function" href="namespacedigestpp_1_1detail.html#a0c07fbe81a54efccc9a70d731948ceb1">rotate_right</a>(uint64_t x, <span class="keywordtype">unsigned</span> n)</div>
-<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>{</div>
-<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>    n &amp;= 63u;</div>
-<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>    <span class="keywordflow">return</span> (x &gt;&gt; n) | (x &lt;&lt; ((64u - n) &amp; 63u));</div>
-<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>}</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span> </div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span><span class="comment">// Rotate 64-bit unsigned integer to the right.</span></div>
+<div class="foldopen" id="foldopen00297" data-start="{" data-end="}">
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno"><a class="line" href="namespacedigestpp_1_1detail.html#a21b81407cf214cda050e015e244b3966">  297</a></span><span class="keyword">inline</span> uint64_t <a class="code hl_function" href="namespacedigestpp_1_1detail.html#a0c07fbe81a54efccc9a70d731948ceb1">rotate_right</a>(uint64_t x, <span class="keywordtype">unsigned</span> n)</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>{</div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>    n &amp;= 63u;</div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>    <span class="keywordflow">return</span> (x &gt;&gt; n) | (x &lt;&lt; ((64u - n) &amp; 63u));</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>}</div>
 </div>
-<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span> </div>
-<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span><span class="comment">// Rotate 64-bit unsigned integer to the left.</span></div>
-<div class="foldopen" id="foldopen00296" data-start="{" data-end="}">
-<div class="line"><a id="l00296" name="l00296"></a><span class="lineno"><a class="line" href="namespacedigestpp_1_1detail.html#a2f7559efe60bdc8f567c8f27c5abea3b">  296</a></span><span class="keyword">inline</span> uint64_t <a class="code hl_function" href="namespacedigestpp_1_1detail.html#a84771e45cb8254ce81de4d3faaad2d69">rotate_left</a>(uint64_t x, <span class="keywordtype">unsigned</span> n)</div>
-<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>{</div>
-<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>    n &amp;= 63u;</div>
-<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>    <span class="keywordflow">return</span> (x &lt;&lt; n) | (x &gt;&gt; ((64u - n) &amp; 63u));</div>
-<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>}</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span> </div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span><span class="comment">// Rotate 64-bit unsigned integer to the left.</span></div>
+<div class="foldopen" id="foldopen00304" data-start="{" data-end="}">
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno"><a class="line" href="namespacedigestpp_1_1detail.html#a2f7559efe60bdc8f567c8f27c5abea3b">  304</a></span><span class="keyword">inline</span> uint64_t <a class="code hl_function" href="namespacedigestpp_1_1detail.html#a84771e45cb8254ce81de4d3faaad2d69">rotate_left</a>(uint64_t x, <span class="keywordtype">unsigned</span> n)</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>{</div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>    n &amp;= 63u;</div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>    <span class="keywordflow">return</span> (x &lt;&lt; n) | (x &gt;&gt; ((64u - n) &amp; 63u));</div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>}</div>
 </div>
-<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span> </div>
-<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span><span class="comment">// Clear memory, suppressing compiler optimizations.</span></div>
-<div class="foldopen" id="foldopen00303" data-start="{" data-end="}">
-<div class="line"><a id="l00303" name="l00303"></a><span class="lineno"><a class="line" href="namespacedigestpp_1_1detail.html#ad8488e9d80053587ba18105e5f4cde02">  303</a></span><span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="namespacedigestpp_1_1detail.html#ad8488e9d80053587ba18105e5f4cde02">zero_memory</a>(<span class="keywordtype">void</span> *v, <span class="keywordtype">size_t</span> n)</div>
-<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>{</div>
-<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>    <span class="keywordflow">if</span> (!n)</div>
-<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span><span class="preprocessor">#if defined(__GNUC__) || defined(__clang__)</span></div>
-<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>    std::memset(v, 0, n);</div>
-<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>    __asm__ __volatile__(<span class="stringliteral">&quot;&quot;</span> : : <span class="stringliteral">&quot;r&quot;</span>(v) : <span class="stringliteral">&quot;memory&quot;</span>);</div>
-<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span><span class="preprocessor">#else</span></div>
-<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>    <span class="keywordtype">void</span>* (*<span class="keyword">const</span> <span class="keyword">volatile</span> memset_fn)(<span class="keywordtype">void</span>*, <span class="keywordtype">int</span>, <span class="keywordtype">size_t</span>) = std::memset;</div>
-<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>    memset_fn(v, 0, n);</div>
-<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>}</div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span> </div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span><span class="comment">// Clear memory, suppressing compiler optimizations.</span></div>
+<div class="foldopen" id="foldopen00311" data-start="{" data-end="}">
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno"><a class="line" href="namespacedigestpp_1_1detail.html#ad8488e9d80053587ba18105e5f4cde02">  311</a></span><span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="namespacedigestpp_1_1detail.html#ad8488e9d80053587ba18105e5f4cde02">zero_memory</a>(<span class="keywordtype">void</span> *v, <span class="keywordtype">size_t</span> n)</div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>{</div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>    <span class="keywordflow">if</span> (!n)</div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span><span class="preprocessor">#if defined(__GNUC__) || defined(__clang__)</span></div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>    std::memset(v, 0, n);</div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>    __asm__ __volatile__(<span class="stringliteral">&quot;&quot;</span> : : <span class="stringliteral">&quot;r&quot;</span>(v) : <span class="stringliteral">&quot;memory&quot;</span>);</div>
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span><span class="preprocessor">#else</span></div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>    <span class="keywordtype">void</span>* (*<span class="keyword">const</span> <span class="keyword">volatile</span> memset_fn)(<span class="keywordtype">void</span>*, <span class="keywordtype">int</span>, <span class="keywordtype">size_t</span>) = std::memset;</div>
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>    memset_fn(v, 0, n);</div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>}</div>
 </div>
-<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span> </div>
-<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span><span class="comment">// Clear memory occupied by an array, suppressing compiler optimizations.</span></div>
-<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T, <span class="keywordtype">size_t</span> N&gt;</div>
-<div class="foldopen" id="foldopen00318" data-start="{" data-end="}">
-<div class="line"><a id="l00318" name="l00318"></a><span class="lineno"><a class="line" href="namespacedigestpp_1_1detail.html#adfef2df85dc85e29757c41300e5d66c2">  318</a></span><span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="namespacedigestpp_1_1detail.html#ad8488e9d80053587ba18105e5f4cde02">zero_memory</a>(std::array&lt;T, N&gt;&amp; ar)</div>
-<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>{</div>
-<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>    <a class="code hl_function" href="namespacedigestpp_1_1detail.html#ad8488e9d80053587ba18105e5f4cde02">zero_memory</a>(ar.data(), ar.size() * <span class="keyword">sizeof</span>(T));</div>
-<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>}</div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span> </div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span><span class="comment">// Clear memory occupied by an array, suppressing compiler optimizations.</span></div>
+<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T, <span class="keywordtype">size_t</span> N&gt;</div>
+<div class="foldopen" id="foldopen00326" data-start="{" data-end="}">
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno"><a class="line" href="namespacedigestpp_1_1detail.html#adfef2df85dc85e29757c41300e5d66c2">  326</a></span><span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="namespacedigestpp_1_1detail.html#ad8488e9d80053587ba18105e5f4cde02">zero_memory</a>(std::array&lt;T, N&gt;&amp; ar)</div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>{</div>
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>    <a class="code hl_function" href="namespacedigestpp_1_1detail.html#ad8488e9d80053587ba18105e5f4cde02">zero_memory</a>(ar.data(), ar.size() * <span class="keyword">sizeof</span>(T));</div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>}</div>
 </div>
-<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span> </div>
-<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span><span class="comment">// Clear memory occupied by std::string (entire capacity when non-empty)</span></div>
-<div class="foldopen" id="foldopen00324" data-start="{" data-end="}">
-<div class="line"><a id="l00324" name="l00324"></a><span class="lineno"><a class="line" href="namespacedigestpp_1_1detail.html#a961b4f8c8473385730e8482b1c510136">  324</a></span><span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="namespacedigestpp_1_1detail.html#ad8488e9d80053587ba18105e5f4cde02">zero_memory</a>(std::string&amp; s)</div>
-<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>{</div>
-<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span>    <span class="keywordflow">if</span> (!s.empty())</div>
-<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>    {</div>
-<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>        s.resize(s.capacity(), <span class="charliteral">&#39;\0&#39;</span>);</div>
-<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>        <a class="code hl_function" href="namespacedigestpp_1_1detail.html#ad8488e9d80053587ba18105e5f4cde02">zero_memory</a>(&amp;s[0], s.size());</div>
-<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>        s.clear();</div>
-<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>    }</div>
-<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>}</div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span> </div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span><span class="comment">// Clear memory occupied by std::string (entire capacity when non-empty)</span></div>
+<div class="foldopen" id="foldopen00332" data-start="{" data-end="}">
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno"><a class="line" href="namespacedigestpp_1_1detail.html#a961b4f8c8473385730e8482b1c510136">  332</a></span><span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="namespacedigestpp_1_1detail.html#ad8488e9d80053587ba18105e5f4cde02">zero_memory</a>(std::string&amp; s)</div>
+<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>{</div>
+<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>    <span class="keywordflow">if</span> (!s.empty())</div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>    {</div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>        s.resize(s.capacity(), <span class="charliteral">&#39;\0&#39;</span>);</div>
+<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>        <a class="code hl_function" href="namespacedigestpp_1_1detail.html#ad8488e9d80053587ba18105e5f4cde02">zero_memory</a>(&amp;s[0], s.size());</div>
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>        s.clear();</div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>    }</div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>}</div>
 </div>
-<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span> </div>
-<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span><span class="comment">// RAII guard to zero a buffer on scope exit.</span></div>
-<div class="foldopen" id="foldopen00335" data-start="{" data-end="};">
-<div class="line"><a id="l00335" name="l00335"></a><span class="lineno"><a class="line" href="structdigestpp_1_1detail_1_1scoped__zero.html">  335</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structdigestpp_1_1detail_1_1scoped__zero.html">scoped_zero</a></div>
-<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>{</div>
-<div class="line"><a id="l00337" name="l00337"></a><span class="lineno"><a class="line" href="structdigestpp_1_1detail_1_1scoped__zero.html#a0953916e8e7797a09d5a6259d278117e">  337</a></span>    <a class="code hl_function" href="structdigestpp_1_1detail_1_1scoped__zero.html#a0953916e8e7797a09d5a6259d278117e">scoped_zero</a>(<span class="keywordtype">void</span>* p, <span class="keywordtype">size_t</span> n) : <a class="code hl_variable" href="structdigestpp_1_1detail_1_1scoped__zero.html#afc2ccbba7bf768ea9f3a8a44b7de6dd6">ptr</a>(p), <a class="code hl_variable" href="structdigestpp_1_1detail_1_1scoped__zero.html#ab6d452c176031cf501b052d4afe1ff26">len</a>(n) {}</div>
-<div class="line"><a id="l00338" name="l00338"></a><span class="lineno"><a class="line" href="structdigestpp_1_1detail_1_1scoped__zero.html#af4fe05d547d673d4d5ccf6af061b550d">  338</a></span>    <a class="code hl_function" href="structdigestpp_1_1detail_1_1scoped__zero.html#af4fe05d547d673d4d5ccf6af061b550d">~scoped_zero</a>() { <a class="code hl_function" href="namespacedigestpp_1_1detail.html#ad8488e9d80053587ba18105e5f4cde02">zero_memory</a>(<a class="code hl_variable" href="structdigestpp_1_1detail_1_1scoped__zero.html#afc2ccbba7bf768ea9f3a8a44b7de6dd6">ptr</a>, <a class="code hl_variable" href="structdigestpp_1_1detail_1_1scoped__zero.html#ab6d452c176031cf501b052d4afe1ff26">len</a>); }</div>
-<div class="line"><a id="l00339" name="l00339"></a><span class="lineno"><a class="line" href="structdigestpp_1_1detail_1_1scoped__zero.html#afc2ccbba7bf768ea9f3a8a44b7de6dd6">  339</a></span>    <span class="keywordtype">void</span>* <a class="code hl_variable" href="structdigestpp_1_1detail_1_1scoped__zero.html#afc2ccbba7bf768ea9f3a8a44b7de6dd6">ptr</a>;</div>
-<div class="line"><a id="l00340" name="l00340"></a><span class="lineno"><a class="line" href="structdigestpp_1_1detail_1_1scoped__zero.html#ab6d452c176031cf501b052d4afe1ff26">  340</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structdigestpp_1_1detail_1_1scoped__zero.html#ab6d452c176031cf501b052d4afe1ff26">len</a>;</div>
-<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>};</div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span> </div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span><span class="comment">// RAII guard to zero a buffer on scope exit.</span></div>
+<div class="foldopen" id="foldopen00343" data-start="{" data-end="};">
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno"><a class="line" href="structdigestpp_1_1detail_1_1scoped__zero.html">  343</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structdigestpp_1_1detail_1_1scoped__zero.html">scoped_zero</a></div>
+<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>{</div>
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno"><a class="line" href="structdigestpp_1_1detail_1_1scoped__zero.html#a0953916e8e7797a09d5a6259d278117e">  345</a></span>    <a class="code hl_function" href="structdigestpp_1_1detail_1_1scoped__zero.html#a0953916e8e7797a09d5a6259d278117e">scoped_zero</a>(<span class="keywordtype">void</span>* p, <span class="keywordtype">size_t</span> n) : <a class="code hl_variable" href="structdigestpp_1_1detail_1_1scoped__zero.html#afc2ccbba7bf768ea9f3a8a44b7de6dd6">ptr</a>(p), <a class="code hl_variable" href="structdigestpp_1_1detail_1_1scoped__zero.html#ab6d452c176031cf501b052d4afe1ff26">len</a>(n) {}</div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno"><a class="line" href="structdigestpp_1_1detail_1_1scoped__zero.html#af4fe05d547d673d4d5ccf6af061b550d">  346</a></span>    <a class="code hl_function" href="structdigestpp_1_1detail_1_1scoped__zero.html#af4fe05d547d673d4d5ccf6af061b550d">~scoped_zero</a>() { <a class="code hl_function" href="namespacedigestpp_1_1detail.html#ad8488e9d80053587ba18105e5f4cde02">zero_memory</a>(<a class="code hl_variable" href="structdigestpp_1_1detail_1_1scoped__zero.html#afc2ccbba7bf768ea9f3a8a44b7de6dd6">ptr</a>, <a class="code hl_variable" href="structdigestpp_1_1detail_1_1scoped__zero.html#ab6d452c176031cf501b052d4afe1ff26">len</a>); }</div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno"><a class="line" href="structdigestpp_1_1detail_1_1scoped__zero.html#afc2ccbba7bf768ea9f3a8a44b7de6dd6">  347</a></span>    <span class="keywordtype">void</span>* <a class="code hl_variable" href="structdigestpp_1_1detail_1_1scoped__zero.html#afc2ccbba7bf768ea9f3a8a44b7de6dd6">ptr</a>;</div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno"><a class="line" href="structdigestpp_1_1detail_1_1scoped__zero.html#ab6d452c176031cf501b052d4afe1ff26">  348</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structdigestpp_1_1detail_1_1scoped__zero.html#ab6d452c176031cf501b052d4afe1ff26">len</a>;</div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>};</div>
 </div>
-<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span> </div>
-<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span> </div>
-<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>} <span class="comment">// namespace detail</span></div>
-<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>} <span class="comment">// namespace digestpp</span></div>
-<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span> </div>
-<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span> </div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span> </div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>} <span class="comment">// namespace detail</span></div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>} <span class="comment">// namespace digestpp</span></div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span> </div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span><span class="preprocessor">#endif</span></div>
 <div class="ttc" id="afunctions_8hpp_html_a6216c22fe68d403138cb261c88d6f8eb"><div class="ttname"><a href="functions_8hpp.html#a6216c22fe68d403138cb261c88d6f8eb">DIGESTPP_ALWAYS_INLINE</a></div><div class="ttdeci">#define DIGESTPP_ALWAYS_INLINE</div><div class="ttdef"><b>Definition</b> functions.hpp:41</div></div>
-<div class="ttc" id="anamespacedigestpp_1_1detail_html_a0c07fbe81a54efccc9a70d731948ceb1"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#a0c07fbe81a54efccc9a70d731948ceb1">digestpp::detail::rotate_right</a></div><div class="ttdeci">uint32_t rotate_right(uint32_t x, unsigned n)</div><div class="ttdef"><b>Definition</b> functions.hpp:275</div></div>
+<div class="ttc" id="anamespacedigestpp_1_1detail_html_a0c07fbe81a54efccc9a70d731948ceb1"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#a0c07fbe81a54efccc9a70d731948ceb1">digestpp::detail::rotate_right</a></div><div class="ttdeci">uint32_t rotate_right(uint32_t x, unsigned n)</div><div class="ttdef"><b>Definition</b> functions.hpp:283</div></div>
 <div class="ttc" id="anamespacedigestpp_1_1detail_html_a20a9daea479b6e3f4ad832972e74ac53"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#a20a9daea479b6e3f4ad832972e74ac53">digestpp::detail::store_le</a></div><div class="ttdeci">DIGESTPP_ALWAYS_INLINE void store_le(unsigned char *dst, T val)</div><div class="ttdef"><b>Definition</b> functions.hpp:169</div></div>
 <div class="ttc" id="anamespacedigestpp_1_1detail_html_a228e41315c6c861ec7c7672b5d17450b"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#a228e41315c6c861ec7c7672b5d17450b">digestpp::detail::from_be</a></div><div class="ttdeci">DIGESTPP_ALWAYS_INLINE T from_be(T val)</div><div class="ttdef"><b>Definition</b> functions.hpp:136</div></div>
 <div class="ttc" id="anamespacedigestpp_1_1detail_html_a25565c9431a419721ee790512fd5cc1a"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#a25565c9431a419721ee790512fd5cc1a">digestpp::detail::to_le</a></div><div class="ttdeci">DIGESTPP_ALWAYS_INLINE T to_le(T val)</div><div class="ttdef"><b>Definition</b> functions.hpp:105</div></div>
@@ -494,20 +502,20 @@ $(function(){ initResizable(false); });
 <div class="ttc" id="anamespacedigestpp_1_1detail_html_a4059d16bb53cf9f128b6a3d3b9844e0e"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#a4059d16bb53cf9f128b6a3d3b9844e0e">digestpp::detail::load_le_block</a></div><div class="ttdeci">DIGESTPP_ALWAYS_INLINE void load_le_block(T *dst, const unsigned char *src, size_t count)</div><div class="ttdef"><b>Definition</b> functions.hpp:189</div></div>
 <div class="ttc" id="anamespacedigestpp_1_1detail_html_a491eae9b12e256e38ca44b9706d167a4"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#a491eae9b12e256e38ca44b9706d167a4">digestpp::detail::from_le</a></div><div class="ttdeci">DIGESTPP_ALWAYS_INLINE T from_le(T val)</div><div class="ttdef"><b>Definition</b> functions.hpp:115</div></div>
 <div class="ttc" id="anamespacedigestpp_1_1detail_html_a613e68d57885fb5e6f69de97517a6d22"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#a613e68d57885fb5e6f69de97517a6d22">digestpp::detail::load_unaligned</a></div><div class="ttdeci">DIGESTPP_ALWAYS_INLINE T load_unaligned(const unsigned char *src)</div><div class="ttdef"><b>Definition</b> functions.hpp:51</div></div>
-<div class="ttc" id="anamespacedigestpp_1_1detail_html_a84771e45cb8254ce81de4d3faaad2d69"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#a84771e45cb8254ce81de4d3faaad2d69">digestpp::detail::rotate_left</a></div><div class="ttdeci">uint32_t rotate_left(uint32_t x, unsigned n)</div><div class="ttdef"><b>Definition</b> functions.hpp:282</div></div>
+<div class="ttc" id="anamespacedigestpp_1_1detail_html_a84771e45cb8254ce81de4d3faaad2d69"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#a84771e45cb8254ce81de4d3faaad2d69">digestpp::detail::rotate_left</a></div><div class="ttdeci">uint32_t rotate_left(uint32_t x, unsigned n)</div><div class="ttdef"><b>Definition</b> functions.hpp:290</div></div>
 <div class="ttc" id="anamespacedigestpp_1_1detail_html_ab680e46ea986bbc4f5ccfbdf2d029871"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#ab680e46ea986bbc4f5ccfbdf2d029871">digestpp::detail::store_le_bytes</a></div><div class="ttdeci">DIGESTPP_ALWAYS_INLINE void store_le_bytes(unsigned char *dst, const T *src, size_t byte_offset, size_t byte_len)</div><div class="ttdef"><b>Definition</b> functions.hpp:201</div></div>
 <div class="ttc" id="anamespacedigestpp_1_1detail_html_ac44007f966a7f7e17e4eb0cefe5b7c27"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#ac44007f966a7f7e17e4eb0cefe5b7c27">digestpp::detail::load_be</a></div><div class="ttdeci">DIGESTPP_ALWAYS_INLINE T load_be(const unsigned char *src)</div><div class="ttdef"><b>Definition</b> functions.hpp:158</div></div>
-<div class="ttc" id="anamespacedigestpp_1_1detail_html_ad8488e9d80053587ba18105e5f4cde02"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#ad8488e9d80053587ba18105e5f4cde02">digestpp::detail::zero_memory</a></div><div class="ttdeci">void zero_memory(void *v, size_t n)</div><div class="ttdef"><b>Definition</b> functions.hpp:303</div></div>
+<div class="ttc" id="anamespacedigestpp_1_1detail_html_ad8488e9d80053587ba18105e5f4cde02"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#ad8488e9d80053587ba18105e5f4cde02">digestpp::detail::zero_memory</a></div><div class="ttdeci">void zero_memory(void *v, size_t n)</div><div class="ttdef"><b>Definition</b> functions.hpp:311</div></div>
 <div class="ttc" id="anamespacedigestpp_1_1detail_html_aec7c1285eec4ac8b27b2fde69b9cfb6b"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#aec7c1285eec4ac8b27b2fde69b9cfb6b">digestpp::detail::load_le</a></div><div class="ttdeci">DIGESTPP_ALWAYS_INLINE T load_le(const unsigned char *src)</div><div class="ttdef"><b>Definition</b> functions.hpp:147</div></div>
-<div class="ttc" id="anamespacedigestpp_1_1detail_html_afa8a16db71634b629de77af313d0a601"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#afa8a16db71634b629de77af313d0a601">digestpp::detail::store_be_bytes</a></div><div class="ttdeci">DIGESTPP_ALWAYS_INLINE void store_be_bytes(unsigned char *dst, const T *src, size_t byte_offset, size_t byte_len)</div><div class="ttdef"><b>Definition</b> functions.hpp:239</div></div>
+<div class="ttc" id="anamespacedigestpp_1_1detail_html_afa8a16db71634b629de77af313d0a601"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#afa8a16db71634b629de77af313d0a601">digestpp::detail::store_be_bytes</a></div><div class="ttdeci">DIGESTPP_ALWAYS_INLINE void store_be_bytes(unsigned char *dst, const T *src, size_t byte_offset, size_t byte_len)</div><div class="ttdef"><b>Definition</b> functions.hpp:247</div></div>
 <div class="ttc" id="anamespacedigestpp_1_1detail_html_afca76e471dc8bfad84f7adb8b0a4ba5a"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#afca76e471dc8bfad84f7adb8b0a4ba5a">digestpp::detail::to_be</a></div><div class="ttdeci">DIGESTPP_ALWAYS_INLINE T to_be(T val)</div><div class="ttdef"><b>Definition</b> functions.hpp:126</div></div>
 <div class="ttc" id="anamespacedigestpp_1_1detail_html_afedf4b6a9a065b3f359d72c96b17e4c1"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#afedf4b6a9a065b3f359d72c96b17e4c1">digestpp::detail::byteswap</a></div><div class="ttdeci">DIGESTPP_ALWAYS_INLINE uint16_t byteswap(uint16_t val)</div><div class="ttdef"><b>Definition</b> functions.hpp:59</div></div>
 <div class="ttc" id="anamespacedigestpp_html"><div class="ttname"><a href="namespacedigestpp.html">digestpp</a></div><div class="ttdoc">digestpp namespace</div><div class="ttdef"><b>Definition</b> ascon.hpp:14</div></div>
-<div class="ttc" id="astructdigestpp_1_1detail_1_1scoped__zero_html"><div class="ttname"><a href="structdigestpp_1_1detail_1_1scoped__zero.html">digestpp::detail::scoped_zero</a></div><div class="ttdef"><b>Definition</b> functions.hpp:336</div></div>
-<div class="ttc" id="astructdigestpp_1_1detail_1_1scoped__zero_html_a0953916e8e7797a09d5a6259d278117e"><div class="ttname"><a href="structdigestpp_1_1detail_1_1scoped__zero.html#a0953916e8e7797a09d5a6259d278117e">digestpp::detail::scoped_zero::scoped_zero</a></div><div class="ttdeci">scoped_zero(void *p, size_t n)</div><div class="ttdef"><b>Definition</b> functions.hpp:337</div></div>
-<div class="ttc" id="astructdigestpp_1_1detail_1_1scoped__zero_html_ab6d452c176031cf501b052d4afe1ff26"><div class="ttname"><a href="structdigestpp_1_1detail_1_1scoped__zero.html#ab6d452c176031cf501b052d4afe1ff26">digestpp::detail::scoped_zero::len</a></div><div class="ttdeci">size_t len</div><div class="ttdef"><b>Definition</b> functions.hpp:340</div></div>
-<div class="ttc" id="astructdigestpp_1_1detail_1_1scoped__zero_html_af4fe05d547d673d4d5ccf6af061b550d"><div class="ttname"><a href="structdigestpp_1_1detail_1_1scoped__zero.html#af4fe05d547d673d4d5ccf6af061b550d">digestpp::detail::scoped_zero::~scoped_zero</a></div><div class="ttdeci">~scoped_zero()</div><div class="ttdef"><b>Definition</b> functions.hpp:338</div></div>
-<div class="ttc" id="astructdigestpp_1_1detail_1_1scoped__zero_html_afc2ccbba7bf768ea9f3a8a44b7de6dd6"><div class="ttname"><a href="structdigestpp_1_1detail_1_1scoped__zero.html#afc2ccbba7bf768ea9f3a8a44b7de6dd6">digestpp::detail::scoped_zero::ptr</a></div><div class="ttdeci">void * ptr</div><div class="ttdef"><b>Definition</b> functions.hpp:339</div></div>
+<div class="ttc" id="astructdigestpp_1_1detail_1_1scoped__zero_html"><div class="ttname"><a href="structdigestpp_1_1detail_1_1scoped__zero.html">digestpp::detail::scoped_zero</a></div><div class="ttdef"><b>Definition</b> functions.hpp:344</div></div>
+<div class="ttc" id="astructdigestpp_1_1detail_1_1scoped__zero_html_a0953916e8e7797a09d5a6259d278117e"><div class="ttname"><a href="structdigestpp_1_1detail_1_1scoped__zero.html#a0953916e8e7797a09d5a6259d278117e">digestpp::detail::scoped_zero::scoped_zero</a></div><div class="ttdeci">scoped_zero(void *p, size_t n)</div><div class="ttdef"><b>Definition</b> functions.hpp:345</div></div>
+<div class="ttc" id="astructdigestpp_1_1detail_1_1scoped__zero_html_ab6d452c176031cf501b052d4afe1ff26"><div class="ttname"><a href="structdigestpp_1_1detail_1_1scoped__zero.html#ab6d452c176031cf501b052d4afe1ff26">digestpp::detail::scoped_zero::len</a></div><div class="ttdeci">size_t len</div><div class="ttdef"><b>Definition</b> functions.hpp:348</div></div>
+<div class="ttc" id="astructdigestpp_1_1detail_1_1scoped__zero_html_af4fe05d547d673d4d5ccf6af061b550d"><div class="ttname"><a href="structdigestpp_1_1detail_1_1scoped__zero.html#af4fe05d547d673d4d5ccf6af061b550d">digestpp::detail::scoped_zero::~scoped_zero</a></div><div class="ttdeci">~scoped_zero()</div><div class="ttdef"><b>Definition</b> functions.hpp:346</div></div>
+<div class="ttc" id="astructdigestpp_1_1detail_1_1scoped__zero_html_afc2ccbba7bf768ea9f3a8a44b7de6dd6"><div class="ttname"><a href="structdigestpp_1_1detail_1_1scoped__zero.html#afc2ccbba7bf768ea9f3a8a44b7de6dd6">digestpp::detail::scoped_zero::ptr</a></div><div class="ttdeci">void * ptr</div><div class="ttdef"><b>Definition</b> functions.hpp:347</div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

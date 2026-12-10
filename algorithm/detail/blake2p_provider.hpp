@@ -39,7 +39,7 @@ public:
 
 		for (size_t p = 0; p < P; p++)
 		{
-			leaf[p] = blake2_provider<T, type, HS>(hashsize);
+			leaf[p].set_blake2p_hashsize(hashsize);
 			leaf[p].set_blake2p_params(static_cast<uint8_t>(P), 0, static_cast<uint8_t>(p));
 		}
 	}
@@ -119,7 +119,6 @@ public:
 	{
 		if (!hs)
 			return;
-		size_t processed = 0;
 		if (!squeezing)
 		{
 			squeezing = true;

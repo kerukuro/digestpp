@@ -212,17 +212,25 @@ DIGESTPP_ALWAYS_INLINE void store_le_bytes(unsigned char* dst, const T* src, siz
 	if (b != 0)
 	{
 		size_t chunk = sizeof(T) - b;
-		if (chunk > byte_len)
-			chunk = byte_len;
+		if (chunk >= byte_len)
+		{
+			unsigned char tmp[sizeof(T)];
+			store_le<T>(tmp, src[w]);
+			std::memcpy(dst, tmp + b, byte_len);
+			return;
+		}
 		unsigned char tmp[sizeof(T)];
 		store_le<T>(tmp, src[w++]);
 		std::memcpy(dst, tmp + b, chunk);
 		out = chunk;
 	}
-	while (byte_len - out >= sizeof(T))
+	if (byte_len >= sizeof(T))
 	{
-		store_le<T>(dst + out, src[w++]);
-		out += sizeof(T);
+		while (out <= byte_len - sizeof(T))
+		{
+			store_le<T>(dst + out, src[w++]);
+			out += sizeof(T);
+		}
 	}
 	if (out < byte_len)
 	{

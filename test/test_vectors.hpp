@@ -90,7 +90,7 @@ std::string compute_vector(const std::string& expected, digestpp::hasher<H, M>& 
 }
 
 template<typename H, typename std::enable_if<!has_customization<H>::value && !has_personalization<H>::value>::type* = nullptr>
-void set_customization(const std::string& customization, H& hasher)
+void set_customization(const std::string&, H&)
 {
 }
 
@@ -107,7 +107,7 @@ void set_customization(const std::string& customization, H& hasher)
 }
 
 template<typename H, typename std::enable_if<!has_salt<H>::value>::type* = nullptr>
-void set_salt(const std::string& salt, H& hasher)
+void set_salt(const std::string&, H&)
 {
 }
 
@@ -118,7 +118,7 @@ void set_salt(const std::string& salt, H& hasher)
 }
 
 template<typename H, typename std::enable_if<!has_key<H>::value>::type* = nullptr>
-void set_key(const std::string& key, H& hasher)
+void set_key(const std::string&, H&)
 {
 }
 
