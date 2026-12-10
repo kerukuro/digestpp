@@ -488,11 +488,26 @@ $(function(){ initResizable(false); });
 <div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>};</div>
 </div>
 <div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span> </div>
-<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span> </div>
-<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>} <span class="comment">// namespace detail</span></div>
-<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>} <span class="comment">// namespace digestpp</span></div>
-<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span> </div>
-<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span><span class="comment">// Encode a byte buffer as a lowercase hexadecimal string (locale-independent).</span></div>
+<div class="foldopen" id="foldopen00352" data-start="{" data-end="}">
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno"><a class="line" href="namespacedigestpp_1_1detail.html#a97c27ea5705c9db60b8fd9b2777773eb">  352</a></span><span class="keyword">inline</span> std::string <a class="code hl_function" href="namespacedigestpp_1_1detail.html#a97c27ea5705c9db60b8fd9b2777773eb">bytes_to_hex</a>(<span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">char</span>* data, <span class="keywordtype">size_t</span> len)</div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>{</div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> hex[] = <span class="stringliteral">&quot;0123456789abcdef&quot;</span>;</div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>    std::string res(len * 2, <span class="charliteral">&#39;\0&#39;</span>);</div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; len; ++i)</div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>    {</div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>        res[2 * i] = hex[data[i] &gt;&gt; 4];</div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>        res[2 * i + 1] = hex[data[i] &amp; 0x0fu];</div>
+<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>    }</div>
+<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>    <span class="keywordflow">return</span> res;</div>
+<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>}</div>
+</div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span> </div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span> </div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>} <span class="comment">// namespace detail</span></div>
+<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>} <span class="comment">// namespace digestpp</span></div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span> </div>
+<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span><span class="preprocessor">#endif</span></div>
 <div class="ttc" id="afunctions_8hpp_html_a6216c22fe68d403138cb261c88d6f8eb"><div class="ttname"><a href="functions_8hpp.html#a6216c22fe68d403138cb261c88d6f8eb">DIGESTPP_ALWAYS_INLINE</a></div><div class="ttdeci">#define DIGESTPP_ALWAYS_INLINE</div><div class="ttdef"><b>Definition</b> functions.hpp:41</div></div>
 <div class="ttc" id="anamespacedigestpp_1_1detail_html_a0c07fbe81a54efccc9a70d731948ceb1"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#a0c07fbe81a54efccc9a70d731948ceb1">digestpp::detail::rotate_right</a></div><div class="ttdeci">uint32_t rotate_right(uint32_t x, unsigned n)</div><div class="ttdef"><b>Definition</b> functions.hpp:283</div></div>
 <div class="ttc" id="anamespacedigestpp_1_1detail_html_a20a9daea479b6e3f4ad832972e74ac53"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#a20a9daea479b6e3f4ad832972e74ac53">digestpp::detail::store_le</a></div><div class="ttdeci">DIGESTPP_ALWAYS_INLINE void store_le(unsigned char *dst, T val)</div><div class="ttdef"><b>Definition</b> functions.hpp:169</div></div>
@@ -503,6 +518,7 @@ $(function(){ initResizable(false); });
 <div class="ttc" id="anamespacedigestpp_1_1detail_html_a491eae9b12e256e38ca44b9706d167a4"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#a491eae9b12e256e38ca44b9706d167a4">digestpp::detail::from_le</a></div><div class="ttdeci">DIGESTPP_ALWAYS_INLINE T from_le(T val)</div><div class="ttdef"><b>Definition</b> functions.hpp:115</div></div>
 <div class="ttc" id="anamespacedigestpp_1_1detail_html_a613e68d57885fb5e6f69de97517a6d22"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#a613e68d57885fb5e6f69de97517a6d22">digestpp::detail::load_unaligned</a></div><div class="ttdeci">DIGESTPP_ALWAYS_INLINE T load_unaligned(const unsigned char *src)</div><div class="ttdef"><b>Definition</b> functions.hpp:51</div></div>
 <div class="ttc" id="anamespacedigestpp_1_1detail_html_a84771e45cb8254ce81de4d3faaad2d69"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#a84771e45cb8254ce81de4d3faaad2d69">digestpp::detail::rotate_left</a></div><div class="ttdeci">uint32_t rotate_left(uint32_t x, unsigned n)</div><div class="ttdef"><b>Definition</b> functions.hpp:290</div></div>
+<div class="ttc" id="anamespacedigestpp_1_1detail_html_a97c27ea5705c9db60b8fd9b2777773eb"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#a97c27ea5705c9db60b8fd9b2777773eb">digestpp::detail::bytes_to_hex</a></div><div class="ttdeci">std::string bytes_to_hex(const unsigned char *data, size_t len)</div><div class="ttdef"><b>Definition</b> functions.hpp:352</div></div>
 <div class="ttc" id="anamespacedigestpp_1_1detail_html_ab680e46ea986bbc4f5ccfbdf2d029871"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#ab680e46ea986bbc4f5ccfbdf2d029871">digestpp::detail::store_le_bytes</a></div><div class="ttdeci">DIGESTPP_ALWAYS_INLINE void store_le_bytes(unsigned char *dst, const T *src, size_t byte_offset, size_t byte_len)</div><div class="ttdef"><b>Definition</b> functions.hpp:201</div></div>
 <div class="ttc" id="anamespacedigestpp_1_1detail_html_ac44007f966a7f7e17e4eb0cefe5b7c27"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#ac44007f966a7f7e17e4eb0cefe5b7c27">digestpp::detail::load_be</a></div><div class="ttdeci">DIGESTPP_ALWAYS_INLINE T load_be(const unsigned char *src)</div><div class="ttdef"><b>Definition</b> functions.hpp:158</div></div>
 <div class="ttc" id="anamespacedigestpp_1_1detail_html_ad8488e9d80053587ba18105e5f4cde02"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#ad8488e9d80053587ba18105e5f4cde02">digestpp::detail::zero_memory</a></div><div class="ttdeci">void zero_memory(void *v, size_t n)</div><div class="ttdef"><b>Definition</b> functions.hpp:311</div></div>

@@ -348,6 +348,19 @@ struct scoped_zero
 	size_t len;
 };
 
+// Encode a byte buffer as a lowercase hexadecimal string (locale-independent).
+inline std::string bytes_to_hex(const unsigned char* data, size_t len)
+{
+	static const char hex[] = "0123456789abcdef";
+	std::string res(len * 2, '\0');
+	for (size_t i = 0; i < len; ++i)
+	{
+		res[2 * i] = hex[data[i] >> 4];
+		res[2 * i + 1] = hex[data[i] & 0x0fu];
+	}
+	return res;
+}
+
 
 } // namespace detail
 } // namespace digestpp

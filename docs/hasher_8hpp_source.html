@@ -260,83 +260,93 @@ $(function(){ initResizable(false); });
 <div class="foldopen" id="foldopen00313" data-start="{" data-end="}">
 <div class="line"><a id="l00313" name="l00313"></a><span class="lineno"><a class="line" href="classdigestpp_1_1hasher.html#a96c54688aba55d04bc0f015b67dbf112">  313</a></span>    <span class="keyword">inline</span> std::string <a class="code hl_function" href="classdigestpp_1_1hasher.html#a96c54688aba55d04bc0f015b67dbf112">hexsqueeze</a>(<span class="keywordtype">size_t</span> len)</div>
 <div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>    {</div>
-<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>        std::ostringstream res;</div>
-<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>        res &lt;&lt; std::setfill(<span class="charliteral">&#39;0&#39;</span>) &lt;&lt; std::hex;</div>
-<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>        <a class="code hl_function" href="classdigestpp_1_1hasher.html#a38089a9a83aeaf01303e55843afb2765">squeeze</a>(len, std::ostream_iterator&lt;<a class="code hl_struct" href="structdigestpp_1_1detail_1_1stream__width__fixer.html">detail::stream_width_fixer&lt;unsigned int, 2&gt;</a>&gt;(res, <span class="stringliteral">&quot;&quot;</span>));</div>
-<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span>        <span class="keywordflow">return</span> res.str();</div>
-<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>    }</div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>        <span class="keywordflow">if</span> (!len)</div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>            <span class="keywordflow">return</span> std::string();</div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>        std::vector&lt;unsigned char&gt; hash(len);</div>
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span>        <a class="code hl_struct" href="structdigestpp_1_1detail_1_1scoped__zero.html">detail::scoped_zero</a> guard(hash.data(), hash.size());</div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>        provider.squeeze(hash.data(), len);</div>
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="namespacedigestpp_1_1detail.html#a97c27ea5705c9db60b8fd9b2777773eb">detail::bytes_to_hex</a>(hash.data(), len);</div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>    }</div>
 </div>
-<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span> </div>
-<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> H=HashProvider,</div>
-<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>        <span class="keyword">typename</span> std::enable_if&lt;detail::is_byte&lt;T&gt;::value &amp;&amp; !<a class="code hl_struct" href="structdigestpp_1_1detail_1_1is__xof.html">detail::is_xof&lt;H&gt;::value</a>&gt;::type* = <span class="keyword">nullptr</span>&gt;</div>
-<div class="foldopen" id="foldopen00341" data-start="{" data-end="}">
-<div class="line"><a id="l00341" name="l00341"></a><span class="lineno"><a class="line" href="classdigestpp_1_1hasher.html#a3c1c07aa70580501eb59149956b5ee33">  341</a></span>    <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classdigestpp_1_1hasher.html#a3c1c07aa70580501eb59149956b5ee33">digest</a>(T* buf, <span class="keywordtype">size_t</span> len)<span class="keyword"> const</span></div>
-<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span><span class="keyword">    </span>{</div>
-<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>        <span class="keywordflow">if</span> (!buf)</div>
-<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>            <span class="keywordflow">throw</span> std::runtime_error(<span class="stringliteral">&quot;Null buffer&quot;</span>);</div>
-<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span> </div>
-<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>        <span class="keywordflow">if</span> (len &lt; provider.hash_size() / 8)</div>
-<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>            <span class="keywordflow">throw</span> std::runtime_error(<span class="stringliteral">&quot;Invalid buffer size&quot;</span>);</div>
-<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span> </div>
-<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>        HashProvider copy(provider);</div>
-<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>        copy.final(<span class="keyword">reinterpret_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">char</span>*<span class="keyword">&gt;</span>(buf));</div>
-<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>    }</div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span> </div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> H=HashProvider,</div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>        <span class="keyword">typename</span> std::enable_if&lt;detail::is_byte&lt;T&gt;::value &amp;&amp; !<a class="code hl_struct" href="structdigestpp_1_1detail_1_1is__xof.html">detail::is_xof&lt;H&gt;::value</a>&gt;::type* = <span class="keyword">nullptr</span>&gt;</div>
+<div class="foldopen" id="foldopen00343" data-start="{" data-end="}">
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno"><a class="line" href="classdigestpp_1_1hasher.html#a3c1c07aa70580501eb59149956b5ee33">  343</a></span>    <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classdigestpp_1_1hasher.html#a3c1c07aa70580501eb59149956b5ee33">digest</a>(T* buf, <span class="keywordtype">size_t</span> len)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>        <span class="keywordflow">if</span> (!buf)</div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>            <span class="keywordflow">throw</span> std::runtime_error(<span class="stringliteral">&quot;Null buffer&quot;</span>);</div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span> </div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>        <span class="keywordflow">if</span> (len &lt; provider.hash_size() / 8)</div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>            <span class="keywordflow">throw</span> std::runtime_error(<span class="stringliteral">&quot;Invalid buffer size&quot;</span>);</div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span> </div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>        HashProvider copy(provider);</div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>        copy.final(<span class="keyword">reinterpret_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">char</span>*<span class="keyword">&gt;</span>(buf));</div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>    }</div>
 </div>
-<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span> </div>
-<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>    template&lt;typename OI, typename H=HashProvider, typename std::enable_if&lt;!detail::is_xof&lt;H&gt;::value&gt;::type* = <span class="keyword">nullptr</span>&gt;</div>
-<div class="foldopen" id="foldopen00369" data-start="{" data-end="}">
-<div class="line"><a id="l00369" name="l00369"></a><span class="lineno"><a class="line" href="classdigestpp_1_1hasher.html#a933121da1174c66deb2961ccb7136433">  369</a></span>    <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classdigestpp_1_1hasher.html#a933121da1174c66deb2961ccb7136433">digest</a>(OI it)<span class="keyword"> const</span></div>
-<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span><span class="keyword">    </span>{</div>
-<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>        HashProvider copy(provider);</div>
-<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span>        std::vector&lt;unsigned char&gt; hash(provider.hash_size() / 8);</div>
-<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span>        <a class="code hl_struct" href="structdigestpp_1_1detail_1_1scoped__zero.html">detail::scoped_zero</a> guard(hash.data(), hash.size());</div>
-<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>        copy.final(&amp;hash[0]);</div>
-<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span>        std::copy(hash.begin(), hash.end(), it);</div>
-<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span>    }</div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span> </div>
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>    template&lt;typename OI, typename H=HashProvider, typename std::enable_if&lt;!detail::is_xof&lt;H&gt;::value&gt;::type* = <span class="keyword">nullptr</span>&gt;</div>
+<div class="foldopen" id="foldopen00371" data-start="{" data-end="}">
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno"><a class="line" href="classdigestpp_1_1hasher.html#a933121da1174c66deb2961ccb7136433">  371</a></span>    <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classdigestpp_1_1hasher.html#a933121da1174c66deb2961ccb7136433">digest</a>(OI it)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span>        HashProvider copy(provider);</div>
+<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>        std::vector&lt;unsigned char&gt; hash(provider.hash_size() / 8);</div>
+<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span>        <a class="code hl_struct" href="structdigestpp_1_1detail_1_1scoped__zero.html">detail::scoped_zero</a> guard(hash.data(), hash.size());</div>
+<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span>        copy.final(&amp;hash[0]);</div>
+<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span>        std::copy(hash.begin(), hash.end(), it);</div>
+<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>    }</div>
 </div>
-<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span> </div>
-<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span>    template&lt;typename H=HashProvider, typename std::enable_if&lt;!detail::is_xof&lt;H&gt;::value&gt;::type* = <span class="keyword">nullptr</span>&gt;</div>
-<div class="foldopen" id="foldopen00393" data-start="{" data-end="}">
-<div class="line"><a id="l00393" name="l00393"></a><span class="lineno"><a class="line" href="classdigestpp_1_1hasher.html#a1bc08bdd98e7580e14f8f9b971708c54">  393</a></span>    <span class="keyword">inline</span> std::string <a class="code hl_function" href="classdigestpp_1_1hasher.html#a1bc08bdd98e7580e14f8f9b971708c54">hexdigest</a>()<span class="keyword"> const</span></div>
-<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span><span class="keyword">    </span>{</div>
-<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span>        std::ostringstream res;</div>
-<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span>        res &lt;&lt; std::setfill(<span class="charliteral">&#39;0&#39;</span>) &lt;&lt; std::hex;</div>
-<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span>        <a class="code hl_function" href="classdigestpp_1_1hasher.html#a3c1c07aa70580501eb59149956b5ee33">digest</a>(std::ostream_iterator&lt;<a class="code hl_struct" href="structdigestpp_1_1detail_1_1stream__width__fixer.html">detail::stream_width_fixer&lt;unsigned int, 2&gt;</a>&gt;(res, <span class="stringliteral">&quot;&quot;</span>));</div>
-<div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span>        <span class="keywordflow">return</span> res.str();</div>
-<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span>    }</div>
+<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span> </div>
+<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span>    template&lt;typename H=HashProvider, typename std::enable_if&lt;!detail::is_xof&lt;H&gt;::value&gt;::type* = <span class="keyword">nullptr</span>&gt;</div>
+<div class="foldopen" id="foldopen00395" data-start="{" data-end="}">
+<div class="line"><a id="l00395" name="l00395"></a><span class="lineno"><a class="line" href="classdigestpp_1_1hasher.html#a1bc08bdd98e7580e14f8f9b971708c54">  395</a></span>    <span class="keyword">inline</span> std::string <a class="code hl_function" href="classdigestpp_1_1hasher.html#a1bc08bdd98e7580e14f8f9b971708c54">hexdigest</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span>        <span class="keywordtype">size_t</span> len = provider.hash_size() / 8;</div>
+<div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span>        <span class="keywordflow">if</span> (len &lt;= 64)</div>
+<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span>        {</div>
+<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span>            <span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> hash[64];</div>
+<div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span>            <a class="code hl_struct" href="structdigestpp_1_1detail_1_1scoped__zero.html">detail::scoped_zero</a> guard(hash, len);</div>
+<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span>            <a class="code hl_function" href="classdigestpp_1_1hasher.html#a3c1c07aa70580501eb59149956b5ee33">digest</a>(hash, len);</div>
+<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span>            <span class="keywordflow">return</span> <a class="code hl_function" href="namespacedigestpp_1_1detail.html#a97c27ea5705c9db60b8fd9b2777773eb">detail::bytes_to_hex</a>(hash, len);</div>
+<div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span>        }</div>
+<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span>        std::vector&lt;unsigned char&gt; hash(len);</div>
+<div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span>        <a class="code hl_struct" href="structdigestpp_1_1detail_1_1scoped__zero.html">detail::scoped_zero</a> guard(hash.data(), hash.size());</div>
+<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span>        <a class="code hl_function" href="classdigestpp_1_1hasher.html#a3c1c07aa70580501eb59149956b5ee33">digest</a>(hash.data(), len);</div>
+<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="namespacedigestpp_1_1detail.html#a97c27ea5705c9db60b8fd9b2777773eb">detail::bytes_to_hex</a>(hash.data(), len);</div>
+<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span>    }</div>
 </div>
-<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span> </div>
-<div class="foldopen" id="foldopen00406" data-start="{" data-end="}">
-<div class="line"><a id="l00406" name="l00406"></a><span class="lineno"><a class="line" href="classdigestpp_1_1hasher.html#a326f76f7f383d4ab137f2094407b1013">  406</a></span>    <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classdigestpp_1_1hasher.html#a326f76f7f383d4ab137f2094407b1013">reset</a>(<span class="keywordtype">bool</span> resetParameters = <span class="keyword">false</span>)</div>
-<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span>    {</div>
-<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span>        <span class="keywordflow">if</span> (resetParameters)</div>
-<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span>            provider.clear();</div>
-<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span>        provider.init();</div>
-<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span>    }</div>
+<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span> </div>
+<div class="foldopen" id="foldopen00416" data-start="{" data-end="}">
+<div class="line"><a id="l00416" name="l00416"></a><span class="lineno"><a class="line" href="classdigestpp_1_1hasher.html#a326f76f7f383d4ab137f2094407b1013">  416</a></span>    <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classdigestpp_1_1hasher.html#a326f76f7f383d4ab137f2094407b1013">reset</a>(<span class="keywordtype">bool</span> resetParameters = <span class="keyword">false</span>)</div>
+<div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span>    {</div>
+<div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span>        <span class="keywordflow">if</span> (resetParameters)</div>
+<div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span>            provider.clear();</div>
+<div class="line"><a id="l00420" name="l00420"></a><span class="lineno">  420</span>        provider.init();</div>
+<div class="line"><a id="l00421" name="l00421"></a><span class="lineno">  421</span>    }</div>
 </div>
-<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span> </div>
-<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span>    <span class="keyword">friend</span> Mixin&lt;HashProvider&gt;;</div>
-<div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span>    HashProvider provider;</div>
-<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span>};</div>
+<div class="line"><a id="l00422" name="l00422"></a><span class="lineno">  422</span> </div>
+<div class="line"><a id="l00423" name="l00423"></a><span class="lineno">  423</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00424" name="l00424"></a><span class="lineno">  424</span>    <span class="keyword">friend</span> Mixin&lt;HashProvider&gt;;</div>
+<div class="line"><a id="l00425" name="l00425"></a><span class="lineno">  425</span>    HashProvider provider;</div>
+<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span>};</div>
 </div>
-<div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span> </div>
-<div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span> </div>
-<div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span>} <span class="comment">// namespace digestpp</span></div>
-<div class="line"><a id="l00420" name="l00420"></a><span class="lineno">  420</span> </div>
-<div class="line"><a id="l00421" name="l00421"></a><span class="lineno">  421</span><span class="preprocessor">#endif </span><span class="comment">// DIGESTPP_HASHER_HPP</span></div>
+<div class="line"><a id="l00427" name="l00427"></a><span class="lineno">  427</span> </div>
+<div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span> </div>
+<div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span>} <span class="comment">// namespace digestpp</span></div>
+<div class="line"><a id="l00430" name="l00430"></a><span class="lineno">  430</span> </div>
+<div class="line"><a id="l00431" name="l00431"></a><span class="lineno">  431</span><span class="preprocessor">#endif </span><span class="comment">// DIGESTPP_HASHER_HPP</span></div>
 <div class="ttc" id="aclassdigestpp_1_1hasher_html"><div class="ttname"><a href="classdigestpp_1_1hasher.html">digestpp::hasher</a></div><div class="ttdoc">Main class template implementing the public API for hashing.</div><div class="ttdef"><b>Definition</b> hasher.hpp:39</div></div>
 <div class="ttc" id="aclassdigestpp_1_1hasher_html_a031bffe4a1f6a81be0f93244453c59fe"><div class="ttname"><a href="classdigestpp_1_1hasher.html#a031bffe4a1f6a81be0f93244453c59fe">digestpp::hasher::absorb</a></div><div class="ttdeci">hasher &amp; absorb(std::basic_istream&lt; T &gt; &amp;istr)</div><div class="ttdoc">Absorbs bytes from std::istream.</div><div class="ttdef"><b>Definition</b> hasher.hpp:155</div></div>
 <div class="ttc" id="aclassdigestpp_1_1hasher_html_a05520419d6d96f67e2e33f73d9eb5f84"><div class="ttname"><a href="classdigestpp_1_1hasher.html#a05520419d6d96f67e2e33f73d9eb5f84">digestpp::hasher::hasher</a></div><div class="ttdeci">hasher()</div><div class="ttdoc">Default constructor.</div><div class="ttdef"><b>Definition</b> hasher.hpp:51</div></div>
-<div class="ttc" id="aclassdigestpp_1_1hasher_html_a1bc08bdd98e7580e14f8f9b971708c54"><div class="ttname"><a href="classdigestpp_1_1hasher.html#a1bc08bdd98e7580e14f8f9b971708c54">digestpp::hasher::hexdigest</a></div><div class="ttdeci">std::string hexdigest() const</div><div class="ttdoc">Return hex digest of absorbed data.</div><div class="ttdef"><b>Definition</b> hasher.hpp:393</div></div>
+<div class="ttc" id="aclassdigestpp_1_1hasher_html_a1bc08bdd98e7580e14f8f9b971708c54"><div class="ttname"><a href="classdigestpp_1_1hasher.html#a1bc08bdd98e7580e14f8f9b971708c54">digestpp::hasher::hexdigest</a></div><div class="ttdeci">std::string hexdigest() const</div><div class="ttdoc">Return hex digest of absorbed data.</div><div class="ttdef"><b>Definition</b> hasher.hpp:395</div></div>
 <div class="ttc" id="aclassdigestpp_1_1hasher_html_a24dd992942efbd02af353366e186625e"><div class="ttname"><a href="classdigestpp_1_1hasher.html#a24dd992942efbd02af353366e186625e">digestpp::hasher::absorb</a></div><div class="ttdeci">hasher &amp; absorb(const T *data, size_t len)</div><div class="ttdoc">Absorbs bytes from a C-style pointer to character buffer.</div><div class="ttdef"><b>Definition</b> hasher.hpp:88</div></div>
-<div class="ttc" id="aclassdigestpp_1_1hasher_html_a326f76f7f383d4ab137f2094407b1013"><div class="ttname"><a href="classdigestpp_1_1hasher.html#a326f76f7f383d4ab137f2094407b1013">digestpp::hasher::reset</a></div><div class="ttdeci">void reset(bool resetParameters=false)</div><div class="ttdoc">Reset the hasher state to start new digest computation.</div><div class="ttdef"><b>Definition</b> hasher.hpp:406</div></div>
+<div class="ttc" id="aclassdigestpp_1_1hasher_html_a326f76f7f383d4ab137f2094407b1013"><div class="ttname"><a href="classdigestpp_1_1hasher.html#a326f76f7f383d4ab137f2094407b1013">digestpp::hasher::reset</a></div><div class="ttdeci">void reset(bool resetParameters=false)</div><div class="ttdoc">Reset the hasher state to start new digest computation.</div><div class="ttdef"><b>Definition</b> hasher.hpp:416</div></div>
 <div class="ttc" id="aclassdigestpp_1_1hasher_html_a38089a9a83aeaf01303e55843afb2765"><div class="ttname"><a href="classdigestpp_1_1hasher.html#a38089a9a83aeaf01303e55843afb2765">digestpp::hasher::squeeze</a></div><div class="ttdeci">void squeeze(T *buf, size_t len)</div><div class="ttdoc">Squeeze bytes into user-provided preallocated buffer.</div><div class="ttdef"><b>Definition</b> hasher.hpp:218</div></div>
-<div class="ttc" id="aclassdigestpp_1_1hasher_html_a3c1c07aa70580501eb59149956b5ee33"><div class="ttname"><a href="classdigestpp_1_1hasher.html#a3c1c07aa70580501eb59149956b5ee33">digestpp::hasher::digest</a></div><div class="ttdeci">void digest(T *buf, size_t len) const</div><div class="ttdoc">Output binary digest into user-provided preallocated buffer.</div><div class="ttdef"><b>Definition</b> hasher.hpp:341</div></div>
+<div class="ttc" id="aclassdigestpp_1_1hasher_html_a3c1c07aa70580501eb59149956b5ee33"><div class="ttname"><a href="classdigestpp_1_1hasher.html#a3c1c07aa70580501eb59149956b5ee33">digestpp::hasher::digest</a></div><div class="ttdeci">void digest(T *buf, size_t len) const</div><div class="ttdoc">Output binary digest into user-provided preallocated buffer.</div><div class="ttdef"><b>Definition</b> hasher.hpp:343</div></div>
 <div class="ttc" id="aclassdigestpp_1_1hasher_html_a427b6c05b6b3d079459192187b643940"><div class="ttname"><a href="classdigestpp_1_1hasher.html#a427b6c05b6b3d079459192187b643940">digestpp::hasher::absorb</a></div><div class="ttdeci">hasher &amp; absorb(const std::array&lt; T, N &gt; &amp;arr)</div><div class="ttdoc">Absorbs bytes from a C++ style array to character buffer.</div><div class="ttdef"><b>Definition</b> hasher.hpp:107</div></div>
 <div class="ttc" id="aclassdigestpp_1_1hasher_html_a7404815d0043c24f515c3e4933cecae4"><div class="ttname"><a href="classdigestpp_1_1hasher.html#a7404815d0043c24f515c3e4933cecae4">digestpp::hasher::squeeze</a></div><div class="ttdeci">void squeeze(std::array&lt; T, N &gt; &amp;arr)</div><div class="ttdoc">Squeeze bytes into user-provided preallocated buffer.</div><div class="ttdef"><b>Definition</b> hasher.hpp:256</div></div>
 <div class="ttc" id="aclassdigestpp_1_1hasher_html_a856d735774db5c722c1ae4456e7ac616"><div class="ttname"><a href="classdigestpp_1_1hasher.html#a856d735774db5c722c1ae4456e7ac616">digestpp::hasher::absorb</a></div><div class="ttdeci">hasher &amp; absorb(const std::string &amp;str)</div><div class="ttdoc">Absorbs bytes from std::string.</div><div class="ttdef"><b>Definition</b> hasher.hpp:136</div></div>
-<div class="ttc" id="aclassdigestpp_1_1hasher_html_a933121da1174c66deb2961ccb7136433"><div class="ttname"><a href="classdigestpp_1_1hasher.html#a933121da1174c66deb2961ccb7136433">digestpp::hasher::digest</a></div><div class="ttdeci">void digest(OI it) const</div><div class="ttdoc">Write binary digest into an output iterator.</div><div class="ttdef"><b>Definition</b> hasher.hpp:369</div></div>
+<div class="ttc" id="aclassdigestpp_1_1hasher_html_a933121da1174c66deb2961ccb7136433"><div class="ttname"><a href="classdigestpp_1_1hasher.html#a933121da1174c66deb2961ccb7136433">digestpp::hasher::digest</a></div><div class="ttdeci">void digest(OI it) const</div><div class="ttdoc">Write binary digest into an output iterator.</div><div class="ttdef"><b>Definition</b> hasher.hpp:371</div></div>
 <div class="ttc" id="aclassdigestpp_1_1hasher_html_a96c54688aba55d04bc0f015b67dbf112"><div class="ttname"><a href="classdigestpp_1_1hasher.html#a96c54688aba55d04bc0f015b67dbf112">digestpp::hasher::hexsqueeze</a></div><div class="ttdeci">std::string hexsqueeze(size_t len)</div><div class="ttdoc">Squeeze bytes and return them as a hex string.</div><div class="ttdef"><b>Definition</b> hasher.hpp:313</div></div>
 <div class="ttc" id="aclassdigestpp_1_1hasher_html_a9f0dcab9509fb5ff2809af16f8e29a75"><div class="ttname"><a href="classdigestpp_1_1hasher.html#a9f0dcab9509fb5ff2809af16f8e29a75">digestpp::hasher::squeeze</a></div><div class="ttdeci">void squeeze(size_t len, OI it)</div><div class="ttdoc">Squeeze bytes into an output iterator.</div><div class="ttdef"><b>Definition</b> hasher.hpp:284</div></div>
 <div class="ttc" id="aclassdigestpp_1_1hasher_html_ab50f839cb4e7e327acaae525cb20e08f"><div class="ttname"><a href="classdigestpp_1_1hasher.html#ab50f839cb4e7e327acaae525cb20e08f">digestpp::hasher::hasher</a></div><div class="ttdeci">hasher(size_t hashsize)</div><div class="ttdoc">Constructor with hash size parameter.</div><div class="ttdef"><b>Definition</b> hasher.hpp:69</div></div>
@@ -344,13 +354,13 @@ $(function(){ initResizable(false); });
 <div class="ttc" id="aclassdigestpp_1_1hasher_html_ae6a3ef01248bd0bd513eb0c610e74102"><div class="ttname"><a href="classdigestpp_1_1hasher.html#ae6a3ef01248bd0bd513eb0c610e74102">digestpp::hasher::absorb</a></div><div class="ttdeci">hasher &amp; absorb(const std::basic_string&lt; T &gt; &amp;str)</div><div class="ttdoc">Absorbs bytes from std::basic_string.</div><div class="ttdef"><b>Definition</b> hasher.hpp:119</div></div>
 <div class="ttc" id="aclassdigestpp_1_1hasher_html_afac1b1def46cd06753156f9c40614e1e"><div class="ttname"><a href="classdigestpp_1_1hasher.html#afac1b1def46cd06753156f9c40614e1e">digestpp::hasher::squeeze</a></div><div class="ttdeci">void squeeze(T(&amp;arr)[N])</div><div class="ttdoc">Squeeze bytes into user-provided preallocated buffer.</div><div class="ttdef"><b>Definition</b> hasher.hpp:238</div></div>
 <div class="ttc" id="afunctions_8hpp_html"><div class="ttname"><a href="functions_8hpp.html">functions.hpp</a></div></div>
+<div class="ttc" id="anamespacedigestpp_1_1detail_html_a97c27ea5705c9db60b8fd9b2777773eb"><div class="ttname"><a href="namespacedigestpp_1_1detail.html#a97c27ea5705c9db60b8fd9b2777773eb">digestpp::detail::bytes_to_hex</a></div><div class="ttdeci">std::string bytes_to_hex(const unsigned char *data, size_t len)</div><div class="ttdef"><b>Definition</b> functions.hpp:352</div></div>
 <div class="ttc" id="anamespacedigestpp_html"><div class="ttname"><a href="namespacedigestpp.html">digestpp</a></div><div class="ttdoc">digestpp namespace</div><div class="ttdef"><b>Definition</b> ascon.hpp:14</div></div>
 <div class="ttc" id="anull__mixin_8hpp_html"><div class="ttname"><a href="null__mixin_8hpp.html">null_mixin.hpp</a></div></div>
 <div class="ttc" id="astream__width__fixer_8hpp_html"><div class="ttname"><a href="stream__width__fixer_8hpp.html">stream_width_fixer.hpp</a></div></div>
 <div class="ttc" id="astructdigestpp_1_1detail_1_1is__byte_html"><div class="ttname"><a href="structdigestpp_1_1detail_1_1is__byte.html">digestpp::detail::is_byte</a></div><div class="ttdef"><b>Definition</b> traits.hpp:23</div></div>
 <div class="ttc" id="astructdigestpp_1_1detail_1_1is__xof_html"><div class="ttname"><a href="structdigestpp_1_1detail_1_1is__xof.html">digestpp::detail::is_xof</a></div><div class="ttdef"><b>Definition</b> traits.hpp:17</div></div>
 <div class="ttc" id="astructdigestpp_1_1detail_1_1scoped__zero_html"><div class="ttname"><a href="structdigestpp_1_1detail_1_1scoped__zero.html">digestpp::detail::scoped_zero</a></div><div class="ttdef"><b>Definition</b> functions.hpp:344</div></div>
-<div class="ttc" id="astructdigestpp_1_1detail_1_1stream__width__fixer_html"><div class="ttname"><a href="structdigestpp_1_1detail_1_1stream__width__fixer.html">digestpp::detail::stream_width_fixer</a></div><div class="ttdef"><b>Definition</b> stream_width_fixer.hpp:15</div></div>
 <div class="ttc" id="atraits_8hpp_html"><div class="ttname"><a href="traits_8hpp.html">traits.hpp</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->

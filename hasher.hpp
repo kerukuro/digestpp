@@ -312,10 +312,12 @@ class hasher : public Mixin<HashProvider>
 	template<typename H=HashProvider, typename std::enable_if<detail::is_xof<H>::value>::type* = nullptr>
 	inline std::string hexsqueeze(size_t len)
 	{
-		std::ostringstream res;
-		res << std::setfill('0') << std::hex;
-		squeeze(len, std::ostream_iterator<detail::stream_width_fixer<unsigned int, 2>>(res, ""));
-		return res.str();
+		if (!len)
+			return std::string();
+		std::vector<unsigned char> hash(len);
+		detail::scoped_zero guard(hash.data(), hash.size());
+		provider.squeeze(hash.data(), len);
+		return detail::bytes_to_hex(hash.data(), len);
 	}
 
 	/**
@@ -392,10 +394,18 @@ class hasher : public Mixin<HashProvider>
 	template<typename H=HashProvider, typename std::enable_if<!detail::is_xof<H>::value>::type* = nullptr>
 	inline std::string hexdigest() const
 	{
-		std::ostringstream res;
-		res << std::setfill('0') << std::hex;
-		digest(std::ostream_iterator<detail::stream_width_fixer<unsigned int, 2>>(res, ""));
-		return res.str();
+		size_t len = provider.hash_size() / 8;
+		if (len <= 64)
+		{
+			unsigned char hash[64];
+			detail::scoped_zero guard(hash, len);
+			digest(hash, len);
+			return detail::bytes_to_hex(hash, len);
+		}
+		std::vector<unsigned char> hash(len);
+		detail::scoped_zero guard(hash.data(), hash.size());
+		digest(hash.data(), len);
+		return detail::bytes_to_hex(hash.data(), len);
 	}
 
 	/**

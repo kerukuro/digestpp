@@ -38,5 +38,6 @@ var searchData=
   ['blake_5fprovider_2ehpp_35',['blake_provider.hpp',['../blake__provider_8hpp.html',1,'']]],
   ['buffer_3a_36',['Output to a raw buffer:',['../index.html#autotoc_md10',1,'']]],
   ['bytepad_37',['bytepad',['../namespacedigestpp_1_1detail_1_1kmac__functions.html#acb48d09f0f2658de735ed5fe83b0e28e',1,'digestpp::detail::kmac_functions::bytepad(const unsigned char *str, size_t str_len, std::string &amp;res)'],['../namespacedigestpp_1_1detail_1_1kmac__functions.html#a9c376c27e6c46bbef64593aa0bf6cf79',1,'digestpp::detail::kmac_functions::bytepad(const std::string &amp;str)']]],
-  ['byteswap_38',['byteswap',['../namespacedigestpp_1_1detail.html#afedf4b6a9a065b3f359d72c96b17e4c1',1,'digestpp::detail::byteswap(uint16_t val)'],['../namespacedigestpp_1_1detail.html#a2e74b1828e9145c6f6c31e79b05d80d7',1,'digestpp::detail::byteswap(uint32_t val)'],['../namespacedigestpp_1_1detail.html#a44571922b5d70f1d8f740637c8e383ac',1,'digestpp::detail::byteswap(uint64_t val)']]]
+  ['bytes_5fto_5fhex_38',['bytes_to_hex',['../namespacedigestpp_1_1detail.html#a97c27ea5705c9db60b8fd9b2777773eb',1,'digestpp::detail']]],
+  ['byteswap_39',['byteswap',['../namespacedigestpp_1_1detail.html#afedf4b6a9a065b3f359d72c96b17e4c1',1,'digestpp::detail::byteswap(uint16_t val)'],['../namespacedigestpp_1_1detail.html#a2e74b1828e9145c6f6c31e79b05d80d7',1,'digestpp::detail::byteswap(uint32_t val)'],['../namespacedigestpp_1_1detail.html#a44571922b5d70f1d8f740637c8e383ac',1,'digestpp::detail::byteswap(uint64_t val)']]]
 ];

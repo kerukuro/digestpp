@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <fstream>
 #include <iostream>
+#include <locale>
 #include <numeric>
 #include <sstream>
 
@@ -1119,6 +1120,37 @@ int basic_self_test()
 				}
 			}
 		}
+	}
+
+	// Verify hexdigest() and hexsqueeze() are unaffected by custom global std::locale grouping
+	{
+		struct group_by_one_numpunct : std::numpunct<char>
+		{
+		protected:
+			char do_thousands_sep() const override { return ','; }
+			std::string do_grouping() const override { return "\1"; }
+		};
+		struct locale_guard
+		{
+			std::locale prev;
+			explicit locale_guard(const std::locale& loc) : prev(std::locale::global(loc)) {}
+			~locale_guard() { std::locale::global(prev); }
+		};
+
+		const std::string expected_skein1024 = digestpp::skein1024(1024).absorb("abc").hexdigest();
+		locale_guard guard(std::locale(std::locale::classic(), new group_by_one_numpunct()));
+		errors += !compare("SHA256 hexdigest under custom locale",
+			digestpp::sha256().absorb("abc").hexdigest(),
+			"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+		errors += !compare("Skein1024(>64B) hexdigest under custom locale",
+			digestpp::skein1024(1024).absorb("abc").hexdigest(),
+			expected_skein1024);
+		errors += !compare("SHAKE256 hexsqueeze under custom locale",
+			digestpp::shake256().absorb("abc").hexsqueeze(32),
+			"483366601360a8771c6863080cc4114d8db44530f8f1e1ee4f94ea37e78b5739");
+		errors += !compare("SHAKE256 hexsqueeze(0) under custom locale",
+			digestpp::shake256().absorb("abc").hexsqueeze(0),
+			"");
 	}
 
 	std::cout << "Self-test completed with " << errors << " errors." << std::endl;
