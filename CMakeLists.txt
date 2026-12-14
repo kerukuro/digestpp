@@ -141,3 +141,9 @@ if(DIGESTPP_BUILD_TESTS AND (NOT DIGESTPP_IS_TOP_LEVEL OR BUILD_TESTING))
     add_subdirectory(test)
 endif()
 
+option(DIGESTPP_BUILD_EXAMPLES "Build digestpp examples (requires C++23)" OFF)
+
+if(DIGESTPP_BUILD_EXAMPLES)
+    add_subdirectory(examples/filehasher)
+endif()
+
