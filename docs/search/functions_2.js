@@ -8,5 +8,9 @@ var searchData=
   ['compare_5',['compare',['../test_8cc.html#a678f3b08c2c77d4d657ac32c72127ede',1,'test.cc']]],
   ['compute_5fvector_6',['compute_vector',['../test__vectors_8hpp.html#ab8cfb44fd0934dcf12fd2a6e3b791ac6',1,'test_vectors.hpp']]],
   ['constant_5ftime_5fequal_7',['constant_time_equal',['../namespacedigestpp.html#accd9f45d98f46d5b2de95c2f57517e87',1,'digestpp::constant_time_equal(const T *a, const T *b, size_t len) noexcept'],['../namespacedigestpp.html#a3d8a8390e5f1cd122d05419982c22a3a',1,'digestpp::constant_time_equal(const std::basic_string&lt; T &gt; &amp;a, const std::basic_string&lt; T &gt; &amp;b) noexcept'],['../namespacedigestpp.html#a94fed53e6d39c39d5f6f444691fc39ea',1,'digestpp::constant_time_equal(const std::vector&lt; T &gt; &amp;a, const std::vector&lt; T &gt; &amp;b) noexcept'],['../namespacedigestpp.html#a6a9281c51476f3ac7e9084c8cdef2b05',1,'digestpp::constant_time_equal(const std::array&lt; T, N &gt; &amp;a, const std::array&lt; T, N &gt; &amp;b) noexcept']]],
-  ['ct_5fbarrier_8',['ct_barrier',['../namespacedigestpp_1_1detail.html#a1320db8e194325ea269775950141f430',1,'digestpp::detail']]]
+  ['ct_5faes_5fmix_5fcolumn_8',['ct_aes_mix_column',['../namespacedigestpp_1_1detail.html#afe00c2e6a72a10a8c2f845a4a7907fd4',1,'digestpp::detail']]],
+  ['ct_5faes_5fsbox_5fbitsliced_9',['ct_aes_sbox_bitsliced',['../namespacedigestpp_1_1detail.html#a007a447a35dedaf31dacb2a51e304228',1,'digestpp::detail']]],
+  ['ct_5faes_5fsub_5fbytes_5f64_10',['ct_aes_sub_bytes_64',['../namespacedigestpp_1_1detail.html#afdc2347b82ff2a106ea4af056834ea03',1,'digestpp::detail']]],
+  ['ct_5fbarrier_11',['ct_barrier',['../namespacedigestpp_1_1detail.html#a1320db8e194325ea269775950141f430',1,'digestpp::detail']]],
+  ['ct_5fxtime_5fbs_12',['ct_xtime_bs',['../namespacedigestpp_1_1detail.html#ada60dfc485c8bbfa64ad0869f1f2978a',1,'digestpp::detail']]]
 ];

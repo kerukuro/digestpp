@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['whirlpool_0',['Whirlpool',['../group___whirlpool.html',1,'']]]
+  ['whirlpool_0',['Whirlpool',['../group__Whirlpool.html',1,'']]]
 ];

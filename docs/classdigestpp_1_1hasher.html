@@ -316,8 +316,8 @@ template&lt;typename T , size_t N, typename std::enable_if&lt; <a class="el" hre
 <dl class="section user"><dt>Example:</dt><dd><div class="fragment"><div class="line"> <span class="comment">// Calculate SHA-512/256 digest of a C array and output it in hex format</span></div>
 <div class="line">std::array&lt;unsigned char, 32&gt; c;</div>
 <div class="line">std::iota(c.data(), c.size(), 0);</div>
-<div class="line">cout &lt;&lt; <a class="code hl_typedef" href="group___s_h_a2.html#gaffd7a1c48ea3fbb97adc51154e534e37">digestpp::sha512</a>(256).absorb(c).hexdigest() &lt;&lt; std::endl;</div>
-<div class="ttc" id="agroup___s_h_a2_html_gaffd7a1c48ea3fbb97adc51154e534e37"><div class="ttname"><a href="group___s_h_a2.html#gaffd7a1c48ea3fbb97adc51154e534e37">digestpp::sha512</a></div><div class="ttdeci">hasher&lt; detail::sha2_provider&lt; uint64_t &gt; &gt; sha512</div><div class="ttdoc">SHA-512 hash function.</div><div class="ttdef"><b>Definition</b> sha2.hpp:59</div></div>
+<div class="line">cout &lt;&lt; <a class="code hl_typedef" href="group__SHA2.html#gaffd7a1c48ea3fbb97adc51154e534e37">digestpp::sha512</a>(256).absorb(c).hexdigest() &lt;&lt; std::endl;</div>
+<div class="ttc" id="agroup__SHA2_html_gaffd7a1c48ea3fbb97adc51154e534e37"><div class="ttname"><a href="group__SHA2.html#gaffd7a1c48ea3fbb97adc51154e534e37">digestpp::sha512</a></div><div class="ttdeci">hasher&lt; detail::sha2_provider&lt; uint64_t &gt; &gt; sha512</div><div class="ttdoc">SHA-512 hash function.</div><div class="ttdef"><b>Definition</b> sha2.hpp:59</div></div>
 </div><!-- fragment --> </dd></dl>
 
 </div>
@@ -395,8 +395,8 @@ template&lt;class HashProvider , template&lt; class &gt; class Mixin = mixin::nu
 <dl class="section return"><dt>Returns</dt><dd>Reference to *this </dd></dl>
 <dl class="section user"><dt>Example:</dt><dd><div class="fragment"><div class="line"> <span class="comment">// Calculate BLAKE2b-256 digest from an std::string and output it in hex format</span></div>
 <div class="line">std::string str = <span class="stringliteral">&quot;The quick brown fox jumps over the lazy dog&quot;</span>;</div>
-<div class="line">std::cout &lt;&lt; <a class="code hl_typedef" href="group___b_l_a_k_e2.html#gaba880b81cd06ac625a680797a9c34f6c">digestpp::blake2b</a>(256).absorb(str).hexdigest() &lt;&lt; std::endl;</div>
-<div class="ttc" id="agroup___b_l_a_k_e2_html_gaba880b81cd06ac625a680797a9c34f6c"><div class="ttname"><a href="group___b_l_a_k_e2.html#gaba880b81cd06ac625a680797a9c34f6c">digestpp::blake2b</a></div><div class="ttdeci">hasher&lt; detail::blake2_provider&lt; uint64_t, detail::blake2_type::hash &gt;, mixin::blake2_mixin &gt; blake2b</div><div class="ttdoc">BLAKE2b hash function.</div><div class="ttdef"><b>Definition</b> blake2.hpp:68</div></div>
+<div class="line">std::cout &lt;&lt; <a class="code hl_typedef" href="group__BLAKE2.html#gaba880b81cd06ac625a680797a9c34f6c">digestpp::blake2b</a>(256).absorb(str).hexdigest() &lt;&lt; std::endl;</div>
+<div class="ttc" id="agroup__BLAKE2_html_gaba880b81cd06ac625a680797a9c34f6c"><div class="ttname"><a href="group__BLAKE2.html#gaba880b81cd06ac625a680797a9c34f6c">digestpp::blake2b</a></div><div class="ttdeci">hasher&lt; detail::blake2_provider&lt; uint64_t, detail::blake2_type::hash &gt;, mixin::blake2_mixin &gt; blake2b</div><div class="ttdoc">BLAKE2b hash function.</div><div class="ttdef"><b>Definition</b> blake2.hpp:68</div></div>
 </div><!-- fragment --> </dd></dl>
 
 </div>
@@ -444,7 +444,7 @@ template&lt;typename T , typename std::enable_if&lt; <a class="el" href="structd
 <dl class="section user"><dt>Example:</dt><dd><div class="fragment"><div class="line"> <span class="comment">// Calculate SHA-512/256 digest of a C array and output it in hex format</span></div>
 <div class="line"><span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> c[32];</div>
 <div class="line">std::iota(c, c + <span class="keyword">sizeof</span>(c), 0);</div>
-<div class="line">cout &lt;&lt; <a class="code hl_typedef" href="group___s_h_a2.html#gaffd7a1c48ea3fbb97adc51154e534e37">digestpp::sha512</a>(256).absorb(c, <span class="keyword">sizeof</span>(c)).hexdigest() &lt;&lt; std::endl;</div>
+<div class="line">cout &lt;&lt; <a class="code hl_typedef" href="group__SHA2.html#gaffd7a1c48ea3fbb97adc51154e534e37">digestpp::sha512</a>(256).absorb(c, <span class="keyword">sizeof</span>(c)).hexdigest() &lt;&lt; std::endl;</div>
 </div><!-- fragment --> </dd></dl>
 
 </div>
@@ -492,7 +492,7 @@ template&lt;typename IT , typename std::enable_if&lt; <a class="el" href="struct
 <dl class="section user"><dt>Example:</dt><dd><div class="fragment"><div class="line"> <span class="comment">// Calculate SHA-512 digest of a vector and output it in hex format</span></div>
 <div class="line">std::vector&lt;unsigned char&gt; v(100);</div>
 <div class="line">std::iota(v.begin(), v.end(), 0);</div>
-<div class="line">std::cout &lt;&lt; <a class="code hl_typedef" href="group___s_h_a2.html#gaffd7a1c48ea3fbb97adc51154e534e37">digestpp::sha512</a>().absorb(v.begin(), v.end()).hexdigest() &lt;&lt; std::endl;</div>
+<div class="line">std::cout &lt;&lt; <a class="code hl_typedef" href="group__SHA2.html#gaffd7a1c48ea3fbb97adc51154e534e37">digestpp::sha512</a>().absorb(v.begin(), v.end()).hexdigest() &lt;&lt; std::endl;</div>
 </div><!-- fragment --> </dd></dl>
 
 </div>
@@ -540,8 +540,8 @@ template&lt;typename T , typename std::enable_if&lt; <a class="el" href="structd
 <dl class="section return"><dt>Returns</dt><dd>Reference to *this </dd></dl>
 <dl class="section user"><dt>Example:</dt><dd><div class="fragment"><div class="line"> <span class="comment">// Calculate SHA-256 digest of a file and output it in hex format</span></div>
 <div class="line">std::ifstream file(<span class="stringliteral">&quot;filename&quot;</span>, std::ios_base::in|std::ios_base::binary);</div>
-<div class="line">std::cout &lt;&lt; <a class="code hl_typedef" href="group___s_h_a2.html#ga22fdc9182b2f609a11e0eb906a374f02">digestpp::sha256</a>().absorb(file).hexdigest() &lt;&lt; std::endl;</div>
-<div class="ttc" id="agroup___s_h_a2_html_ga22fdc9182b2f609a11e0eb906a374f02"><div class="ttname"><a href="group___s_h_a2.html#ga22fdc9182b2f609a11e0eb906a374f02">digestpp::sha256</a></div><div class="ttdeci">hasher&lt; detail::sha2_provider&lt; uint32_t, 256 &gt; &gt; sha256</div><div class="ttdoc">SHA-256 hash function.</div><div class="ttdef"><b>Definition</b> sha2.hpp:126</div></div>
+<div class="line">std::cout &lt;&lt; <a class="code hl_typedef" href="group__SHA2.html#ga22fdc9182b2f609a11e0eb906a374f02">digestpp::sha256</a>().absorb(file).hexdigest() &lt;&lt; std::endl;</div>
+<div class="ttc" id="agroup__SHA2_html_ga22fdc9182b2f609a11e0eb906a374f02"><div class="ttname"><a href="group__SHA2.html#ga22fdc9182b2f609a11e0eb906a374f02">digestpp::sha256</a></div><div class="ttdeci">hasher&lt; detail::sha2_provider&lt; uint32_t, 256 &gt; &gt; sha256</div><div class="ttdoc">SHA-256 hash function.</div><div class="ttdef"><b>Definition</b> sha2.hpp:126</div></div>
 </div><!-- fragment --> </dd></dl>
 
 </div>
@@ -584,8 +584,8 @@ template&lt;typename OI , typename H  = HashProvider, typename std::enable_if&lt
 </dl>
 <dl class="section user"><dt>Example:</dt><dd><div class="fragment"><div class="line"> <span class="comment">// Output binary SHA3-256 digest to a vector</span></div>
 <div class="line">vector&lt;unsigned char&gt; v;</div>
-<div class="line"><a class="code hl_typedef" href="group___s_h_a3.html#gae4fe481989a72c06b7c13edb958849ae">digestpp::sha3</a>(256).absorb(<span class="stringliteral">&quot;The quick brown fox jumps over the lazy dog&quot;</span>).digest(back_inserter(v));</div>
-<div class="ttc" id="agroup___s_h_a3_html_gae4fe481989a72c06b7c13edb958849ae"><div class="ttname"><a href="group___s_h_a3.html#gae4fe481989a72c06b7c13edb958849ae">digestpp::sha3</a></div><div class="ttdeci">hasher&lt; detail::sha3_provider&lt;&gt; &gt; sha3</div><div class="ttdoc">SHA-3 hash function.</div><div class="ttdef"><b>Definition</b> sha3.hpp:55</div></div>
+<div class="line"><a class="code hl_typedef" href="group__SHA3.html#gae4fe481989a72c06b7c13edb958849ae">digestpp::sha3</a>(256).absorb(<span class="stringliteral">&quot;The quick brown fox jumps over the lazy dog&quot;</span>).digest(back_inserter(v));</div>
+<div class="ttc" id="agroup__SHA3_html_gae4fe481989a72c06b7c13edb958849ae"><div class="ttname"><a href="group__SHA3.html#gae4fe481989a72c06b7c13edb958849ae">digestpp::sha3</a></div><div class="ttdeci">hasher&lt; detail::sha3_provider&lt;&gt; &gt; sha3</div><div class="ttdoc">SHA-3 hash function.</div><div class="ttdef"><b>Definition</b> sha3.hpp:55</div></div>
 </div><!-- fragment --> </dd></dl>
 
 </div>
@@ -639,7 +639,7 @@ template&lt;typename T , typename H  = HashProvider, typename std::enable_if&lt;
 </dl>
 <dl class="section user"><dt>Example:</dt><dd><div class="fragment"><div class="line"> <span class="comment">// Output binary digest to a raw C array</span></div>
 <div class="line"><span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> buf[32];</div>
-<div class="line"><a class="code hl_typedef" href="group___s_h_a3.html#gae4fe481989a72c06b7c13edb958849ae">digestpp::sha3</a>(256).absorb(<span class="stringliteral">&quot;The quick brown fox jumps over the lazy dog&quot;</span>).digest(buf, <span class="keyword">sizeof</span>(buf));</div>
+<div class="line"><a class="code hl_typedef" href="group__SHA3.html#gae4fe481989a72c06b7c13edb958849ae">digestpp::sha3</a>(256).absorb(<span class="stringliteral">&quot;The quick brown fox jumps over the lazy dog&quot;</span>).digest(buf, <span class="keyword">sizeof</span>(buf));</div>
 </div><!-- fragment --> </dd></dl>
 
 </div>
@@ -676,7 +676,7 @@ template&lt;typename H  = HashProvider, typename std::enable_if&lt;!<a class="el
 <dl class="section user"><dt>Available if:</dt><dd>HashProvider is a hash function (not XOF)</dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Calculated digest as a hexademical string </dd></dl>
 <dl class="section user"><dt>Example:</dt><dd><div class="fragment"><div class="line"> <span class="comment">// Calculate BLAKE2b digest from a double quoted string and output it in hex format</span></div>
-<div class="line">std::cout &lt;&lt; <a class="code hl_typedef" href="group___b_l_a_k_e2.html#gaba880b81cd06ac625a680797a9c34f6c">digestpp::blake2b</a>().absorb(<span class="stringliteral">&quot;The quick brown fox jumps over the lazy dog&quot;</span>).hexdigest() &lt;&lt; std::endl;</div>
+<div class="line">std::cout &lt;&lt; <a class="code hl_typedef" href="group__BLAKE2.html#gaba880b81cd06ac625a680797a9c34f6c">digestpp::blake2b</a>().absorb(<span class="stringliteral">&quot;The quick brown fox jumps over the lazy dog&quot;</span>).hexdigest() &lt;&lt; std::endl;</div>
 </div><!-- fragment --> </dd></dl>
 
 </div>

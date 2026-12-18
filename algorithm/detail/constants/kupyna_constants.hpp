@@ -13,6 +13,8 @@ namespace digestpp
 namespace detail
 {
 
+#if !defined(DIGESTPP_CONSTANT_TIME) || !DIGESTPP_CONSTANT_TIME
+
 template<typename V>
 struct kupyna_constants
 {
@@ -551,6 +553,8 @@ const uint64_t kupyna_constants<V>::T[8][256] = {
 		0x5757165782efb841ull, 0x1b1b771bd85a416cull, 0xe0e047e0537a9aa7ull, 0x6161f8612f5b3a99ull
 	}
 };
+
+#endif
 
 } // namespace detail
 

@@ -13,6 +13,69 @@ namespace digestpp
 namespace detail
 {
 
+#if defined(DIGESTPP_CONSTANT_TIME) && DIGESTPP_CONSTANT_TIME
+
+template<typename V>
+struct streebog_constants
+{
+	static const uint64_t RC_BS[12][8];
+};
+
+// Bitplane-transposed round constants (to_bitplanes_64 applied to RC[i][0..7]).
+template<typename V>
+const uint64_t streebog_constants<V>::RC_BS[12][8] = {
+	{
+		0xfb40c17910780fcfull, 0x6c76e4a2a9898463ull, 0x231a6312b67b5375ull, 0x69f8d495a280cad0ull,
+		0x910ab28b9902e474ull, 0xf42a7f02354f4892ull, 0x597eaba153eeff90ull, 0xc54118d84f91b490ull
+	},
+	{
+		0xf2dfcc1ac7b3ff51ull, 0xe9e03afe7e2ea5c7ull, 0xc73ed9505298c643ull, 0xcc23709ae486abacull,
+		0x2e3fd8231ed949fbull, 0xb1eda6298171e411ull, 0xf773346d064a024eull, 0x29fee284869b4f65ull
+	},
+	{
+		0x8d6418279058b6feull, 0x7a1b2d26e387bfb1ull, 0xa083fbbd02e8e8c0ull, 0x4155ece0c1f3bf34ull,
+		0x99e3f735386b3e5bull, 0x90fa56cdd45f905bull, 0x9ebcf22b64861690ull, 0x9f3ec3891aa14ea9ull
+	},
+	{
+		0xd88ee4966ec9177aull, 0x81be87ac261d8e95ull, 0x92adb93149b0fa7dull, 0xfce19b31d8322075ull,
+		0x569e95a566f43bfeull, 0xcb144bf7b843f23full, 0xe45ac220d877c9eaull, 0xdc2ce3db8f0349c6ull
+	},
+	{
+		0xbc6dd83d8ed4dadbull, 0xeed78a3e24bed76dull, 0x3c7f38ffe9b59917ull, 0xeedca1e3c35b15b0ull,
+		0x7e77393721083d97ull, 0x3bc49287cf4f5b5aull, 0xa78ec11b41839b63ull, 0x4c9c02959262199aull
+	},
+	{
+		0x6a924668a000cb82ull, 0xcfbcdccf57ac9e15ull, 0xeaf0ae9c8b053f3full, 0xff9994e1d88c53a1ull,
+		0x131e147bfadec98eull, 0xe37f88ff42d5692full, 0x49bf6327653187f1ull, 0x8b4cfab8141ebcdcull
+	},
+	{
+		0x7a960e3d5820f43bull, 0x14bff9f4e3bc320bull, 0x86f7f3ebe863adccull, 0x29609c43ddb64ab0ull,
+		0xf22a11d05133114bull, 0xa2401c50eff2088aull, 0xd094276ba01483f2ull, 0x91e9686ce2a8b1b3ull
+	},
+	{
+		0xd4ed8d3e979ec1c6ull, 0xe2e1cadc09f929b5ull, 0x2bf31503f1643da5ull, 0xb48bed1cf358a237ull,
+		0x8ab5a0332fba203bull, 0x0f73683601640384ull, 0x2c45b2a99652f542ull, 0x997e66092d9cb79aull
+	},
+	{
+		0x84b510392bb75089ull, 0xa78ce43e8f4febc1ull, 0xd2e01b90e4564c74ull, 0x36fee66c4a325fc1ull,
+		0xf532f2f788ca45cdull, 0xb52720107489822aull, 0x05719bc15a006947ull, 0x489046565f280cd9ull
+	},
+	{
+		0xb83879033e9bd87bull, 0x9edcab997c36cefaull, 0x1b9deda02ac58305ull, 0xfcd686713d2aa129ull,
+		0x5f97822777166fe4ull, 0xc7d97e856c5efa45ull, 0x0538ff43204df4efull, 0xa89bf393e9604367ull
+	},
+	{
+		0x85982e7de527a9b3ull, 0x8f67e02ae8677489ull, 0x0688c54d94167542ull, 0xafada66faceacf9full,
+		0xe22c8aa414414ad7ull, 0xd5262938ec235db0ull, 0xa7a16ecbeecf56baull, 0x2ea7d5e9abb1caccull
+	},
+	{
+		0xac448a8a837df332ull, 0xc6c09ba500a313fcull, 0xaca7ae9a60a03928ull, 0x3b85280d2e613ed2ull,
+		0xda47337abbabf3f6ull, 0x9633ace4b116c4e1ull, 0x7f02889383640964ull, 0x76abcd5ea72e599aull
+	}
+};
+
+#else
+
 template<typename V>
 struct streebog_constants
 {
@@ -580,6 +643,7 @@ const uint64_t streebog_constants<V>::RC[12][8] = {
 	  0xf82012d430219f9bull, 0xcda43c32bcdf1d77ull, 0xd21380b00449b17aull, 0x378ee767f11631baull }
 };
 
+#endif
 
 } // namespace detail
 

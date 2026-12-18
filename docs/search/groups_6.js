@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['lsh_0',['LSH',['../group___l_s_h.html',1,'']]]
+  ['lsh_0',['LSH',['../group__LSH.html',1,'']]]
 ];

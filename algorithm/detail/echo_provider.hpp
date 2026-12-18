@@ -10,7 +10,11 @@ This code is written by kerukuro and released into public domain.
 #include "../../detail/functions.hpp"
 #include "../../detail/absorb_data.hpp"
 #include "../../detail/validate_hash_size.hpp"
+#if DIGESTPP_CONSTANT_TIME
+#include "../../detail/ct_primitives.hpp"
+#else
 #include "constants/echo_constants.hpp"
+#endif
 #include <array>
 #include <algorithm>
 #include <type_traits>
@@ -23,6 +27,147 @@ namespace detail
 
 namespace echo_functions
 {
+#if DIGESTPP_CONSTANT_TIME
+	// Bitsliced AES ShiftRows across all 4 AES states in one ECHO big column.
+	static DIGESTPP_ALWAYS_INLINE uint64_t echo_shift_rows_bs(uint64_t x)
+	{
+		return (x & 0x000000ff000000ffull)
+			 | ((x >> 32) & 0x000000000000ff00ull)
+			 | ((x << 31) & 0x0000550000000000ull)
+			 | ((x << 33) & 0x0000aa0000000000ull)
+			 | ((x >>  1) & 0x0055000000550000ull)
+			 | ((x <<  1) & 0x00aa000000aa0000ull)
+			 | ((x >> 33) & 0x0000000055000000ull)
+			 | ((x >> 31) & 0x00000000aa000000ull)
+			 | ((x << 32) & 0xff00000000000000ull);
+	}
+
+	static DIGESTPP_ALWAYS_INLINE uint64_t rot32_r8(uint64_t x)
+	{
+		return ((x >> 8) & 0x00ffffff00ffffffull) | ((x << 24) & 0xff000000ff000000ull);
+	}
+
+	static DIGESTPP_ALWAYS_INLINE uint64_t rot32_r16(uint64_t x)
+	{
+		return ((x >> 16) & 0x0000ffff0000ffffull) | ((x << 16) & 0xffff0000ffff0000ull);
+	}
+
+	// One full bitsliced AES round (SubBytes -> ShiftRows -> MixColumns) on 4 states (64 bytes).
+	static inline void echo_aes_round_bs(uint64_t s[8])
+	{
+		ct_aes_sbox_bitsliced(s);
+
+		uint64_t u[8];
+		for (int k = 0; k < 8; ++k)
+		{
+			const uint64_t v = echo_shift_rows_bs(s[k]);
+			const uint64_t r8 = rot32_r8(v);
+			u[k] = v ^ r8;
+			s[k] = r8 ^ rot32_r16(u[k]);
+		}
+		ct_xtime_bs<0x1b>(u);
+		for (int k = 0; k < 8; ++k)
+			s[k] ^= u[k];
+	}
+
+	// XOR counter+0..counter+3 into words {0,2,4,6} directly in bitplanes (counter is always a multiple of 4).
+	static DIGESTPP_ALWAYS_INLINE void echo_add_counter_bs(uint64_t s[8], uint64_t counter)
+	{
+		s[0] ^= (((counter >> 0) & 0x0101010101010101ull) * 0x55ull) ^ 0x44ull;
+		s[1] ^= (((counter >> 1) & 0x0101010101010101ull) * 0x55ull) ^ 0x50ull;
+		s[2] ^= ((counter >> 2) & 0x0101010101010101ull) * 0x55ull;
+		s[3] ^= ((counter >> 3) & 0x0101010101010101ull) * 0x55ull;
+		s[4] ^= ((counter >> 4) & 0x0101010101010101ull) * 0x55ull;
+		s[5] ^= ((counter >> 5) & 0x0101010101010101ull) * 0x55ull;
+		s[6] ^= ((counter >> 6) & 0x0101010101010101ull) * 0x55ull;
+		s[7] ^= ((counter >> 7) & 0x0101010101010101ull) * 0x55ull;
+	}
+
+	// Bitsliced BigShiftRows across the 4 big columns (zero shifts).
+	static inline void echo_big_shift_rows_bs(uint64_t C[4][8])
+	{
+		for (int k = 0; k < 8; ++k)
+		{
+			const uint64_t a0 = C[0][k];
+			const uint64_t a1 = C[1][k];
+			const uint64_t a2 = C[2][k];
+			const uint64_t a3 = C[3][k];
+			C[0][k] = (a0 & 0x0303030303030303ull) | (a1 & 0x0c0c0c0c0c0c0c0cull)
+					| (a2 & 0x3030303030303030ull) | (a3 & 0xc0c0c0c0c0c0c0c0ull);
+			C[1][k] = (a1 & 0x0303030303030303ull) | (a2 & 0x0c0c0c0c0c0c0c0cull)
+					| (a3 & 0x3030303030303030ull) | (a0 & 0xc0c0c0c0c0c0c0c0ull);
+			C[2][k] = (a2 & 0x0303030303030303ull) | (a3 & 0x0c0c0c0c0c0c0c0cull)
+					| (a0 & 0x3030303030303030ull) | (a1 & 0xc0c0c0c0c0c0c0c0ull);
+			C[3][k] = (a3 & 0x0303030303030303ull) | (a0 & 0x0c0c0c0c0c0c0c0cull)
+					| (a1 & 0x3030303030303030ull) | (a2 & 0xc0c0c0c0c0c0c0c0ull);
+		}
+	}
+
+	static DIGESTPP_ALWAYS_INLINE uint64_t rot8_r2(uint64_t x)
+	{
+		return ((x >> 2) & 0x3f3f3f3f3f3f3f3full) | ((x << 6) & 0xc0c0c0c0c0c0c0c0ull);
+	}
+
+	static DIGESTPP_ALWAYS_INLINE uint64_t rot8_r4(uint64_t x)
+	{
+		return ((x >> 4) & 0x0f0f0f0f0f0f0f0full) | ((x << 4) & 0xf0f0f0f0f0f0f0f0ull);
+	}
+
+	// Bitsliced BigMixColumns on one big column (16 parallel GF(2^8) 4-byte columns).
+	static inline void echo_big_mix_col_bs(uint64_t s[8])
+	{
+		uint64_t u[8];
+		for (int k = 0; k < 8; ++k)
+		{
+			const uint64_t v = s[k];
+			const uint64_t r2 = rot8_r2(v);
+			u[k] = v ^ r2;
+			s[k] = r2 ^ rot8_r4(u[k]);
+		}
+		ct_xtime_bs<0x1b>(u);
+		for (int k = 0; k < 8; ++k)
+			s[k] ^= u[k];
+	}
+
+	// Run all ECHO outer rounds entirely in bitplanes (transpose once in, once out).
+	static inline void ct_transform_rounds(uint64_t w[32], const uint64_t salt[2], uint64_t counter, int rounds)
+	{
+		uint64_t salt_bs[8] = {
+			salt[0], salt[1], salt[0], salt[1],
+			salt[0], salt[1], salt[0], salt[1]
+		};
+		to_bitplanes_64(salt_bs);
+
+		uint64_t C[4][8];
+		for (int g = 0; g < 4; ++g)
+		{
+			memcpy(C[g], w + g * 8, sizeof(C[g]));
+			to_bitplanes_64(C[g]);
+		}
+
+		for (int l = 0; l < rounds; ++l)
+		{
+			for (int g = 0; g < 4; ++g)
+			{
+				echo_aes_round_bs(C[g]);
+				echo_add_counter_bs(C[g], counter);
+				counter += 4;
+				echo_aes_round_bs(C[g]);
+				for (int k = 0; k < 8; ++k)
+					C[g][k] ^= salt_bs[k];
+			}
+			echo_big_shift_rows_bs(C);
+			for (int g = 0; g < 4; ++g)
+				echo_big_mix_col_bs(C[g]);
+		}
+
+		for (int g = 0; g < 4; ++g)
+		{
+			from_bitplanes_64(C[g]);
+			memcpy(w + g * 8, C[g], sizeof(C[g]));
+		}
+	}
+#else
 	static inline void shift_rows(uint64_t* w)
 	{
 		std::swap(w[2], w[10]);
@@ -121,6 +266,7 @@ namespace echo_functions
 				^ salt[1];
 		}
 	}
+#endif
 
 
 	static inline void final256(uint64_t* h, uint64_t* w)
@@ -277,7 +423,7 @@ private:
 				addtototal -= delta;
 #if !DIGESTPP_BIG_ENDIAN
 				if (mbuf != mp)
-					memcpy(mbuf, mp + block_bytes() * blk, delta);
+					memmove(mbuf, mp + block_bytes() * blk, delta);
 #endif
 			}
 #if DIGESTPP_BIG_ENDIAN
@@ -285,12 +431,16 @@ private:
 #endif
 			memcpy(w, h.data(), sizeof(w));
 			int rounds = hs > 256 ? 10 : 8;
+#if DIGESTPP_CONSTANT_TIME
+			echo_functions::ct_transform_rounds(w, salt.data(), counter, rounds);
+#else
 			for (int l = 0; l < rounds; l++)
 			{
 				echo_functions::sub_words(w, salt.data(), counter);
 				echo_functions::shift_rows(w);
 				echo_functions::mix_columns(w);
 			}
+#endif
 
 			if (hs <= 256)
 				echo_functions::final256(h.data(), w);

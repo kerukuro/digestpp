@@ -1,7 +1,7 @@
 var searchData=
 [
-  ['jh_0',['JH',['../group___j_h.html',1,'']]],
-  ['jh_1',['jh',['../group___j_h.html#gaf47427050fcce79d732cf93d16c84f99',1,'digestpp::jh'],['../group___j_h.html#gae572586ecd9e1c40c2eb956dd019ef50',1,'digestpp::static_size::jh']]],
+  ['jh_0',['JH',['../group__JH.html',1,'']]],
+  ['jh_1',['jh',['../group__JH.html#gaf47427050fcce79d732cf93d16c84f99',1,'digestpp::jh'],['../group__JH.html#gae572586ecd9e1c40c2eb956dd019ef50',1,'digestpp::static_size::jh']]],
   ['jh_2ehpp_2',['jh.hpp',['../jh_8hpp.html',1,'']]],
   ['jh_5fconstants_3',['jh_constants',['../structdigestpp_1_1detail_1_1jh__constants.html',1,'digestpp::detail']]],
   ['jh_5fconstants_2ehpp_4',['jh_constants.hpp',['../jh__constants_8hpp.html',1,'']]],

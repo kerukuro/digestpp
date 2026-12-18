@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['ascon_0',['ASCON',['../group___a_s_c_o_n.html',1,'']]]
+  ['ascon_0',['ASCON',['../group__ASCON.html',1,'']]]
 ];

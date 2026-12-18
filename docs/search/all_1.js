@@ -12,16 +12,16 @@ var searchData=
   ['alphabeta_9',['alphabeta',['../namespacedigestpp_1_1detail_1_1lsh__functions.html#a563115aea1e4f893c49063ee60676624',1,'digestpp::detail::lsh_functions::alphabeta(size_t idx, T dummy=T())'],['../namespacedigestpp_1_1detail_1_1lsh__functions.html#acb3d828c3c9bdd602061e791cc3398d2',1,'digestpp::detail::lsh_functions::alphabeta(size_t idx, uint32_t)'],['../namespacedigestpp_1_1detail_1_1lsh__functions.html#a4decac819081d54cd2e0e07752ffde0e',1,'digestpp::detail::lsh_functions::alphabeta(size_t idx, uint64_t)']]],
   ['and_20answers_10',['Design rationale in questions and answers',['../index.html#autotoc_md20',1,'']]],
   ['answers_11',['Design rationale in questions and answers',['../index.html#autotoc_md20',1,'']]],
-  ['ascon_12',['ASCON',['../group___a_s_c_o_n.html',1,'']]],
+  ['ascon_12',['ASCON',['../group__ASCON.html',1,'']]],
   ['ascon_2ehpp_13',['ascon.hpp',['../ascon_8hpp.html',1,'']]],
   ['ascon_5fconstants_14',['ascon_constants',['../structdigestpp_1_1detail_1_1ascon__constants.html',1,'digestpp::detail']]],
   ['ascon_5fconstants_2ehpp_15',['ascon_constants.hpp',['../ascon__constants_8hpp.html',1,'']]],
-  ['ascon_5fcxof_16',['ascon_cxof',['../group___a_s_c_o_n.html#ga7f1a9b99203e5970f7288985a67deccc',1,'digestpp']]],
+  ['ascon_5fcxof_16',['ascon_cxof',['../group__ASCON.html#ga7f1a9b99203e5970f7288985a67deccc',1,'digestpp']]],
   ['ascon_5fcxof_5fmixin_17',['ascon_cxof_mixin',['../classdigestpp_1_1mixin_1_1ascon__cxof__mixin.html',1,'digestpp::mixin']]],
   ['ascon_5fcxof_5fmixin_2ehpp_18',['ascon_cxof_mixin.hpp',['../ascon__cxof__mixin_8hpp.html',1,'']]],
-  ['ascon_5fhash_19',['ascon_hash',['../group___a_s_c_o_n.html#ga68006539e0e2ab377c8b02edca49a0b6',1,'digestpp']]],
+  ['ascon_5fhash_19',['ascon_hash',['../group__ASCON.html#ga68006539e0e2ab377c8b02edca49a0b6',1,'digestpp']]],
   ['ascon_5fprovider_20',['ascon_provider',['../classdigestpp_1_1detail_1_1ascon__provider.html',1,'digestpp::detail::ascon_provider&lt; type &gt;'],['../classdigestpp_1_1detail_1_1ascon__provider.html#a3b295a8b8e4af37c4d0fdc9eac398afe',1,'digestpp::detail::ascon_provider::ascon_provider()']]],
   ['ascon_5fprovider_2ehpp_21',['ascon_provider.hpp',['../ascon__provider_8hpp.html',1,'']]],
   ['ascon_5ftype_22',['ascon_type',['../namespacedigestpp_1_1detail.html#a81b1c45f8a30083a7ee2e0c8106bd24c',1,'digestpp::detail']]],
-  ['ascon_5fxof_23',['ascon_xof',['../group___a_s_c_o_n.html#ga2e3a3e879bb065dc41686145a3b2b273',1,'digestpp']]]
+  ['ascon_5fxof_23',['ascon_xof',['../group__ASCON.html#ga2e3a3e879bb065dc41686145a3b2b273',1,'digestpp']]]
 ];

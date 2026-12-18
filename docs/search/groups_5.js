@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['kangarootwelve_0',['KangarooTwelve',['../group___kangaroo_twelve.html',1,'']]],
-  ['kmac_1',['KMAC',['../group___k_m_a_c.html',1,'']]],
-  ['kupyna_2',['Kupyna',['../group___kupyna.html',1,'']]]
+  ['kangarootwelve_0',['KangarooTwelve',['../group__KangarooTwelve.html',1,'']]],
+  ['kmac_1',['KMAC',['../group__KMAC.html',1,'']]],
+  ['kupyna_2',['Kupyna',['../group__Kupyna.html',1,'']]]
 ];

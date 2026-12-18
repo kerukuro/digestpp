@@ -8,6 +8,9 @@ This code is written by kerukuro and released into public domain.
 #include "../../detail/functions.hpp"
 #include "../../detail/absorb_data.hpp"
 #include "constants/whirlpool_constants.hpp"
+#if DIGESTPP_CONSTANT_TIME
+#include "../../detail/ct_primitives.hpp"
+#endif
 #include <array>
 
 namespace digestpp
@@ -18,6 +21,124 @@ namespace detail
 
 namespace whirlpool_functions
 {
+#if DIGESTPP_CONSTANT_TIME
+	static inline void box_E(
+		uint64_t x0, uint64_t x1, uint64_t x2, uint64_t x3,
+		uint64_t& y0, uint64_t& y1, uint64_t& y2, uint64_t& y3)
+	{
+		const uint64_t x01  = x0 & x1;
+		const uint64_t x02  = x0 & x2;
+		const uint64_t x12  = x1 & x2;
+		const uint64_t t0   = x01 ^ x3;
+		const uint64_t x023 = x02 & x3;
+		y0 = ~(t0 ^ x02 ^ (x1 & x3) ^ x023);
+		const uint64_t x013 = x01 & x3;
+		y1 = t0 ^ x0 ^ x12 ^ x013 ^ x023;
+		const uint64_t x123 = x12 & x3;
+		const uint64_t t1   = x2 ^ (x0 & x3) ^ x023 ^ x123;
+		y2 = t0 ^ t1;
+		y3 = y1 ^ t1 ^ x1 ^ (x01 & x2) ^ (x2 & x3) ^ x023;
+	}
+
+	static inline void box_E_inv(
+		uint64_t x0, uint64_t x1, uint64_t x2, uint64_t x3,
+		uint64_t& y0, uint64_t& y1, uint64_t& y2, uint64_t& y3)
+	{
+		const uint64_t x01  = x0 & x1;
+		const uint64_t x02  = x0 & x2;
+		const uint64_t x12  = x1 & x2;
+		const uint64_t x012 = x01 & x2;
+		const uint64_t x13  = x1 & x3;
+		const uint64_t x23  = x2 & x3;
+		const uint64_t x013 = x01 & x3;
+		const uint64_t t0   = x0 ^ x012;
+		y0 = ~(t0 ^ x01 ^ x13 ^ x013);
+		y3 = ~(t0 ^ x02 ^ x12 ^ x23);
+		const uint64_t t1   = x3 ^ x13 ^ x23 ^ (x02 & x3);
+		y1 = ~(t0 ^ x1 ^ x02 ^ x013 ^ t1 ^ (x12 & x3));
+		y2 = ~(t0 ^ x01 ^ x2 ^ x12 ^ (x0 & x3) ^ t1);
+	}
+
+	static inline void box_R(
+		uint64_t x0, uint64_t x1, uint64_t x2, uint64_t x3,
+		uint64_t& y0, uint64_t& y1, uint64_t& y2, uint64_t& y3)
+	{
+		const uint64_t x01  = x0 & x1;
+		const uint64_t x02  = x0 & x2;
+		const uint64_t x12  = x1 & x2;
+		const uint64_t x03  = x0 & x3;
+		const uint64_t x23  = x2 & x3;
+		const uint64_t x023 = x02 & x3;
+		const uint64_t x123 = x12 & x3;
+		const uint64_t t0   = x01 ^ x23;
+		y0 = ~(x0 ^ x2 ^ t0 ^ x02 ^ x12 ^ (x01 & x2) ^ x3 ^ x023);
+		const uint64_t x013 = x01 & x3;
+		y1 = ~(x0 ^ x12 ^ x03 ^ (x1 & x3) ^ x013 ^ x023 ^ x123);
+		const uint64_t t1   = x1 ^ t0 ^ x03;
+		y2 = ~(t1 ^ x123);
+		y3 = t1 ^ x0 ^ x2 ^ x12 ^ x013;
+	}
+
+	static inline void ct_whirlpool_sbox_bitsliced(uint64_t s[8])
+	{
+		uint64_t a0, a1, a2, a3;
+		uint64_t b0, b1, b2, b3;
+		uint64_t t0, t1, t2, t3;
+
+		box_E(s[4], s[5], s[6], s[7], a0, a1, a2, a3);
+		box_E_inv(s[0], s[1], s[2], s[3], b0, b1, b2, b3);
+		box_R(a0 ^ b0, a1 ^ b1, a2 ^ b2, a3 ^ b3, t0, t1, t2, t3);
+		box_E(a0 ^ t0, a1 ^ t1, a2 ^ t2, a3 ^ t3, s[4], s[5], s[6], s[7]);
+		box_E_inv(b0 ^ t0, b1 ^ t1, b2 ^ t2, b3 ^ t3, s[0], s[1], s[2], s[3]);
+	}
+
+	// Parallel 8-bit rotate-left of byte b by b bits (b = 0..7) for bitsliced ShiftColumns.
+	static DIGESTPP_ALWAYS_INLINE uint64_t rotl_bytes_01234567(uint64_t x)
+	{
+		// Stage 1: rotate bytes {1, 3, 5, 7} left by 1
+		x = (x & 0x00ff00ff00ff00ffull)
+			| ((x << 1) & 0xfe00fe00fe00fe00ull)
+			| ((x >> 7) & 0x0100010001000100ull);
+		// Stage 2: rotate bytes {2, 3, 6, 7} left by 2
+		x = (x & 0x0000ffff0000ffffull)
+			| ((x << 2) & 0xfcfc0000fcfc0000ull)
+			| ((x >> 6) & 0x0303000003030000ull);
+		// Stage 3: rotate bytes {4, 5, 6, 7} left by 4
+		x = (x & 0x00000000ffffffffull)
+			| ((x << 4) & 0xf0f0f0f000000000ull)
+			| ((x >> 4) & 0x0f0f0f0f00000000ull);
+		return x;
+	}
+
+	// Full-bitsliced Whirlpool round: SubBytes -> ShiftColumns -> MixRows (single-accumulator Horner).
+	static inline void ct_round_bs(uint64_t s[8])
+	{
+		ct_whirlpool_sbox_bitsliced(s);
+
+		for (int k = 0; k < 8; ++k)
+			s[k] = rotl_bytes_01234567(s[k]);
+
+		uint64_t acc[8];
+		for (int k = 0; k < 8; ++k)
+			acc[k] = rotate_left(s[k], 32) ^ rotate_left(s[k], 56);
+		ct_xtime_bs<0x1d>(acc);
+
+		for (int k = 0; k < 8; ++k)
+			acc[k] ^= rotate_left(s[k], 16) ^ rotate_left(s[k], 40);
+		ct_xtime_bs<0x1d>(acc);
+
+		for (int k = 0; k < 8; ++k)
+			acc[k] ^= rotate_left(s[k], 48);
+		ct_xtime_bs<0x1d>(acc);
+
+		for (int k = 0; k < 8; ++k)
+		{
+			const uint64_t v = s[k];
+			const uint64_t p = rotate_left(v, 8) ^ rotate_left(v, 24);
+			s[k] = acc[k] ^ v ^ p ^ rotate_left(p, 32);
+		}
+	}
+#else
 	template<int a>
 	static inline uint64_t G(const uint64_t* ll)
 	{
@@ -30,6 +151,7 @@ namespace whirlpool_functions
 				^ whirlpool_constants<void>::T[6][static_cast<unsigned char>(ll[(a - 6) % 8] >> 48)]
 				^ whirlpool_constants<void>::T[7][static_cast<unsigned char>(ll[(a - 7) % 8] >> 56)];
 	}
+#endif
 }
 
 class whirlpool_provider
@@ -96,6 +218,23 @@ private:
 			for (int i = 0; i < 8; ++i)
 				state[i] = h[i] ^ M[i];
 
+#if DIGESTPP_CONSTANT_TIME
+			to_bitplanes_64(K);
+			to_bitplanes_64(state);
+
+			for (int r = 0; r < 10; ++r)
+			{
+				whirlpool_functions::ct_round_bs(K);
+				for (int k = 0; k < 8; ++k)
+					K[k] ^= whirlpool_constants<void>::RC_BS[r][k];
+
+				whirlpool_functions::ct_round_bs(state);
+				for (int k = 0; k < 8; ++k)
+					state[k] ^= K[k];
+			}
+
+			from_bitplanes_64(state);
+#else
 			for (int r = 0; r < 10; ++r)
 			{
 				uint64_t L[8];
@@ -122,6 +261,7 @@ private:
 
 				memcpy(state, L, sizeof(L));
 			}
+#endif
 
 			for (int i = 0; i < 8; ++i)
 				h[i] ^= state[i] ^ M[i];

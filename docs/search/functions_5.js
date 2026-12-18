@@ -6,5 +6,6 @@ var searchData=
   ['final256_3',['final256',['../namespacedigestpp_1_1detail_1_1echo__functions.html#a503edbd04f7cd00cc630ac4a0eebaea5',1,'digestpp::detail::echo_functions']]],
   ['final512_4',['final512',['../namespacedigestpp_1_1detail_1_1echo__functions.html#a69ca221b4d477376d36b19b50e4c8e27',1,'digestpp::detail::echo_functions']]],
   ['from_5fbe_5',['from_be',['../namespacedigestpp_1_1detail.html#a228e41315c6c861ec7c7672b5d17450b',1,'digestpp::detail']]],
-  ['from_5fle_6',['from_le',['../namespacedigestpp_1_1detail.html#a491eae9b12e256e38ca44b9706d167a4',1,'digestpp::detail']]]
+  ['from_5fbitplanes_5f64_6',['from_bitplanes_64',['../namespacedigestpp_1_1detail.html#a0df868ee5d8d293d845afb2e9b07d1a8',1,'digestpp::detail']]],
+  ['from_5fle_7',['from_le',['../namespacedigestpp_1_1detail.html#a491eae9b12e256e38ca44b9706d167a4',1,'digestpp::detail']]]
 ];

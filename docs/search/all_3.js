@@ -19,11 +19,16 @@ var searchData=
   ['constant_20time_20digest_20comparison_16',['Constant-Time Digest Comparison',['../index.html#autotoc_md15',1,'']]],
   ['constant_5ftime_5fequal_17',['constant_time_equal',['../namespacedigestpp.html#accd9f45d98f46d5b2de95c2f57517e87',1,'digestpp::constant_time_equal(const T *a, const T *b, size_t len) noexcept'],['../namespacedigestpp.html#a3d8a8390e5f1cd122d05419982c22a3a',1,'digestpp::constant_time_equal(const std::basic_string&lt; T &gt; &amp;a, const std::basic_string&lt; T &gt; &amp;b) noexcept'],['../namespacedigestpp.html#a94fed53e6d39c39d5f6f444691fc39ea',1,'digestpp::constant_time_equal(const std::vector&lt; T &gt; &amp;a, const std::vector&lt; T &gt; &amp;b) noexcept'],['../namespacedigestpp.html#a6a9281c51476f3ac7e9084c8cdef2b05',1,'digestpp::constant_time_equal(const std::array&lt; T, N &gt; &amp;a, const std::array&lt; T, N &gt; &amp;b) noexcept']]],
   ['cshake_20256_20with_20customization_3a_18',['cSHAKE-256 with customization:',['../index.html#autotoc_md14',1,'']]],
-  ['cshake128_19',['cshake128',['../group___s_h_a_k_e.html#ga45d4799abd5095ba4caba998afe1472b',1,'digestpp']]],
-  ['cshake256_20',['cshake256',['../group___s_h_a_k_e.html#ga6df32a29ed44d23d513a920147bf7eb1',1,'digestpp']]],
+  ['cshake128_19',['cshake128',['../group__SHAKE.html#ga45d4799abd5095ba4caba998afe1472b',1,'digestpp']]],
+  ['cshake256_20',['cshake256',['../group__SHAKE.html#ga6df32a29ed44d23d513a920147bf7eb1',1,'digestpp']]],
   ['cshake_5fmixin_21',['cshake_mixin',['../classdigestpp_1_1mixin_1_1cshake__mixin.html',1,'digestpp::mixin']]],
   ['cshake_5fmixin_2ehpp_22',['cshake_mixin.hpp',['../cshake__mixin_8hpp.html',1,'']]],
-  ['ct_5fbarrier_23',['ct_barrier',['../namespacedigestpp_1_1detail.html#a1320db8e194325ea269775950141f430',1,'digestpp::detail']]],
-  ['customization_3a_24',['cSHAKE-256 with customization:',['../index.html#autotoc_md14',1,'']]],
-  ['cxof_25',['cxof',['../namespacedigestpp_1_1detail.html#a81b1c45f8a30083a7ee2e0c8106bd24cab3b5efe1ca7c3e3e744db5cb791aedbb',1,'digestpp::detail']]]
+  ['ct_5faes_5fmix_5fcolumn_23',['ct_aes_mix_column',['../namespacedigestpp_1_1detail.html#afe00c2e6a72a10a8c2f845a4a7907fd4',1,'digestpp::detail']]],
+  ['ct_5faes_5fsbox_5fbitsliced_24',['ct_aes_sbox_bitsliced',['../namespacedigestpp_1_1detail.html#a007a447a35dedaf31dacb2a51e304228',1,'digestpp::detail']]],
+  ['ct_5faes_5fsub_5fbytes_5f64_25',['ct_aes_sub_bytes_64',['../namespacedigestpp_1_1detail.html#afdc2347b82ff2a106ea4af056834ea03',1,'digestpp::detail']]],
+  ['ct_5fbarrier_26',['ct_barrier',['../namespacedigestpp_1_1detail.html#a1320db8e194325ea269775950141f430',1,'digestpp::detail']]],
+  ['ct_5fprimitives_2ehpp_27',['ct_primitives.hpp',['../ct__primitives_8hpp.html',1,'']]],
+  ['ct_5fxtime_5fbs_28',['ct_xtime_bs',['../namespacedigestpp_1_1detail.html#ada60dfc485c8bbfa64ad0869f1f2978a',1,'digestpp::detail']]],
+  ['customization_3a_29',['cSHAKE-256 with customization:',['../index.html#autotoc_md14',1,'']]],
+  ['cxof_30',['cxof',['../namespacedigestpp_1_1detail.html#a81b1c45f8a30083a7ee2e0c8106bd24cab3b5efe1ca7c3e3e744db5cb791aedbb',1,'digestpp::detail']]]
 ];

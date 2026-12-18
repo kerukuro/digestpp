@@ -256,6 +256,27 @@ Functions</h2></td></tr>
 <tr class="memitem:af3b82c44c556a2b83f594cec77069bc3" id="r_af3b82c44c556a2b83f594cec77069bc3"><td class="memTemplParams" colspan="2">template&lt;typename T , typename TF &gt; </td></tr>
 <tr class="memitem:af3b82c44c556a2b83f594cec77069bc3"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#af3b82c44c556a2b83f594cec77069bc3">absorb_bytes</a> (const unsigned char *data, size_t len, size_t bs, size_t bschk, unsigned char *m, size_t &amp;pos, T &amp;total, TF transform)</td></tr>
 <tr class="separator:af3b82c44c556a2b83f594cec77069bc3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa9e11225cd95a0c691f3a5c4e257d8b2" id="r_aa9e11225cd95a0c691f3a5c4e257d8b2"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="functions_8hpp.html#a6216c22fe68d403138cb261c88d6f8eb">DIGESTPP_ALWAYS_INLINE</a> void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa9e11225cd95a0c691f3a5c4e257d8b2">delta_swap_64</a> (uint64_t &amp;a, uint64_t &amp;b, unsigned shift, uint64_t mask)</td></tr>
+<tr class="separator:aa9e11225cd95a0c691f3a5c4e257d8b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a18ac53086b2aa4959c9fe7ef0212d129" id="r_a18ac53086b2aa4959c9fe7ef0212d129"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a18ac53086b2aa4959c9fe7ef0212d129">to_bitplanes_64</a> (uint64_t s[8])</td></tr>
+<tr class="separator:a18ac53086b2aa4959c9fe7ef0212d129"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0df868ee5d8d293d845afb2e9b07d1a8" id="r_a0df868ee5d8d293d845afb2e9b07d1a8"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0df868ee5d8d293d845afb2e9b07d1a8">from_bitplanes_64</a> (uint64_t s[8])</td></tr>
+<tr class="separator:a0df868ee5d8d293d845afb2e9b07d1a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a39629dc94ff903b1de2e45677fa3d317" id="r_a39629dc94ff903b1de2e45677fa3d317"><td class="memTemplParams" colspan="2">template&lt;uint8_t Poly&gt; </td></tr>
+<tr class="memitem:a39629dc94ff903b1de2e45677fa3d317"><td class="memTemplItemLeft" align="right" valign="top">static <a class="el" href="functions_8hpp.html#a6216c22fe68d403138cb261c88d6f8eb">DIGESTPP_ALWAYS_INLINE</a> uint64_t&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a39629dc94ff903b1de2e45677fa3d317">gf256_xtime_swar</a> (uint64_t x)</td></tr>
+<tr class="separator:a39629dc94ff903b1de2e45677fa3d317"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeb71d8b1e59e6765b99ce777b2d5313b" id="r_aeb71d8b1e59e6765b99ce777b2d5313b"><td class="memTemplParams" colspan="2">template&lt;uint8_t Poly&gt; </td></tr>
+<tr class="memitem:aeb71d8b1e59e6765b99ce777b2d5313b"><td class="memTemplItemLeft" align="right" valign="top">static <a class="el" href="functions_8hpp.html#a6216c22fe68d403138cb261c88d6f8eb">DIGESTPP_ALWAYS_INLINE</a> uint32_t&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#aeb71d8b1e59e6765b99ce777b2d5313b">gf256_xtime_u32</a> (uint32_t x)</td></tr>
+<tr class="separator:aeb71d8b1e59e6765b99ce777b2d5313b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ada60dfc485c8bbfa64ad0869f1f2978a" id="r_ada60dfc485c8bbfa64ad0869f1f2978a"><td class="memTemplParams" colspan="2">template&lt;uint8_t Poly&gt; </td></tr>
+<tr class="memitem:ada60dfc485c8bbfa64ad0869f1f2978a"><td class="memTemplItemLeft" align="right" valign="top">static <a class="el" href="functions_8hpp.html#a6216c22fe68d403138cb261c88d6f8eb">DIGESTPP_ALWAYS_INLINE</a> void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ada60dfc485c8bbfa64ad0869f1f2978a">ct_xtime_bs</a> (uint64_t b[8])</td></tr>
+<tr class="separator:ada60dfc485c8bbfa64ad0869f1f2978a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afe00c2e6a72a10a8c2f845a4a7907fd4" id="r_afe00c2e6a72a10a8c2f845a4a7907fd4"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="functions_8hpp.html#a6216c22fe68d403138cb261c88d6f8eb">DIGESTPP_ALWAYS_INLINE</a> uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afe00c2e6a72a10a8c2f845a4a7907fd4">ct_aes_mix_column</a> (uint32_t col)</td></tr>
+<tr class="separator:afe00c2e6a72a10a8c2f845a4a7907fd4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a007a447a35dedaf31dacb2a51e304228" id="r_a007a447a35dedaf31dacb2a51e304228"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a007a447a35dedaf31dacb2a51e304228">ct_aes_sbox_bitsliced</a> (uint64_t b[8])</td></tr>
+<tr class="separator:a007a447a35dedaf31dacb2a51e304228"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afdc2347b82ff2a106ea4af056834ea03" id="r_afdc2347b82ff2a106ea4af056834ea03"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afdc2347b82ff2a106ea4af056834ea03">ct_aes_sub_bytes_64</a> (uint64_t s[8])</td></tr>
+<tr class="separator:afdc2347b82ff2a106ea4af056834ea03"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a613e68d57885fb5e6f69de97517a6d22" id="r_a613e68d57885fb5e6f69de97517a6d22"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
 <tr class="memitem:a613e68d57885fb5e6f69de97517a6d22"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="functions_8hpp.html#a6216c22fe68d403138cb261c88d6f8eb">DIGESTPP_ALWAYS_INLINE</a> T&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a613e68d57885fb5e6f69de97517a6d22">load_unaligned</a> (const unsigned char *src)</td></tr>
 <tr class="separator:a613e68d57885fb5e6f69de97517a6d22"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -551,6 +572,81 @@ template&lt;typename T , typename TF &gt; </div>
 
 </div>
 </div>
+<a id="afe00c2e6a72a10a8c2f845a4a7907fd4" name="afe00c2e6a72a10a8c2f845a4a7907fd4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe00c2e6a72a10a8c2f845a4a7907fd4">&#9670;&#160;</a></span>ct_aes_mix_column()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="functions_8hpp.html#a6216c22fe68d403138cb261c88d6f8eb">DIGESTPP_ALWAYS_INLINE</a> uint32_t digestpp::detail::ct_aes_mix_column </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>col</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a007a447a35dedaf31dacb2a51e304228" name="a007a447a35dedaf31dacb2a51e304228"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a007a447a35dedaf31dacb2a51e304228">&#9670;&#160;</a></span>ct_aes_sbox_bitsliced()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void digestpp::detail::ct_aes_sbox_bitsliced </td>
+          <td>(</td>
+          <td class="paramtype">uint64_t</td>          <td class="paramname"><span class="paramname"><em>b</em></span>[8]</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afdc2347b82ff2a106ea4af056834ea03" name="afdc2347b82ff2a106ea4af056834ea03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afdc2347b82ff2a106ea4af056834ea03">&#9670;&#160;</a></span>ct_aes_sub_bytes_64()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void digestpp::detail::ct_aes_sub_bytes_64 </td>
+          <td>(</td>
+          <td class="paramtype">uint64_t</td>          <td class="paramname"><span class="paramname"><em>s</em></span>[8]</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a1320db8e194325ea269775950141f430" name="a1320db8e194325ea269775950141f430"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1320db8e194325ea269775950141f430">&#9670;&#160;</a></span>ct_barrier()</h2>
 
@@ -578,6 +674,72 @@ template&lt;typename T &gt; </div>
 
 </div>
 </div>
+<a id="ada60dfc485c8bbfa64ad0869f1f2978a" name="ada60dfc485c8bbfa64ad0869f1f2978a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada60dfc485c8bbfa64ad0869f1f2978a">&#9670;&#160;</a></span>ct_xtime_bs()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;uint8_t Poly&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="functions_8hpp.html#a6216c22fe68d403138cb261c88d6f8eb">DIGESTPP_ALWAYS_INLINE</a> void digestpp::detail::ct_xtime_bs </td>
+          <td>(</td>
+          <td class="paramtype">uint64_t</td>          <td class="paramname"><span class="paramname"><em>b</em></span>[8]</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa9e11225cd95a0c691f3a5c4e257d8b2" name="aa9e11225cd95a0c691f3a5c4e257d8b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa9e11225cd95a0c691f3a5c4e257d8b2">&#9670;&#160;</a></span>delta_swap_64()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="functions_8hpp.html#a6216c22fe68d403138cb261c88d6f8eb">DIGESTPP_ALWAYS_INLINE</a> void digestpp::detail::delta_swap_64 </td>
+          <td>(</td>
+          <td class="paramtype">uint64_t &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint64_t &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>shift</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint64_t</td>          <td class="paramname"><span class="paramname"><em>mask</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a228e41315c6c861ec7c7672b5d17450b" name="a228e41315c6c861ec7c7672b5d17450b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a228e41315c6c861ec7c7672b5d17450b">&#9670;&#160;</a></span>from_be()</h2>
 
@@ -597,6 +759,31 @@ template&lt;typename T &gt; </div>
 
 </div>
 </div>
+<a id="a0df868ee5d8d293d845afb2e9b07d1a8" name="a0df868ee5d8d293d845afb2e9b07d1a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0df868ee5d8d293d845afb2e9b07d1a8">&#9670;&#160;</a></span>from_bitplanes_64()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void digestpp::detail::from_bitplanes_64 </td>
+          <td>(</td>
+          <td class="paramtype">uint64_t</td>          <td class="paramname"><span class="paramname"><em>s</em></span>[8]</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a491eae9b12e256e38ca44b9706d167a4" name="a491eae9b12e256e38ca44b9706d167a4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a491eae9b12e256e38ca44b9706d167a4">&#9670;&#160;</a></span>from_le()</h2>
 
@@ -612,6 +799,60 @@ template&lt;typename T &gt; </div>
           <td></td>
         </tr>
       </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a39629dc94ff903b1de2e45677fa3d317" name="a39629dc94ff903b1de2e45677fa3d317"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a39629dc94ff903b1de2e45677fa3d317">&#9670;&#160;</a></span>gf256_xtime_swar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;uint8_t Poly&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="functions_8hpp.html#a6216c22fe68d403138cb261c88d6f8eb">DIGESTPP_ALWAYS_INLINE</a> uint64_t digestpp::detail::gf256_xtime_swar </td>
+          <td>(</td>
+          <td class="paramtype">uint64_t</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aeb71d8b1e59e6765b99ce777b2d5313b" name="aeb71d8b1e59e6765b99ce777b2d5313b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb71d8b1e59e6765b99ce777b2d5313b">&#9670;&#160;</a></span>gf256_xtime_u32()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;uint8_t Poly&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="functions_8hpp.html#a6216c22fe68d403138cb261c88d6f8eb">DIGESTPP_ALWAYS_INLINE</a> uint32_t digestpp::detail::gf256_xtime_u32 </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 </div>
@@ -992,6 +1233,31 @@ template&lt;typename T &gt; </div>
           <td></td>
         </tr>
       </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a18ac53086b2aa4959c9fe7ef0212d129" name="a18ac53086b2aa4959c9fe7ef0212d129"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a18ac53086b2aa4959c9fe7ef0212d129">&#9670;&#160;</a></span>to_bitplanes_64()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void digestpp::detail::to_bitplanes_64 </td>
+          <td>(</td>
+          <td class="paramtype">uint64_t</td>          <td class="paramname"><span class="paramname"><em>s</em></span>[8]</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 </div>

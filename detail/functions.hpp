@@ -35,6 +35,10 @@ This code is written by kerukuro and released into public domain.
 #  endif
 #endif
 
+#ifndef DIGESTPP_CONSTANT_TIME
+#  define DIGESTPP_CONSTANT_TIME 0
+#endif
+
 #if defined(__GNUC__) || defined(__clang__)
 #  define DIGESTPP_ALWAYS_INLINE __attribute__((always_inline)) inline
 #elif defined(_MSC_VER)

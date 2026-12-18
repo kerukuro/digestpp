@@ -1,7 +1,7 @@
 var searchData=
 [
-  ['whirlpool_0',['Whirlpool',['../group___whirlpool.html',1,'']]],
-  ['whirlpool_1',['whirlpool',['../group___whirlpool.html#ga9b36dbe93f2f5dd08638f108d94f7b14',1,'digestpp']]],
+  ['whirlpool_0',['Whirlpool',['../group__Whirlpool.html',1,'']]],
+  ['whirlpool_1',['whirlpool',['../group__Whirlpool.html#ga9b36dbe93f2f5dd08638f108d94f7b14',1,'digestpp']]],
   ['whirlpool_2ehpp_2',['whirlpool.hpp',['../whirlpool_8hpp.html',1,'']]],
   ['whirlpool_5fconstants_3',['whirlpool_constants',['../structdigestpp_1_1detail_1_1whirlpool__constants.html',1,'digestpp::detail']]],
   ['whirlpool_5fconstants_2ehpp_4',['whirlpool_constants.hpp',['../whirlpool__constants_8hpp.html',1,'']]],
