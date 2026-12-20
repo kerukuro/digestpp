@@ -2,6 +2,7 @@
 #include <regex>
 #include <iostream>
 #include <fstream>
+#include <memory>
 #include <digestpp/digestpp.hpp>
 
 template<typename T>
@@ -150,10 +151,21 @@ void set_block_size(uint64_t block_size, H& hasher)
 	hasher.set_block_size(block_size);
 }
 
+template<typename H, typename std::enable_if<!std::is_constructible<H, size_t>::value>::type* = nullptr>
+void set_hash_size(size_t, std::unique_ptr<H>&)
+{
+}
+
+template<typename H, typename std::enable_if<std::is_constructible<H, size_t>::value>::type* = nullptr>
+void set_hash_size(size_t hashsize, std::unique_ptr<H>& hasher)
+{
+	hasher.reset(new H(hashsize));
+}
+
 template<typename H>
 size_t test_vectors(const H& hasher, const char* name, const char* filename)
 {
-	H copy(hasher);
+	std::unique_ptr<H> copy(new H(hasher));
 	std::ifstream file(filename, std::ios::in);
 	if (!file.is_open())
 	{
@@ -172,38 +184,42 @@ size_t test_vectors(const H& hasher, const char* name, const char* filename)
 		if (splitted.first == "C")
 		{
 			std::string teststr = hex2string(second);
-			set_customization(teststr, copy);
+			set_customization(teststr, *copy);
 		}
 		if (splitted.first == "Salt")
 		{
 			std::string teststr = hex2string(second);
-			set_salt(teststr, copy);
+			set_salt(teststr, *copy);
 		}
 		if (splitted.first == "Key")
 		{
 			std::string teststr = hex2string(second);
-			set_key(teststr, copy);
+			set_key(teststr, *copy);
+		}
+		if (splitted.first == "OutLen")
+		{
+			set_hash_size(static_cast<size_t>(std::stoull(second)), copy);
 		}
 		if (splitted.first == "BlockSize")
 		{
-			set_block_size(std::stoull(second), copy);
+			set_block_size(std::stoull(second), *copy);
 		}
 		if (splitted.first == "Msg")
 		{
 			std::string teststr = hex2string(second);
 			if (!msgbytes)
-				copy.absorb(teststr);
+				copy->absorb(teststr);
 			else while (msgbytes)
 			{
 				auto toabsorb = std::min(teststr.size(), msgbytes);
-				copy.absorb(teststr.c_str(), toabsorb);
+				copy->absorb(teststr.c_str(), toabsorb);
 				msgbytes -= toabsorb;
 			}
 		}
 		if (splitted.first == "MD")
 		{
 			std::transform(second.begin(), second.end(), second.begin(), [](unsigned char c) { return static_cast<char>(tolower(c)); });
-			std::string actual = compute_vector(second, copy);
+			std::string actual = compute_vector(second, *copy);
 			if (second != actual)
 			{
 				std::cerr << "\nError for test " << count << "\nExpected: " << second 
@@ -212,7 +228,7 @@ size_t test_vectors(const H& hasher, const char* name, const char* filename)
 			}
 			else success++;
 			count++;
-			copy.reset();
+			copy->reset();
 		}
 	}
 	std::cout << name << ": ";
