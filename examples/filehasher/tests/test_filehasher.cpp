@@ -202,7 +202,7 @@ int main()
 
 		r = invoke({"--list"});
 		auto lines = split_lines(r.out);
-		check(r.rc == 0 && lines.size() == 51, "--list prints all 49 algorithms");
+		check(r.rc == 0 && lines.size() == 55, "--list prints all 53 algorithms");
 	}
 
 	// 2. CLI validation (exit code 2)
@@ -276,10 +276,10 @@ int main()
 			"binary stdin (with NUL, 0x1A, CRLF) works");
 	}
 
-	// 5. All 49 algorithms in --tag mode + single -c auto-detection round-trip without -a
+	// 5. All 53 algorithms in --tag mode + single -c auto-detection round-trip without -a
 	{
 		auto algos = filehasher::list_algorithms();
-		check(algos.size() == 49, "registry exposes all 49 algorithms");
+		check(algos.size() == 53, "registry exposes all 53 algorithms");
 		std::string all_tags;
 		bool all_ok = true;
 		for (const auto& info : algos)
@@ -296,18 +296,18 @@ int main()
 				all_tags += lines[0] + "\n";
 			}
 		}
-		check(all_ok, "all 49 algorithms succeed in --tag mode");
+		check(all_ok, "all 53 algorithms succeed in --tag mode");
 
-		write_bytes(root / "all49.tags", all_tags);
-		auto r = invoke({"-c", "all49.tags"});
+		write_bytes(root / "all53.tags", all_tags);
+		auto r = invoke({"-c", "all53.tags"});
 		auto lines = split_lines(r.out);
-		bool all_verified = (r.rc == 0 && lines.size() == 49);
+		bool all_verified = (r.rc == 0 && lines.size() == 53);
 		for (const auto& l : lines)
 		{
 			if (!l.ends_with(": OK"))
 				all_verified = false;
 		}
-		check(all_verified, "-c auto-detects and verifies all 49 algorithms from BSD --tag file without -a");
+		check(all_verified, "-c auto-detects and verifies all 53 algorithms from BSD --tag file without -a");
 	}
 
 	// 6. Optional mixin parameters on KMAC, cSHAKE, Ascon-CXOF, ECHO, Skein
@@ -327,6 +327,17 @@ int main()
 			"echo --salt (16-byte hex) works");
 		check_len64({"-a", "skein512/256", "--key", "k", "--personalization", "p", "--nonce", "n", "hello.txt"},
 			"skein512 --key --personalization --nonce works");
+		check_len64({"-a", "parallelhash128/256", "--block-size", "8", "--customization", "My Tagged Application", "hello.txt"},
+			"parallelhash128 --block-size --customization works");
+		check_len64({"-a", "parallelhash256_xof/256", "--block-size=16", "--customization", "xof-app", "hello.txt"},
+			"parallelhash256_xof --block-size=16 --customization works");
+		{
+			auto r_zero = invoke({"-a", "parallelhash128/256", "--block-size", "0", "hello.txt"});
+			check(r_zero.rc != 0, "--block-size 0 is rejected");
+			auto r_bad = invoke({"-a", "sha256", "--block-size", "8", "hello.txt"});
+			check(r_bad.rc != 0 && r_bad.err.find("--block-size") != std::string::npos,
+				"--block-size on non-ParallelHash algorithm is rejected");
+		}
 	}
 
 	// 7. Check mode (-c), -o, CRLF, spaces, parens, --quiet, --status, --ignore-missing, -w, --strict

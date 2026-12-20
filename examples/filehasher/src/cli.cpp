@@ -13,17 +13,23 @@ namespace filehasher
 namespace
 {
 
-std::expected<size_t, std::string> parse_positive_size(std::string_view opt, std::string_view val)
+template <typename Int>
+std::expected<Int, std::string> parse_positive_int(std::string_view opt, std::string_view val)
 {
 	if (val.empty())
 		return std::unexpected(std::format("option '{}' requires a positive integer argument", opt));
-	size_t n = 0;
+	Int n = 0;
 	const char* begin = val.data();
 	const char* end = val.data() + val.size();
 	auto [ptr, ec] = std::from_chars(begin, end, n);
 	if (ec != std::errc{} || ptr != end || n == 0)
 		return std::unexpected(std::format("invalid integer '{}' for option '{}'", val, opt));
 	return n;
+}
+
+std::expected<size_t, std::string> parse_positive_size(std::string_view opt, std::string_view val)
+{
+	return parse_positive_int<size_t>(opt, val);
 }
 
 } // namespace
@@ -216,6 +222,14 @@ std::expected<cli_options, std::string> parse_cli(std::span<const std::string> a
 				if (auto ok = assign_param(opts.params.function_name, name, i, attached); !ok)
 					return std::unexpected(std::move(ok.error()));
 			}
+			else if (name == "--block-size")
+			{
+				auto val = require_value(i, name, attached);
+				if (!val) return std::unexpected(std::move(val.error()));
+				auto n = parse_positive_int<uint64_t>(name, *val);
+				if (!n) return std::unexpected(std::move(n.error()));
+				opts.params.block_size = *n;
+			}
 			else if (name == "--help")
 			{
 				if (auto ok = reject_attached(); !ok) return std::unexpected(std::move(ok.error()));
@@ -329,10 +343,11 @@ Algorithm options:
 Optional algorithm parameters (use "hex:<digits>" for raw binary values):
       --key <val>            Key (BLAKE2, KMAC, Skein)
       --salt <val>           Salt (BLAKE, BLAKE2, ECHO)
-      --customization <val>  Customization string (cSHAKE, KMAC, K12/M14, Ascon-CXOF)
+      --customization <val>  Customization string (cSHAKE, KMAC, ParallelHash, K12/M14, Ascon-CXOF)
       --personalization <v>  Personalization string (BLAKE2, Skein)
       --nonce <val>          Nonce (Skein)
       --function-name <val>  Function name (cSHAKE)
+      --block-size <bytes>   Block size in bytes > 0 (ParallelHash, default 8192)
 
 Output & traversal options:
   -b, --binary               Mark output in binary mode ('*')
@@ -371,12 +386,12 @@ std::string format_version()
 std::string format_algorithm_list()
 {
 	std::string out;
-	out += std::format("{:<16} {:<6} {:<8} {:<22} {}\n",
+	out += std::format("{:<20} {:<6} {:<8} {:<22} {}\n",
 		"Algorithm", "Kind", "Default", "Supported Sizes", "Optional Parameters");
-	out += std::format("{:-<16} {:-<6} {:-<8} {:-<22} {:-<28}\n", "", "", "", "", "");
+	out += std::format("{:-<20} {:-<6} {:-<8} {:-<22} {:-<28}\n", "", "", "", "", "");
 	for (const auto& info : list_algorithms())
 	{
-		out += std::format("{:<16} {:<6} {:<8} {:<22} {}\n",
+		out += std::format("{:<20} {:<6} {:<8} {:<22} {}\n",
 			info.name, info.kind, info.default_bits, info.supported_sizes, info.optional_params);
 	}
 	return out;

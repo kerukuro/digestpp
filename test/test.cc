@@ -255,6 +255,17 @@ public:
 	static constexpr bool value = std::is_same<decltype(test<H, IT>(0)), std::true_type>::value;
 };
 
+template<typename H>
+class can_set_block_size
+{
+	template<typename U>
+	static auto test(int) -> decltype(std::declval<U&>().set_block_size(std::declval<uint64_t>()), std::true_type());
+	template<typename>
+	static std::false_type test(...);
+public:
+	static constexpr bool value = std::is_same<decltype(test<H>(0)), std::true_type>::value;
+};
+
 class failing_streambuf : public std::streambuf
 {
 public:
@@ -358,6 +369,10 @@ int basic_self_test()
 	errors += !update_test("Skein1024/1024", digestpp::skein1024(1024));
 	errors += !update_test("KMAC128/256", digestpp::kmac128(256));
 	errors += !update_test("KMAC256/512", digestpp::kmac256(512));
+	errors += !update_test("ParallelHash128/256", digestpp::parallelhash128(256));
+	errors += !update_test("ParallelHash128/256 B=8", digestpp::parallelhash128(256).set_block_size(8));
+	errors += !update_test("ParallelHash256/512", digestpp::parallelhash256(512));
+	errors += !update_test("ParallelHash256/512 B=8", digestpp::parallelhash256(512).set_block_size(8));
 	errors += !update_test("SHAKE128", digestpp::shake128());
 	errors += !update_test("SHAKE256", digestpp::shake256());
 	errors += !update_test("cSHAKE128", digestpp::cshake128());
@@ -366,6 +381,8 @@ int basic_self_test()
 	errors += !update_test("M14", digestpp::m14());
 	errors += !update_test("KMAC128-XOF", digestpp::kmac128_xof());
 	errors += !update_test("KMAC256-XOF", digestpp::kmac256_xof());
+	errors += !update_test("ParallelHash128-XOF", digestpp::parallelhash128_xof());
+	errors += !update_test("ParallelHash256-XOF", digestpp::parallelhash256_xof());
 	errors += !update_test("BLAKE2XB-XOF", digestpp::blake2xb_xof());
 	errors += !update_test("BLAKE2XS-XOF", digestpp::blake2xs_xof());
 	errors += !update_test("Skein256-XOF", digestpp::skein256_xof());
@@ -386,6 +403,8 @@ int basic_self_test()
 	errors += !xof_test<digestpp::m14>("M14", ts);
 	errors += !xof_test<digestpp::kmac128_xof>("KMAC128-XOF", ts);
 	errors += !xof_test<digestpp::kmac256_xof>("KMAC256-XOF", ts);
+	errors += !xof_test<digestpp::parallelhash128_xof>("ParallelHash128-XOF", ts);
+	errors += !xof_test<digestpp::parallelhash256_xof>("ParallelHash256-XOF", ts);
 	errors += !xof_test<digestpp::blake2xb_xof>("BLAKE2XB-XOF", ts);
 	errors += !xof_test<digestpp::blake2xs_xof>("BLAKE2XS-XOF", ts);
 	errors += !xof_test<digestpp::skein256_xof>("Skein256-XOF", ts);
@@ -409,6 +428,8 @@ int basic_self_test()
 	errors += !invalid_hash_size_test<digestpp::esch>("Esch", { 0, 128, 512, 1024, 4096 });
 	errors += !invalid_hash_size_test<digestpp::kupyna>("Kupyna", { 0, 128, 384, 1024, 2048 });
 	errors += !invalid_hash_size_test<digestpp::streebog>("Streebog", { 0, 64, 128, 384, 1024 });
+	errors += !invalid_hash_size_test<digestpp::parallelhash128>("ParallelHash128", { 0, 7, 13, 255 });
+	errors += !invalid_hash_size_test<digestpp::parallelhash256>("ParallelHash256", { 0, 7, 13, 255 });
 
 	errors += !compare("BLAKE/256", digestpp::blake(256).absorb(ts).hexdigest(),
 		"7576698ee9cad30173080678e5965916adbb11cb5245d386bf1ffda1cb26c9d7");
@@ -672,6 +693,96 @@ int basic_self_test()
 		.absorb("\x00\x01\x02\x03", 4).hexsqueeze(64),
 		"1755133f1534752aad0748f2c706fb5c784512cab835cd15676b16c0c6647fa9"
 		"6faa7af634a0bf8ff6df39374fa00fad9a39e322a7c92065a64eb1fb0801eb2b");
+
+	// ParallelHash (NIST SP 800-185) tests: runtime, static_size, XOF, edge cases, and OpenMP equivalence
+	static_assert(can_set_block_size<digestpp::parallelhash128>::value, "runtime parallelhash128 must expose set_block_size");
+	static_assert(can_set_block_size<digestpp::parallelhash256_xof>::value, "runtime parallelhash256_xof must expose set_block_size");
+	static_assert(!can_set_block_size<digestpp::static_size::parallelhash128<256, 8192>>::value, "static_size parallelhash128 must disable set_block_size");
+	static_assert(!can_set_block_size<digestpp::static_size::parallelhash256_xof<8192>>::value, "static_size parallelhash256_xof must disable set_block_size");
+	{
+		const char ph_sample[] =
+			"\x00\x01\x02\x03\x04\x05\x06\x07\x10\x11\x12\x13\x14\x15\x16\x17"
+			"\x20\x21\x22\x23\x24\x25\x26\x27";
+
+		errors += !compare("ParallelHash128 B=8",
+			digestpp::parallelhash128(256).set_block_size(8).absorb(ph_sample, 24).hexdigest(),
+			"ba8dc1d1d979331d3f813603c67f72609ab5e44b94a0b8f9af46514454a2b4f5");
+		errors += !compare("ParallelHash128 B=8 S",
+			digestpp::parallelhash128(256).set_block_size(8).set_customization("My Tagged Application").absorb(ph_sample, 24).hexdigest(),
+			"a0c45bce918799709a1c458ea7675bb429bad7530a988666298b624f93b6ab64");
+		errors += !compare("ParallelHash256 B=8",
+			digestpp::parallelhash256(512).set_block_size(8).absorb(ph_sample, 24).hexdigest(),
+			"bc1ef124da34495e948ead207dd9842235da432d2bbc54b4c110e64c45110553"
+			"1b7f2a3e0ce055c02805e7c2de1fb746af97a1dd01f43b824e31b87612410429");
+		errors += !compare("ParallelHash256 B=8 S",
+			digestpp::parallelhash256(512).set_block_size(8).set_customization("My Tagged Application").absorb(ph_sample, 24).hexdigest(),
+			"eb1ef6d3c172319c30c79c74e2d30853b5add51c3c8e3762d18786b149890451"
+			"e643b2fdcaaf073cab0a634d90d385d373ae9d756cecbab33836c8a3fa53dd1e");
+
+		errors += !compare("static_size ParallelHash128<256,8>",
+			digestpp::static_size::parallelhash128<256, 8>().absorb(ph_sample, 24).hexdigest(),
+			"ba8dc1d1d979331d3f813603c67f72609ab5e44b94a0b8f9af46514454a2b4f5");
+		errors += !compare("static_size ParallelHash256<512,8> S",
+			digestpp::static_size::parallelhash256<512, 8>().set_customization("My Tagged Application").absorb(ph_sample, 24).hexdigest(),
+			"eb1ef6d3c172319c30c79c74e2d30853b5add51c3c8e3762d18786b149890451"
+			"e643b2fdcaaf073cab0a634d90d385d373ae9d756cecbab33836c8a3fa53dd1e");
+		errors += !compare("ParallelHash128-XOF B=8",
+			digestpp::parallelhash128_xof().set_block_size(8).absorb(ph_sample, 24).hexsqueeze(32),
+			"fe47d661e49ffe5b7d999922c062356750caf552985b8e8ce6667f2727c3c8d3");
+		errors += !compare("static_size ParallelHash128-XOF<8> S",
+			digestpp::static_size::parallelhash128_xof<8>().set_customization("My Tagged Application").absorb(ph_sample, 24).hexsqueeze(32),
+			"393d02931ffffe44ed2113eeb2174c467f1cdc618c94fe7f46d34c3cdffe0bd1");
+		errors += !compare("static_size ParallelHash256-XOF<8>",
+			digestpp::static_size::parallelhash256_xof<8>().absorb(ph_sample, 24).hexsqueeze(64),
+			"c10a052722614684144d28474850b410757e3cba87651ba167a5cbddff7f4666"
+			"75fbf84bcae7378ac444be681d729499afca667fb879348bfdda427863c82f1c");
+
+		// set_block_size(0) must throw std::runtime_error
+		bool threw_zero = false;
+		try { digestpp::parallelhash128(256).set_block_size(0); }
+		catch (const std::runtime_error&) { threw_zero = true; }
+		if (!threw_zero) { std::cerr << "ParallelHash set_block_size(0) did not throw\n"; errors++; }
+
+		// reset(false) keeps (B, S); reset(true) clears S and restores default B = 8192
+		digestpp::parallelhash128 ph_r(256);
+		ph_r.set_block_size(8).set_customization("My Tagged Application");
+		std::string d1 = ph_r.absorb(ph_sample, 24).hexdigest();
+		std::string d1_again = ph_r.hexdigest();
+		errors += !compare("ParallelHash digest immutability", d1, d1_again);
+		ph_r.reset(false);
+		errors += !compare("ParallelHash reset(false)", ph_r.absorb(ph_sample, 24).hexdigest(), d1);
+		ph_r.reset(true);
+		errors += !compare("ParallelHash reset(true)",
+			ph_r.absorb(ph_sample, 24).hexdigest(),
+			digestpp::parallelhash128(256).absorb(ph_sample, 24).hexdigest());
+
+		// Huge B = 1 MiB (verifies O(1) memory streaming) + large multi-block OpenMP equivalence (256 KiB, B=4096)
+		std::vector<unsigned char> big_buf(256 * 1024 + 13);
+		for (size_t i = 0; i < big_buf.size(); ++i)
+			big_buf[i] = static_cast<unsigned char>((i * 131 + 17) & 0xff);
+
+		std::string big_1m_oneshot = digestpp::parallelhash128(256).set_block_size(1048576).absorb(big_buf.data(), big_buf.size()).hexdigest();
+		digestpp::parallelhash128 big_1m_stream(256);
+		big_1m_stream.set_block_size(1048576);
+		for (size_t off = 0; off < big_buf.size(); off += 4099)
+			big_1m_stream.absorb(big_buf.data() + off, std::min<size_t>(4099, big_buf.size() - off));
+		errors += !compare("ParallelHash128 B=1MiB streaming", big_1m_stream.hexdigest(), big_1m_oneshot);
+
+		// Multi-block buffer (>= 64 KiB -> triggers OpenMP batch path when compiled with -fopenmp / /openmp)
+		std::string big_par_128 = digestpp::parallelhash128(256).set_block_size(4096).absorb(big_buf.data(), big_buf.size()).hexdigest();
+		digestpp::parallelhash128 big_seq_128(256);
+		big_seq_128.set_block_size(4096);
+		for (size_t off = 0; off < big_buf.size(); off += 137)
+			big_seq_128.absorb(big_buf.data() + off, std::min<size_t>(137, big_buf.size() - off));
+		errors += !compare("ParallelHash128 256KiB B=4096 chunked vs oneshot", big_par_128, big_seq_128.hexdigest());
+
+		std::string big_par_256 = digestpp::parallelhash256(512).set_block_size(4096).set_customization("omp").absorb(big_buf.data(), big_buf.size()).hexdigest();
+		digestpp::parallelhash256 big_seq_256(512);
+		big_seq_256.set_block_size(4096).set_customization("omp");
+		for (size_t off = 0; off < big_buf.size(); off += 251)
+			big_seq_256.absorb(big_buf.data() + off, std::min<size_t>(251, big_buf.size() - off));
+		errors += !compare("ParallelHash256 256KiB B=4096 chunked vs oneshot", big_par_256, big_seq_256.hexdigest());
+	}
 
 	errors += !compare("LSH256/256", digestpp::lsh256(256).absorb(ts).hexdigest(),
 		"f8025b61eb10d80a7f03ccfb906222a0645bb175fdeee9595f223936edbf7070");

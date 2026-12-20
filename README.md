@@ -222,6 +222,8 @@ kupyna|Kupyna|✅Secure|256, 512|-
 lsh256|LSH-256|✅Secure|8-256|-
 lsh512|LSH-512|✅Secure|8-512|-
 md5|MD5|❌Broken|128|-
+parallelhash128|ParallelHash128|✅Secure|arbitrary|block_size, customization
+parallelhash256|ParallelHash256|✅Secure|arbitrary|block_size, customization
 sha1|SHA-1|❌Broken|160|-
 sha224|SHA-224|✅Secure|224|-
 sha256|SHA-256|✅Secure|256|-
@@ -255,6 +257,8 @@ cshake128|cSHAKE-128|✅Secure|function name, customization
 cshake256|cSHAKE-256|✅Secure|function name, customization
 kmac128_xof|KMAC128 in XOF mode|✅Secure|key, customization
 kmac256_xof|KMAC256 in XOF mode|✅Secure|key, customization
+parallelhash128_xof|ParallelHash128 in XOF mode|✅Secure|block_size, customization
+parallelhash256_xof|ParallelHash256 in XOF mode|✅Secure|block_size, customization
 skein256_xof|Skein256 in XOF mode|✅Secure|personalization, key, nonce
 skein512_xof|Skein512 in XOF mode|✅Secure|personalization, key, nonce
 skein1024_xof|Skein1024 in XOF mode|✅Secure|personalization, key, nonce
@@ -299,7 +303,7 @@ A: BLAKE2 has many variants that produce incompatible digests for the same outpu
 
 * Included providers are written in standard C++ and may be slower than SIMD optimized implementations.
 * Only complete bytes are supported for input and output.
-* Five table-based algorithms (ECHO, Grøstl, Kupyna, Whirlpool, and Streebog) use lookup tables by default and are not constant time unless compiled with `-DDIGESTPP_CONSTANT_TIME=1`. All other 16 algorithms are constant time by default; with `-DDIGESTPP_CONSTANT_TIME=1`, all 21 algorithms are constant time.
+* Five table-based algorithms (ECHO, Grøstl, Kupyna, Whirlpool, and Streebog) use lookup tables by default and are not constant time unless compiled with `-DDIGESTPP_CONSTANT_TIME=1`. All other 17 algorithms are constant time by default; with `-DDIGESTPP_CONSTANT_TIME=1`, all 22 algorithms are constant time.
 
 ## Thread Safety
 

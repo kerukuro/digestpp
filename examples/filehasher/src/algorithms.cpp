@@ -109,6 +109,13 @@ std::expected<void, std::string> apply_params(Hasher& h, std::string_view algo, 
 		else
 			return std::unexpected(std::format("algorithm '{}' does not support --function-name", algo));
 	}
+	if (params.block_size)
+	{
+		if constexpr (requires { h.set_block_size(*params.block_size); })
+			h.set_block_size(*params.block_size);
+		else
+			return std::unexpected(std::format("algorithm '{}' does not support --block-size", algo));
+	}
 	return {};
 }
 
@@ -278,7 +285,7 @@ struct registry_entry
 const auto& registry() noexcept
 {
 	static const std::array entries = {
-		// Hash functions (30)
+		// Hash functions (32)
 		FH_FIXED("ascon_hash", ascon_hash, 256, "-"),
 		FH_VAR("blake", blake, 256, "224, 256, 384, 512", "salt"),
 		FH_VAR("blake2b", blake2b, 512, "8-512 (step 8)", "key, salt, personalization"),
@@ -297,6 +304,8 @@ const auto& registry() noexcept
 		FH_VAR("lsh256", lsh256, 256, "8-256 (step 8)", "-"),
 		FH_VAR("lsh512", lsh512, 512, "8-512 (step 8)", "-"),
 		FH_FIXED("md5", md5, 128, "-"),
+		FH_VAR("parallelhash128", parallelhash128, 256, "arbitrary (step 8)", "block-size, customization"),
+		FH_VAR("parallelhash256", parallelhash256, 512, "arbitrary (step 8)", "block-size, customization"),
 		FH_FIXED("sha1", sha1, 160, "-"),
 		FH_FIXED("sha224", sha224, 224, "-"),
 		FH_FIXED("sha256", sha256, 256, "-"),
@@ -310,7 +319,7 @@ const auto& registry() noexcept
 		FH_VAR("streebog", streebog, 512, "256, 512", "-"),
 		FH_FIXED("whirlpool", whirlpool, 512, "-"),
 
-		// Extendable output functions (19)
+		// Extendable output functions (21)
 		FH_XOF("ascon_xof", ascon_xof, 256, "-"),
 		FH_XOF("ascon_cxof", ascon_cxof, 256, "customization"),
 		FH_XOF("blake2xb_xof", blake2xb_xof, 512, "key, salt, personalization"),
@@ -327,6 +336,8 @@ const auto& registry() noexcept
 		FH_XOF("cshake256", cshake256, 512, "function-name, customization"),
 		FH_XOF("kmac128_xof", kmac128_xof, 256, "key, customization"),
 		FH_XOF("kmac256_xof", kmac256_xof, 512, "key, customization"),
+		FH_XOF("parallelhash128_xof", parallelhash128_xof, 256, "block-size, customization"),
+		FH_XOF("parallelhash256_xof", parallelhash256_xof, 512, "block-size, customization"),
 		FH_XOF("skein256_xof", skein256_xof, 256, "key, personalization, nonce"),
 		FH_XOF("skein512_xof", skein512_xof, 512, "key, personalization, nonce"),
 		FH_XOF("skein1024_xof", skein1024_xof, 1024, "key, personalization, nonce"),

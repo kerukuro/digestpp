@@ -1,19 +1,7 @@
 var searchData=
 [
-  ['sha1_0',['sha1',['../group__SHA1.html#ga891a3fc5d8acf9c887b71065e8d905c1',1,'digestpp']]],
-  ['sha224_1',['sha224',['../group__SHA2.html#ga2eb43b42bfeb66e2dfc423178e39986c',1,'digestpp']]],
-  ['sha256_2',['sha256',['../group__SHA2.html#ga22fdc9182b2f609a11e0eb906a374f02',1,'digestpp']]],
-  ['sha3_3',['sha3',['../group__SHA3.html#gae4fe481989a72c06b7c13edb958849ae',1,'digestpp::sha3'],['../group__SHA3.html#ga16ef082e30e81c74dd5fac21d3735038',1,'digestpp::static_size::sha3']]],
-  ['sha384_4',['sha384',['../group__SHA2.html#ga32f89f2b267ee05fd0d09c862316be5b',1,'digestpp']]],
-  ['sha512_5',['sha512',['../group__SHA2.html#gaffd7a1c48ea3fbb97adc51154e534e37',1,'digestpp::sha512'],['../group__SHA2.html#gab23a39283206d8a0b9f31a909e7ab81f',1,'digestpp::static_size::sha512']]],
-  ['shake128_6',['shake128',['../group__SHAKE.html#ga17198d967ff887fb804aecc0a56153d3',1,'digestpp']]],
-  ['shake256_7',['shake256',['../group__SHAKE.html#ga534e07d1698662e11be399a6a735b278',1,'digestpp']]],
-  ['skein1024_8',['skein1024',['../group__Skein.html#gaedf53c47c34a42a233357ac50e997d61',1,'digestpp::skein1024'],['../group__Skein.html#gac547c98262a761c4bb60f4cc84c747c2',1,'digestpp::static_size::skein1024']]],
-  ['skein1024_5fxof_9',['skein1024_xof',['../group__Skein.html#gaf11db7a8a4a8458bdfbeae3cccf9f389',1,'digestpp']]],
-  ['skein256_10',['skein256',['../group__Skein.html#ga42dff17296f6568f6209207c9830ced9',1,'digestpp::skein256'],['../group__Skein.html#gac235f8306ad678f6036085493db3bc8c',1,'digestpp::static_size::skein256']]],
-  ['skein256_5fxof_11',['skein256_xof',['../group__Skein.html#gafd1645bdfcb0c09731547c93e4484037',1,'digestpp']]],
-  ['skein512_12',['skein512',['../group__Skein.html#gaaf339a6ac310467790dc8c98a72c4e55',1,'digestpp::skein512'],['../group__Skein.html#ga3e9849c9b4a5d5fd8fcd6b383877c5d6',1,'digestpp::static_size::skein512']]],
-  ['skein512_5fxof_13',['skein512_xof',['../group__Skein.html#gaf5368ab0cf2c45b381ee63776d332915',1,'digestpp']]],
-  ['sm3_14',['sm3',['../group__SM3.html#ga4d97c2838bc84e2bbb0741db58220ad7',1,'digestpp']]],
-  ['streebog_15',['streebog',['../group__Streebog.html#gaa4ebfd8c91c682e7b0608b05e6592ccb',1,'digestpp::streebog'],['../group__Streebog.html#gaa7c0b9efbfc185045a386a538e5a44fa',1,'digestpp::static_size::streebog']]]
+  ['parallelhash128_0',['parallelhash128',['../group__ParallelHash.html#ga8617b8cd42532f9b9b1164e896f52572',1,'digestpp::parallelhash128'],['../group__ParallelHash.html#ga73781520ea5b98f6d09561e0d8ae44e9',1,'digestpp::static_size::parallelhash128']]],
+  ['parallelhash128_5fxof_1',['parallelhash128_xof',['../group__ParallelHash.html#gaf1a95d953b599310efc185577234d2f2',1,'digestpp::parallelhash128_xof'],['../group__ParallelHash.html#ga445cf1d80daec1f6b364dc3d403a2586',1,'digestpp::static_size::parallelhash128_xof']]],
+  ['parallelhash256_2',['parallelhash256',['../group__ParallelHash.html#gae37bbe24d2fc4f48eb27278c2fa6eb6c',1,'digestpp::parallelhash256'],['../group__ParallelHash.html#gabe7c6a0602019a90bb01a757089c4654',1,'digestpp::static_size::parallelhash256']]],
+  ['parallelhash256_5fxof_3',['parallelhash256_xof',['../group__ParallelHash.html#gaecfd702ed4c2ef1f27ccfdcb8dcf28e6',1,'digestpp::parallelhash256_xof'],['../group__ParallelHash.html#ga2314339a0b6effdfbaace5af4cbfd77c',1,'digestpp::static_size::parallelhash256_xof']]]
 ];

@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['g256_0',['G256',['../structdigestpp_1_1detail_1_1lsh__constants.html#a111ce694305ab66604a1f1b38ba081b3',1,'digestpp::detail::lsh_constants']]],
-  ['g512_1',['G512',['../structdigestpp_1_1detail_1_1lsh__constants.html#a9f4bbb412890c729b663f7b08129b6f7',1,'digestpp::detail::lsh_constants']]]
+  ['default_5fblock_5fsize_0',['default_block_size',['../classdigestpp_1_1detail_1_1parallelhash__provider.html#a6a5ee3e9946fc486c3c29b5459449f5c',1,'digestpp::detail::parallelhash_provider']]]
 ];

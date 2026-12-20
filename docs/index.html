@@ -313,6 +313,10 @@ Hash functions</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">N/A   </td><td class="markdownTableBodyNone"><a class="el" href="group__MD5.html#ga450b5606fcc57a8f9abe786042f94473" title="MD5 hash function.">digestpp::md5</a>   </td><td class="markdownTableBodyNone">MD5   </td><td class="markdownTableBodyNone">❌Broken   </td><td class="markdownTableBodyNone">128   </td><td class="markdownTableBodyNone">-    </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="group__ParallelHash.html#ga8617b8cd42532f9b9b1164e896f52572" title="ParallelHash128 in hash mode.">digestpp::parallelhash128</a>   </td><td class="markdownTableBodyNone"><a class="el" href="group__ParallelHash.html#ga73781520ea5b98f6d09561e0d8ae44e9" title="ParallelHash128 in hash mode (static-size version)">digestpp::static_size::parallelhash128</a>   </td><td class="markdownTableBodyNone">ParallelHash128   </td><td class="markdownTableBodyNone">✅Secure   </td><td class="markdownTableBodyNone">arbitrary   </td><td class="markdownTableBodyNone">block_size, customization    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="group__ParallelHash.html#gae37bbe24d2fc4f48eb27278c2fa6eb6c" title="ParallelHash256 in hash mode.">digestpp::parallelhash256</a>   </td><td class="markdownTableBodyNone"><a class="el" href="group__ParallelHash.html#gabe7c6a0602019a90bb01a757089c4654" title="ParallelHash256 in hash mode (static-size version)">digestpp::static_size::parallelhash256</a>   </td><td class="markdownTableBodyNone">ParallelHash256   </td><td class="markdownTableBodyNone">✅Secure   </td><td class="markdownTableBodyNone">arbitrary   </td><td class="markdownTableBodyNone">block_size, customization    </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">N/A   </td><td class="markdownTableBodyNone"><a class="el" href="group__SHA1.html#ga891a3fc5d8acf9c887b71065e8d905c1" title="SHA-1 hash function.">digestpp::sha1</a>   </td><td class="markdownTableBodyNone">SHA-1   </td><td class="markdownTableBodyNone">❌Broken   </td><td class="markdownTableBodyNone">160   </td><td class="markdownTableBodyNone">-    </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">N/A   </td><td class="markdownTableBodyNone"><a class="el" href="group__SHA2.html#ga2eb43b42bfeb66e2dfc423178e39986c" title="SHA-224 hash function.">digestpp::sha224</a>   </td><td class="markdownTableBodyNone">SHA-224   </td><td class="markdownTableBodyNone">✅Secure   </td><td class="markdownTableBodyNone">224   </td><td class="markdownTableBodyNone">-    </td></tr>
@@ -375,6 +379,10 @@ Extendable output functions</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><a class="el" href="group__KMAC.html#ga370a5d0b21206abe72483afdd00d9991" title="KMAC256 in XOF mode (KMACXOF256)">digestpp::kmac256_xof</a>   </td><td class="markdownTableBodyNone">KMAC256 in XOF mode   </td><td class="markdownTableBodyNone">✅Secure   </td><td class="markdownTableBodyNone">key, customization    </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="group__ParallelHash.html#gaf1a95d953b599310efc185577234d2f2" title="ParallelHash128 in XOF mode (ParallelHashXOF128)">digestpp::parallelhash128_xof</a>   </td><td class="markdownTableBodyNone">ParallelHash128 in XOF mode   </td><td class="markdownTableBodyNone">✅Secure   </td><td class="markdownTableBodyNone">block_size, customization    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="group__ParallelHash.html#gaecfd702ed4c2ef1f27ccfdcb8dcf28e6" title="ParallelHash256 in XOF mode (ParallelHashXOF256)">digestpp::parallelhash256_xof</a>   </td><td class="markdownTableBodyNone">ParallelHash256 in XOF mode   </td><td class="markdownTableBodyNone">✅Secure   </td><td class="markdownTableBodyNone">block_size, customization    </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><a class="el" href="group__Skein.html#gafd1645bdfcb0c09731547c93e4484037" title="Skein256 in XOF mode.">digestpp::skein256_xof</a>   </td><td class="markdownTableBodyNone">Skein256 in XOF mode   </td><td class="markdownTableBodyNone">✅Secure   </td><td class="markdownTableBodyNone">personalization, key, nonce    </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><a class="el" href="group__Skein.html#gaf5368ab0cf2c45b381ee63776d332915" title="Skein512 in XOF mode.">digestpp::skein512_xof</a>   </td><td class="markdownTableBodyNone">Skein512 in XOF mode   </td><td class="markdownTableBodyNone">✅Secure   </td><td class="markdownTableBodyNone">personalization, key, nonce    </td></tr>
@@ -402,7 +410,7 @@ Known limitations</h1>
 <ul>
 <li>Included providers are written in standard C++ and may be slower than SIMD optimized implementations.</li>
 <li>Only complete bytes are supported for input and output.</li>
-<li>Five table-based algorithms (ECHO, Grøstl, Kupyna, Whirlpool, and Streebog) use lookup tables by default and are not constant time unless compiled with <code>-DDIGESTPP_CONSTANT_TIME=1</code>. All other 16 algorithms are constant time by default; with <code>-DDIGESTPP_CONSTANT_TIME=1</code>, all 21 algorithms are constant time.</li>
+<li>Five table-based algorithms (ECHO, Grøstl, Kupyna, Whirlpool, and Streebog) use lookup tables by default and are not constant time unless compiled with <code>-DDIGESTPP_CONSTANT_TIME=1</code>. All other 17 algorithms are constant time by default; with <code>-DDIGESTPP_CONSTANT_TIME=1</code>, all 22 algorithms are constant time.</li>
 </ul>
 <h1><a class="anchor" id="autotoc_md22"></a>
 Thread Safety</h1>

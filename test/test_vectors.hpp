@@ -48,6 +48,17 @@ public:
 	static constexpr bool value = std::is_same<decltype(test<T>(0)), std::true_type>::value;
 };
 
+template<typename T>
+class has_block_size
+{
+	template<typename U>
+	static auto test(int) -> decltype(std::declval<U>().set_block_size(std::declval<uint64_t>()), std::true_type());
+	template<typename>
+	static std::false_type test(...);
+public:
+	static constexpr bool value = std::is_same<decltype(test<T>(0)), std::true_type>::value;
+};
+
 inline std::string hex2string(const std::string& hex)
 {
 	std::string res;
@@ -128,6 +139,17 @@ void set_key(const std::string& key, H& hasher)
 	hasher.set_key(key);
 }
 
+template<typename H, typename std::enable_if<!has_block_size<H>::value>::type* = nullptr>
+void set_block_size(uint64_t, H&)
+{
+}
+
+template<typename H, typename std::enable_if<has_block_size<H>::value>::type* = nullptr>
+void set_block_size(uint64_t block_size, H& hasher)
+{
+	hasher.set_block_size(block_size);
+}
+
 template<typename H>
 size_t test_vectors(const H& hasher, const char* name, const char* filename)
 {
@@ -161,6 +183,10 @@ size_t test_vectors(const H& hasher, const char* name, const char* filename)
 		{
 			std::string teststr = hex2string(second);
 			set_key(teststr, copy);
+		}
+		if (splitted.first == "BlockSize")
+		{
+			set_block_size(std::stoull(second), copy);
 		}
 		if (splitted.first == "Msg")
 		{

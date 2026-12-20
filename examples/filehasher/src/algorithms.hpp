@@ -6,6 +6,7 @@ This code is part of the digestpp filehasher example and released into public do
 #define DIGESTPP_FILEHASHER_ALGORITHMS_HPP
 
 #include <cstddef>
+#include <cstdint>
 #include <expected>
 #include <memory>
 #include <optional>
@@ -24,10 +25,11 @@ struct algorithm_params
 	std::optional<std::string> personalization;
 	std::optional<std::string> nonce;
 	std::optional<std::string> function_name;
+	std::optional<uint64_t> block_size;
 
 	bool any_set() const noexcept
 	{
-		return key || salt || customization || personalization || nonce || function_name;
+		return key || salt || customization || personalization || nonce || function_name || block_size;
 	}
 };
 

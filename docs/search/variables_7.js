@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['ptr_0',['ptr',['../structdigestpp_1_1detail_1_1scoped__zero.html#afc2ccbba7bf768ea9f3a8a44b7de6dd6',1,'digestpp::detail::scoped_zero']]]
+  ['len_0',['len',['../structdigestpp_1_1detail_1_1scoped__zero.html#ab6d452c176031cf501b052d4afe1ff26',1,'digestpp::detail::scoped_zero']]]
 ];

@@ -101,6 +101,10 @@ int main()
 	errors += test_vectors(digestpp::kt256(), "kt256", "testvectors/kt256.txt");
 	errors += test_vectors(digestpp::kmac128(256), "kmac128", "testvectors/kmac128.txt");
 	errors += test_vectors(digestpp::kmac256(512), "kmac256", "testvectors/kmac256.txt");
+	errors += test_vectors(digestpp::parallelhash128(256), "parallelhash128", "testvectors/parallelhash128.txt");
+	errors += test_vectors(digestpp::parallelhash256(512), "parallelhash256", "testvectors/parallelhash256.txt");
+	errors += test_vectors(digestpp::parallelhash128_xof(), "parallelhash128_xof", "testvectors/parallelhash128_xof.txt");
+	errors += test_vectors(digestpp::parallelhash256_xof(), "parallelhash256_xof", "testvectors/parallelhash256_xof.txt");
 	errors += test_vectors(digestpp::skein256_xof(), "skein256-XOF", "testvectors/skein256_xof.txt");
 	errors += test_vectors(digestpp::skein512_xof(), "skein512-XOF", "testvectors/skein512_xof.txt");
 
