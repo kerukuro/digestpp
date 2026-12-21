@@ -144,7 +144,7 @@ Typedefs</h2></td></tr>
 <p>Parallelizable variable-length hash function with 128-bit security. Specified in NIST SP 800-185.</p>
 <p>ParallelHash splits the input into contiguous blocks of <code>B</code> bytes, hashes each block independently with SHAKE128 (256-bit output), and combines the resulting digests using cSHAKE128. When compiled with OpenMP enabled (<code>-fopenmp</code> / <code>/openmp</code>), full blocks are hashed in parallel across multiple threads.</p>
 <p>Use this variant when the required hash size is known in advance. For unknown output size (streaming output), use <a class="el" href="#gaf1a95d953b599310efc185577234d2f2">parallelhash128_xof</a>.</p>
-<p>Note: NIST SP 800-185 does not standardize a default block size <code>B</code>. This library defaults <code>B</code> to 8192 bytes (8 KiB); set <code>B</code> explicitly via <code><a class="el" href="test__vectors_8hpp.html#a7f7d5698f3643143483008b47d6fc03c">set_block_size()</a></code> when interoperating with another implementation.</p>
+<p>Note: NIST SP 800-185 does not standardize a default block size <code>B</code>. This library defaults <code>B</code> to 8192 bytes (8 KiB); set <code>B</code> explicitly via <code>set_block_size()</code> when interoperating with another implementation.</p>
 <dl class="section user"><dt>Type:</dt><dd>Cryptographic hash function.</dd></dl>
 <dl class="section user"><dt>Output size:</dt><dd>arbitrary (any number of bits divisible by 8)</dd></dl>
 <dl class="section user"><dt>Default size:</dt><dd>none (must be specified)</dd></dl>
@@ -155,8 +155,8 @@ Typedefs</h2></td></tr>
   </dd>
 </dl>
 <p><b>Optional parameters:</b></p><ul>
-<li><code><a class="el" href="test__vectors_8hpp.html#a7f7d5698f3643143483008b47d6fc03c">set_block_size()</a></code> - Block size <code>B</code> in bytes (default: 8192, must be &gt; 0)</li>
-<li><code><a class="el" href="test__vectors_8hpp.html#a3cd0ce54fd68db3ff720eb711d47efed">set_customization()</a></code> - Domain separation string</li>
+<li><code>set_block_size()</code> - Block size <code>B</code> in bytes (default: 8192, must be &gt; 0)</li>
+<li><code>set_customization()</code> - Domain separation string</li>
 </ul>
 <dl class="section user"><dt>Optional parameters:</dt><dd>block_size, customization</dd></dl>
 <p>See <a class="el" href="classdigestpp_1_1mixin_1_1parallelhash__mixin.html" title="Defines additional public functions for ParallelHash family of algorithms.">mixin::parallelhash_mixin</a> for the description of optional parameters.</p>
@@ -168,6 +168,8 @@ Typedefs</h2></td></tr>
 <div class="ttc" id="aclassdigestpp_1_1hasher_html"><div class="ttname"><a href="classdigestpp_1_1hasher.html">digestpp::hasher</a></div><div class="ttdoc">Main class template implementing the public API for hashing.</div><div class="ttdef"><b>Definition</b> hasher.hpp:42</div></div>
 <div class="ttc" id="aclassdigestpp_1_1hasher_html_a1bc08bdd98e7580e14f8f9b971708c54"><div class="ttname"><a href="classdigestpp_1_1hasher.html#a1bc08bdd98e7580e14f8f9b971708c54">digestpp::hasher::hexdigest</a></div><div class="ttdeci">std::string hexdigest() const</div><div class="ttdoc">Return hex digest of absorbed data.</div><div class="ttdef"><b>Definition</b> hasher.hpp:398</div></div>
 <div class="ttc" id="aclassdigestpp_1_1hasher_html_a24dd992942efbd02af353366e186625e"><div class="ttname"><a href="classdigestpp_1_1hasher.html#a24dd992942efbd02af353366e186625e">digestpp::hasher::absorb</a></div><div class="ttdeci">hasher &amp; absorb(const T *data, size_t len)</div><div class="ttdoc">Absorbs bytes from a C-style pointer to character buffer.</div><div class="ttdef"><b>Definition</b> hasher.hpp:91</div></div>
+</div><!-- fragment --></dd></dl>
+<dl class="section user"><dt>Example output:</dt><dd><div class="fragment"><div class="line">9913ca34958a4f8a4aa19d7d78a5fa86a4df20de9cff37718e9539c8f6d03259</div>
 </div><!-- fragment --></dd></dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="classdigestpp_1_1hasher.html" title="Main class template implementing the public API for hashing.">hasher</a>, <a class="el" href="#gaf1a95d953b599310efc185577234d2f2" title="ParallelHash128 in XOF mode (ParallelHashXOF128)">parallelhash128_xof</a>, <a class="el" href="#gae37bbe24d2fc4f48eb27278c2fa6eb6c" title="ParallelHash256 in hash mode.">parallelhash256</a>, <a class="el" href="classdigestpp_1_1mixin_1_1parallelhash__mixin.html" title="Defines additional public functions for ParallelHash family of algorithms.">mixin::parallelhash_mixin</a>, <a class="el" href="#ga73781520ea5b98f6d09561e0d8ae44e9" title="ParallelHash128 in hash mode (static-size version)">digestpp::static_size::parallelhash128</a> </dd></dl>
 
@@ -188,14 +190,22 @@ template&lt;size_t N, uint64_t B = 8192&gt; </div>
 </div><div class="memdoc">
 
 <p>ParallelHash128 in hash mode (static-size version) </p>
-<p>Variant of ParallelHash128 with output size <code>N</code> (in bits) and block size <code>B</code> (in bytes) specified as compile-time template parameters. <code><a class="el" href="test__vectors_8hpp.html#a7f7d5698f3643143483008b47d6fc03c">set_block_size()</a></code> is disabled on this type.</p>
+<p>Variant of ParallelHash128 with output size <code>N</code> (in bits) and block size <code>B</code> (in bytes) specified as compile-time template parameters. <code>set_block_size()</code> is disabled on this type.</p>
 <dl class="section user"><dt>Type:</dt><dd>Cryptographic hash function.</dd></dl>
 <dl class="section user"><dt>Output size:</dt><dd>arbitrary (compile-time N, divisible by 8)</dd></dl>
 <p><b>Optional parameters:</b></p><ul>
-<li><code><a class="el" href="test__vectors_8hpp.html#a3cd0ce54fd68db3ff720eb711d47efed">set_customization()</a></code> - Domain separation string</li>
+<li><code>set_customization()</code> - Domain separation string</li>
 </ul>
 <dl class="section user"><dt>Optional parameters:</dt><dd>customization</dd></dl>
 <p>See <a class="el" href="classdigestpp_1_1mixin_1_1parallelhash__mixin.html" title="Defines additional public functions for ParallelHash family of algorithms.">mixin::parallelhash_mixin</a> for the description of optional parameters.</p>
+<dl class="section user"><dt>Example:</dt><dd><div class="fragment"><div class="line"> <span class="comment">// Output a 256-bit ParallelHash128 digest with compile-time block size B = 8192</span></div>
+<div class="line"><a class="code hl_class" href="classdigestpp_1_1hasher.html">digestpp::static_size::parallelhash128&lt;256, 8192&gt;</a> <a class="code hl_class" href="classdigestpp_1_1hasher.html">hasher</a>;</div>
+<div class="line"><a class="code hl_class" href="classdigestpp_1_1hasher.html">hasher</a>.set_customization(<span class="stringliteral">&quot;MyApp&quot;</span>);</div>
+<div class="line"><a class="code hl_class" href="classdigestpp_1_1hasher.html">hasher</a>.<a class="code hl_function" href="classdigestpp_1_1hasher.html#a24dd992942efbd02af353366e186625e">absorb</a>(<span class="stringliteral">&quot;The quick brown fox jumps over the lazy dog&quot;</span>);</div>
+<div class="line">std::cout &lt;&lt; <a class="code hl_class" href="classdigestpp_1_1hasher.html">hasher</a>.<a class="code hl_function" href="classdigestpp_1_1hasher.html#a1bc08bdd98e7580e14f8f9b971708c54">hexdigest</a>() &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+</div><!-- fragment --></dd></dl>
+<dl class="section user"><dt>Example output:</dt><dd><div class="fragment"><div class="line">9913ca34958a4f8a4aa19d7d78a5fa86a4df20de9cff37718e9539c8f6d03259</div>
+</div><!-- fragment --></dd></dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="classdigestpp_1_1hasher.html" title="Main class template implementing the public API for hashing.">hasher</a>, <a class="el" href="#ga8617b8cd42532f9b9b1164e896f52572" title="ParallelHash128 in hash mode.">digestpp::parallelhash128</a>, <a class="el" href="#ga445cf1d80daec1f6b364dc3d403a2586" title="ParallelHashXOF128 with compile-time block size B">parallelhash128_xof</a>, <a class="el" href="classdigestpp_1_1mixin_1_1parallelhash__mixin.html" title="Defines additional public functions for ParallelHash family of algorithms.">mixin::parallelhash_mixin</a> </dd></dl>
 
 </div>
@@ -215,11 +225,11 @@ template&lt;size_t N, uint64_t B = 8192&gt; </div>
 <p>ParallelHash128 in XOF mode (ParallelHashXOF128) </p>
 <p>Specified in NIST SP 800-185.</p>
 <p>Extendable Output Function mode of ParallelHash128. Use when the required output length is not known in advance or when streaming output is needed.</p>
-<p>Note: NIST SP 800-185 does not standardize a default block size <code>B</code>. This library defaults <code>B</code> to 8192 bytes (8 KiB); set <code>B</code> explicitly via <code><a class="el" href="test__vectors_8hpp.html#a7f7d5698f3643143483008b47d6fc03c">set_block_size()</a></code> when interoperating with another implementation.</p>
+<p>Note: NIST SP 800-185 does not standardize a default block size <code>B</code>. This library defaults <code>B</code> to 8192 bytes (8 KiB); set <code>B</code> explicitly via <code>set_block_size()</code> when interoperating with another implementation.</p>
 <dl class="section user"><dt>Type:</dt><dd>Extendable output function (XOF).</dd></dl>
 <p><b>Optional parameters:</b></p><ul>
-<li><code><a class="el" href="test__vectors_8hpp.html#a7f7d5698f3643143483008b47d6fc03c">set_block_size()</a></code> - Block size <code>B</code> in bytes (default: 8192, must be &gt; 0)</li>
-<li><code><a class="el" href="test__vectors_8hpp.html#a3cd0ce54fd68db3ff720eb711d47efed">set_customization()</a></code> - Domain separation string</li>
+<li><code>set_block_size()</code> - Block size <code>B</code> in bytes (default: 8192, must be &gt; 0)</li>
+<li><code>set_customization()</code> - Domain separation string</li>
 </ul>
 <dl class="section user"><dt>Optional parameters:</dt><dd>block_size, customization</dd></dl>
 <p>See <a class="el" href="classdigestpp_1_1mixin_1_1parallelhash__mixin.html" title="Defines additional public functions for ParallelHash family of algorithms.">mixin::parallelhash_mixin</a> for the description of optional parameters.</p>
@@ -227,6 +237,8 @@ template&lt;size_t N, uint64_t B = 8192&gt; </div>
 <div class="line"><a class="code hl_class" href="classdigestpp_1_1hasher.html">digestpp::parallelhash128_xof</a> xof;</div>
 <div class="line">xof.set_block_size(8192).absorb(<span class="stringliteral">&quot;The quick brown fox jumps over the lazy dog&quot;</span>);</div>
 <div class="line">std::cout &lt;&lt; xof.hexsqueeze(32) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+</div><!-- fragment --></dd></dl>
+<dl class="section user"><dt>Example output:</dt><dd><div class="fragment"><div class="line">b84188512dc278d6131f5e9db61ae60a2c1ed9abc4923059c0bebea2eac3da80</div>
 </div><!-- fragment --></dd></dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="classdigestpp_1_1hasher.html" title="Main class template implementing the public API for hashing.">hasher</a>, <a class="el" href="#ga8617b8cd42532f9b9b1164e896f52572" title="ParallelHash128 in hash mode.">parallelhash128</a>, <a class="el" href="#gaecfd702ed4c2ef1f27ccfdcb8dcf28e6" title="ParallelHash256 in XOF mode (ParallelHashXOF256)">parallelhash256_xof</a>, <a class="el" href="classdigestpp_1_1mixin_1_1parallelhash__mixin.html" title="Defines additional public functions for ParallelHash family of algorithms.">mixin::parallelhash_mixin</a>, <a class="el" href="#ga445cf1d80daec1f6b364dc3d403a2586" title="ParallelHashXOF128 with compile-time block size B">digestpp::static_size::parallelhash128_xof</a> </dd></dl>
 
@@ -247,13 +259,20 @@ template&lt;uint64_t B = 8192&gt; </div>
 </div><div class="memdoc">
 
 <p>ParallelHashXOF128 with compile-time block size <code>B</code> </p>
-<p>Variant of ParallelHashXOF128 with block size <code>B</code> (in bytes) specified as a compile-time template parameter. <code><a class="el" href="test__vectors_8hpp.html#a7f7d5698f3643143483008b47d6fc03c">set_block_size()</a></code> is disabled on this type.</p>
+<p>Variant of ParallelHashXOF128 with block size <code>B</code> (in bytes) specified as a compile-time template parameter. <code>set_block_size()</code> is disabled on this type.</p>
 <dl class="section user"><dt>Type:</dt><dd>Extendable output function (XOF).</dd></dl>
 <p><b>Optional parameters:</b></p><ul>
-<li><code><a class="el" href="test__vectors_8hpp.html#a3cd0ce54fd68db3ff720eb711d47efed">set_customization()</a></code> - Domain separation string</li>
+<li><code>set_customization()</code> - Domain separation string</li>
 </ul>
 <dl class="section user"><dt>Optional parameters:</dt><dd>customization</dd></dl>
 <p>See <a class="el" href="classdigestpp_1_1mixin_1_1parallelhash__mixin.html" title="Defines additional public functions for ParallelHash family of algorithms.">mixin::parallelhash_mixin</a> for the description of optional parameters.</p>
+<dl class="section user"><dt>Example:</dt><dd><div class="fragment"><div class="line"> <span class="comment">// Absorb a string and squeeze 32 bytes with compile-time block size B = 8192</span></div>
+<div class="line"><a class="code hl_class" href="classdigestpp_1_1hasher.html">digestpp::static_size::parallelhash128_xof&lt;8192&gt;</a> xof;</div>
+<div class="line">xof.absorb(<span class="stringliteral">&quot;The quick brown fox jumps over the lazy dog&quot;</span>);</div>
+<div class="line">std::cout &lt;&lt; xof.hexsqueeze(32) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+</div><!-- fragment --></dd></dl>
+<dl class="section user"><dt>Example output:</dt><dd><div class="fragment"><div class="line">b84188512dc278d6131f5e9db61ae60a2c1ed9abc4923059c0bebea2eac3da80</div>
+</div><!-- fragment --></dd></dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="classdigestpp_1_1hasher.html" title="Main class template implementing the public API for hashing.">hasher</a>, <a class="el" href="#gaf1a95d953b599310efc185577234d2f2" title="ParallelHash128 in XOF mode (ParallelHashXOF128)">digestpp::parallelhash128_xof</a>, <a class="el" href="#ga73781520ea5b98f6d09561e0d8ae44e9" title="ParallelHash128 in hash mode (static-size version)">parallelhash128</a>, <a class="el" href="classdigestpp_1_1mixin_1_1parallelhash__mixin.html" title="Defines additional public functions for ParallelHash family of algorithms.">mixin::parallelhash_mixin</a> </dd></dl>
 
 </div>
@@ -274,7 +293,7 @@ template&lt;uint64_t B = 8192&gt; </div>
 <p>Parallelizable variable-length hash function with 256-bit security. Specified in NIST SP 800-185.</p>
 <p>ParallelHash splits the input into contiguous blocks of <code>B</code> bytes, hashes each block independently with SHAKE256 (512-bit output), and combines the resulting digests using cSHAKE256. When compiled with OpenMP enabled (<code>-fopenmp</code> / <code>/openmp</code>), full blocks are hashed in parallel across multiple threads.</p>
 <p>Use this variant when the required hash size is known in advance. For unknown output size (streaming output), use <a class="el" href="#gaecfd702ed4c2ef1f27ccfdcb8dcf28e6">parallelhash256_xof</a>.</p>
-<p>Note: NIST SP 800-185 does not standardize a default block size <code>B</code>. This library defaults <code>B</code> to 8192 bytes (8 KiB); set <code>B</code> explicitly via <code><a class="el" href="test__vectors_8hpp.html#a7f7d5698f3643143483008b47d6fc03c">set_block_size()</a></code> when interoperating with another implementation.</p>
+<p>Note: NIST SP 800-185 does not standardize a default block size <code>B</code>. This library defaults <code>B</code> to 8192 bytes (8 KiB); set <code>B</code> explicitly via <code>set_block_size()</code> when interoperating with another implementation.</p>
 <dl class="section user"><dt>Type:</dt><dd>Cryptographic hash function.</dd></dl>
 <dl class="section user"><dt>Output size:</dt><dd>arbitrary (any number of bits divisible by 8)</dd></dl>
 <dl class="section user"><dt>Default size:</dt><dd>none (must be specified)</dd></dl>
@@ -285,8 +304,8 @@ template&lt;uint64_t B = 8192&gt; </div>
   </dd>
 </dl>
 <p><b>Optional parameters:</b></p><ul>
-<li><code><a class="el" href="test__vectors_8hpp.html#a7f7d5698f3643143483008b47d6fc03c">set_block_size()</a></code> - Block size <code>B</code> in bytes (default: 8192, must be &gt; 0)</li>
-<li><code><a class="el" href="test__vectors_8hpp.html#a3cd0ce54fd68db3ff720eb711d47efed">set_customization()</a></code> - Domain separation string</li>
+<li><code>set_block_size()</code> - Block size <code>B</code> in bytes (default: 8192, must be &gt; 0)</li>
+<li><code>set_customization()</code> - Domain separation string</li>
 </ul>
 <dl class="section user"><dt>Optional parameters:</dt><dd>block_size, customization</dd></dl>
 <p>See <a class="el" href="classdigestpp_1_1mixin_1_1parallelhash__mixin.html" title="Defines additional public functions for ParallelHash family of algorithms.">mixin::parallelhash_mixin</a> for the description of optional parameters.</p>
@@ -295,6 +314,8 @@ template&lt;uint64_t B = 8192&gt; </div>
 <div class="line"><a class="code hl_class" href="classdigestpp_1_1hasher.html">hasher</a>.set_block_size(8192).set_customization(<span class="stringliteral">&quot;MyApp&quot;</span>);</div>
 <div class="line"><a class="code hl_class" href="classdigestpp_1_1hasher.html">hasher</a>.<a class="code hl_function" href="classdigestpp_1_1hasher.html#a24dd992942efbd02af353366e186625e">absorb</a>(<span class="stringliteral">&quot;The quick brown fox jumps over the lazy dog&quot;</span>);</div>
 <div class="line">std::cout &lt;&lt; <a class="code hl_class" href="classdigestpp_1_1hasher.html">hasher</a>.<a class="code hl_function" href="classdigestpp_1_1hasher.html#a1bc08bdd98e7580e14f8f9b971708c54">hexdigest</a>() &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+</div><!-- fragment --></dd></dl>
+<dl class="section user"><dt>Example output:</dt><dd><div class="fragment"><div class="line">849cc49dec584af4864ea3a8b9d506d8c3dd4c94d6ca70a440f87b67f9edd2f6f01268849c6c006241301f0a5243f5b7e62cb3d2902b2b3f0badfebce3b9e07c</div>
 </div><!-- fragment --></dd></dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="classdigestpp_1_1hasher.html" title="Main class template implementing the public API for hashing.">hasher</a>, <a class="el" href="#gaecfd702ed4c2ef1f27ccfdcb8dcf28e6" title="ParallelHash256 in XOF mode (ParallelHashXOF256)">parallelhash256_xof</a>, <a class="el" href="#ga8617b8cd42532f9b9b1164e896f52572" title="ParallelHash128 in hash mode.">parallelhash128</a>, <a class="el" href="classdigestpp_1_1mixin_1_1parallelhash__mixin.html" title="Defines additional public functions for ParallelHash family of algorithms.">mixin::parallelhash_mixin</a>, <a class="el" href="#gabe7c6a0602019a90bb01a757089c4654" title="ParallelHash256 in hash mode (static-size version)">digestpp::static_size::parallelhash256</a> </dd></dl>
 
@@ -315,14 +336,22 @@ template&lt;size_t N, uint64_t B = 8192&gt; </div>
 </div><div class="memdoc">
 
 <p>ParallelHash256 in hash mode (static-size version) </p>
-<p>Variant of ParallelHash256 with output size <code>N</code> (in bits) and block size <code>B</code> (in bytes) specified as compile-time template parameters. <code><a class="el" href="test__vectors_8hpp.html#a7f7d5698f3643143483008b47d6fc03c">set_block_size()</a></code> is disabled on this type.</p>
+<p>Variant of ParallelHash256 with output size <code>N</code> (in bits) and block size <code>B</code> (in bytes) specified as compile-time template parameters. <code>set_block_size()</code> is disabled on this type.</p>
 <dl class="section user"><dt>Type:</dt><dd>Cryptographic hash function.</dd></dl>
 <dl class="section user"><dt>Output size:</dt><dd>arbitrary (compile-time N, divisible by 8)</dd></dl>
 <p><b>Optional parameters:</b></p><ul>
-<li><code><a class="el" href="test__vectors_8hpp.html#a3cd0ce54fd68db3ff720eb711d47efed">set_customization()</a></code> - Domain separation string</li>
+<li><code>set_customization()</code> - Domain separation string</li>
 </ul>
 <dl class="section user"><dt>Optional parameters:</dt><dd>customization</dd></dl>
 <p>See <a class="el" href="classdigestpp_1_1mixin_1_1parallelhash__mixin.html" title="Defines additional public functions for ParallelHash family of algorithms.">mixin::parallelhash_mixin</a> for the description of optional parameters.</p>
+<dl class="section user"><dt>Example:</dt><dd><div class="fragment"><div class="line"> <span class="comment">// Output a 512-bit ParallelHash256 digest with compile-time block size B = 8192</span></div>
+<div class="line"><a class="code hl_class" href="classdigestpp_1_1hasher.html">digestpp::static_size::parallelhash256&lt;512, 8192&gt;</a> <a class="code hl_class" href="classdigestpp_1_1hasher.html">hasher</a>;</div>
+<div class="line"><a class="code hl_class" href="classdigestpp_1_1hasher.html">hasher</a>.set_customization(<span class="stringliteral">&quot;MyApp&quot;</span>);</div>
+<div class="line"><a class="code hl_class" href="classdigestpp_1_1hasher.html">hasher</a>.<a class="code hl_function" href="classdigestpp_1_1hasher.html#a24dd992942efbd02af353366e186625e">absorb</a>(<span class="stringliteral">&quot;The quick brown fox jumps over the lazy dog&quot;</span>);</div>
+<div class="line">std::cout &lt;&lt; <a class="code hl_class" href="classdigestpp_1_1hasher.html">hasher</a>.<a class="code hl_function" href="classdigestpp_1_1hasher.html#a1bc08bdd98e7580e14f8f9b971708c54">hexdigest</a>() &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+</div><!-- fragment --></dd></dl>
+<dl class="section user"><dt>Example output:</dt><dd><div class="fragment"><div class="line">849cc49dec584af4864ea3a8b9d506d8c3dd4c94d6ca70a440f87b67f9edd2f6f01268849c6c006241301f0a5243f5b7e62cb3d2902b2b3f0badfebce3b9e07c</div>
+</div><!-- fragment --></dd></dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="classdigestpp_1_1hasher.html" title="Main class template implementing the public API for hashing.">hasher</a>, <a class="el" href="#gae37bbe24d2fc4f48eb27278c2fa6eb6c" title="ParallelHash256 in hash mode.">digestpp::parallelhash256</a>, <a class="el" href="#ga2314339a0b6effdfbaace5af4cbfd77c" title="ParallelHashXOF256 with compile-time block size B">parallelhash256_xof</a>, <a class="el" href="classdigestpp_1_1mixin_1_1parallelhash__mixin.html" title="Defines additional public functions for ParallelHash family of algorithms.">mixin::parallelhash_mixin</a> </dd></dl>
 
 </div>
@@ -342,11 +371,11 @@ template&lt;size_t N, uint64_t B = 8192&gt; </div>
 <p>ParallelHash256 in XOF mode (ParallelHashXOF256) </p>
 <p>Specified in NIST SP 800-185.</p>
 <p>Extendable Output Function mode of ParallelHash256 with 256-bit security strength. Use when the required output length is not known in advance or when streaming output is needed.</p>
-<p>Note: NIST SP 800-185 does not standardize a default block size <code>B</code>. This library defaults <code>B</code> to 8192 bytes (8 KiB); set <code>B</code> explicitly via <code><a class="el" href="test__vectors_8hpp.html#a7f7d5698f3643143483008b47d6fc03c">set_block_size()</a></code> when interoperating with another implementation.</p>
+<p>Note: NIST SP 800-185 does not standardize a default block size <code>B</code>. This library defaults <code>B</code> to 8192 bytes (8 KiB); set <code>B</code> explicitly via <code>set_block_size()</code> when interoperating with another implementation.</p>
 <dl class="section user"><dt>Type:</dt><dd>Extendable output function (XOF).</dd></dl>
 <p><b>Optional parameters:</b></p><ul>
-<li><code><a class="el" href="test__vectors_8hpp.html#a7f7d5698f3643143483008b47d6fc03c">set_block_size()</a></code> - Block size <code>B</code> in bytes (default: 8192, must be &gt; 0)</li>
-<li><code><a class="el" href="test__vectors_8hpp.html#a3cd0ce54fd68db3ff720eb711d47efed">set_customization()</a></code> - Domain separation string</li>
+<li><code>set_block_size()</code> - Block size <code>B</code> in bytes (default: 8192, must be &gt; 0)</li>
+<li><code>set_customization()</code> - Domain separation string</li>
 </ul>
 <dl class="section user"><dt>Optional parameters:</dt><dd>block_size, customization</dd></dl>
 <p>See <a class="el" href="classdigestpp_1_1mixin_1_1parallelhash__mixin.html" title="Defines additional public functions for ParallelHash family of algorithms.">mixin::parallelhash_mixin</a> for the description of optional parameters.</p>
@@ -354,6 +383,8 @@ template&lt;size_t N, uint64_t B = 8192&gt; </div>
 <div class="line"><a class="code hl_class" href="classdigestpp_1_1hasher.html">digestpp::parallelhash256_xof</a> xof;</div>
 <div class="line">xof.set_block_size(8192).absorb(<span class="stringliteral">&quot;The quick brown fox jumps over the lazy dog&quot;</span>);</div>
 <div class="line">std::cout &lt;&lt; xof.hexsqueeze(64) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+</div><!-- fragment --></dd></dl>
+<dl class="section user"><dt>Example output:</dt><dd><div class="fragment"><div class="line">597c863069244fd6124e67bc7f4ad075d504e7fd024a02613ccdd3001fe2a1fe32c3d7b69ad2f33176f96095afa740c8ceb3c9ff755bf83ed747370440b44358</div>
 </div><!-- fragment --></dd></dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="classdigestpp_1_1hasher.html" title="Main class template implementing the public API for hashing.">hasher</a>, <a class="el" href="#gae37bbe24d2fc4f48eb27278c2fa6eb6c" title="ParallelHash256 in hash mode.">parallelhash256</a>, <a class="el" href="#gaf1a95d953b599310efc185577234d2f2" title="ParallelHash128 in XOF mode (ParallelHashXOF128)">parallelhash128_xof</a>, <a class="el" href="classdigestpp_1_1mixin_1_1parallelhash__mixin.html" title="Defines additional public functions for ParallelHash family of algorithms.">mixin::parallelhash_mixin</a>, <a class="el" href="#ga2314339a0b6effdfbaace5af4cbfd77c" title="ParallelHashXOF256 with compile-time block size B">digestpp::static_size::parallelhash256_xof</a> </dd></dl>
 
@@ -374,13 +405,20 @@ template&lt;uint64_t B = 8192&gt; </div>
 </div><div class="memdoc">
 
 <p>ParallelHashXOF256 with compile-time block size <code>B</code> </p>
-<p>Variant of ParallelHashXOF256 with block size <code>B</code> (in bytes) specified as a compile-time template parameter. <code><a class="el" href="test__vectors_8hpp.html#a7f7d5698f3643143483008b47d6fc03c">set_block_size()</a></code> is disabled on this type.</p>
+<p>Variant of ParallelHashXOF256 with block size <code>B</code> (in bytes) specified as a compile-time template parameter. <code>set_block_size()</code> is disabled on this type.</p>
 <dl class="section user"><dt>Type:</dt><dd>Extendable output function (XOF).</dd></dl>
 <p><b>Optional parameters:</b></p><ul>
-<li><code><a class="el" href="test__vectors_8hpp.html#a3cd0ce54fd68db3ff720eb711d47efed">set_customization()</a></code> - Domain separation string</li>
+<li><code>set_customization()</code> - Domain separation string</li>
 </ul>
 <dl class="section user"><dt>Optional parameters:</dt><dd>customization</dd></dl>
 <p>See <a class="el" href="classdigestpp_1_1mixin_1_1parallelhash__mixin.html" title="Defines additional public functions for ParallelHash family of algorithms.">mixin::parallelhash_mixin</a> for the description of optional parameters.</p>
+<dl class="section user"><dt>Example:</dt><dd><div class="fragment"><div class="line"> <span class="comment">// Absorb a string and squeeze 64 bytes with compile-time block size B = 8192</span></div>
+<div class="line"><a class="code hl_class" href="classdigestpp_1_1hasher.html">digestpp::static_size::parallelhash256_xof&lt;8192&gt;</a> xof;</div>
+<div class="line">xof.absorb(<span class="stringliteral">&quot;The quick brown fox jumps over the lazy dog&quot;</span>);</div>
+<div class="line">std::cout &lt;&lt; xof.hexsqueeze(64) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+</div><!-- fragment --></dd></dl>
+<dl class="section user"><dt>Example output:</dt><dd><div class="fragment"><div class="line">597c863069244fd6124e67bc7f4ad075d504e7fd024a02613ccdd3001fe2a1fe32c3d7b69ad2f33176f96095afa740c8ceb3c9ff755bf83ed747370440b44358</div>
+</div><!-- fragment --></dd></dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="classdigestpp_1_1hasher.html" title="Main class template implementing the public API for hashing.">hasher</a>, <a class="el" href="#gaecfd702ed4c2ef1f27ccfdcb8dcf28e6" title="ParallelHash256 in XOF mode (ParallelHashXOF256)">digestpp::parallelhash256_xof</a>, <a class="el" href="#gabe7c6a0602019a90bb01a757089c4654" title="ParallelHash256 in hash mode (static-size version)">parallelhash256</a>, <a class="el" href="classdigestpp_1_1mixin_1_1parallelhash__mixin.html" title="Defines additional public functions for ParallelHash family of algorithms.">mixin::parallelhash_mixin</a> </dd></dl>
 
 </div>

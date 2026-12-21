@@ -63,6 +63,10 @@ namespace digestpp
  * std::cout << hasher.hexdigest() << '\n';
  * @endcode
  *
+ * @par Example output:
+ * @code 9913ca34958a4f8a4aa19d7d78a5fa86a4df20de9cff37718e9539c8f6d03259
+ * @endcode
+ *
  * @sa hasher, parallelhash128_xof, parallelhash256, mixin::parallelhash_mixin, digestpp::static_size::parallelhash128
  */
 typedef hasher<detail::parallelhash_provider<128, false>, mixin::parallelhash_mixin> parallelhash128;
@@ -110,6 +114,10 @@ typedef hasher<detail::parallelhash_provider<128, false>, mixin::parallelhash_mi
  * std::cout << hasher.hexdigest() << '\n';
  * @endcode
  *
+ * @par Example output:
+ * @code 849cc49dec584af4864ea3a8b9d506d8c3dd4c94d6ca70a440f87b67f9edd2f6f01268849c6c006241301f0a5243f5b7e62cb3d2902b2b3f0badfebce3b9e07c
+ * @endcode
+ *
  * @sa hasher, parallelhash256_xof, parallelhash128, mixin::parallelhash_mixin, digestpp::static_size::parallelhash256
  */
 typedef hasher<detail::parallelhash_provider<256, false>, mixin::parallelhash_mixin> parallelhash256;
@@ -141,6 +149,10 @@ typedef hasher<detail::parallelhash_provider<256, false>, mixin::parallelhash_mi
  * digestpp::parallelhash128_xof xof;
  * xof.set_block_size(8192).absorb("The quick brown fox jumps over the lazy dog");
  * std::cout << xof.hexsqueeze(32) << '\n';
+ * @endcode
+ *
+ * @par Example output:
+ * @code b84188512dc278d6131f5e9db61ae60a2c1ed9abc4923059c0bebea2eac3da80
  * @endcode
  *
  * @sa hasher, parallelhash128, parallelhash256_xof, mixin::parallelhash_mixin, digestpp::static_size::parallelhash128_xof
@@ -176,6 +188,10 @@ typedef hasher<detail::parallelhash_provider<128, true>, mixin::parallelhash_mix
  * std::cout << xof.hexsqueeze(64) << '\n';
  * @endcode
  *
+ * @par Example output:
+ * @code 597c863069244fd6124e67bc7f4ad075d504e7fd024a02613ccdd3001fe2a1fe32c3d7b69ad2f33176f96095afa740c8ceb3c9ff755bf83ed747370440b44358
+ * @endcode
+ *
  * @sa hasher, parallelhash256, parallelhash128_xof, mixin::parallelhash_mixin, digestpp::static_size::parallelhash256_xof
  */
 typedef hasher<detail::parallelhash_provider<256, true>, mixin::parallelhash_mixin> parallelhash256_xof;
@@ -207,6 +223,18 @@ namespace static_size
  *
  * @mixin{mixin::parallelhash_mixin}
  *
+ * @par Example:
+ * @code // Output a 256-bit ParallelHash128 digest with compile-time block size B = 8192
+ * digestpp::static_size::parallelhash128<256, 8192> hasher;
+ * hasher.set_customization("MyApp");
+ * hasher.absorb("The quick brown fox jumps over the lazy dog");
+ * std::cout << hasher.hexdigest() << '\n';
+ * @endcode
+ *
+ * @par Example output:
+ * @code 9913ca34958a4f8a4aa19d7d78a5fa86a4df20de9cff37718e9539c8f6d03259
+ * @endcode
+ *
  * @sa hasher, digestpp::parallelhash128, parallelhash128_xof, mixin::parallelhash_mixin
  */
 template<size_t N, uint64_t B = 8192>
@@ -229,6 +257,18 @@ using parallelhash128 = hasher<detail::parallelhash_provider<128, false, N, B, t
  *
  * @mixin{mixin::parallelhash_mixin}
  *
+ * @par Example:
+ * @code // Output a 512-bit ParallelHash256 digest with compile-time block size B = 8192
+ * digestpp::static_size::parallelhash256<512, 8192> hasher;
+ * hasher.set_customization("MyApp");
+ * hasher.absorb("The quick brown fox jumps over the lazy dog");
+ * std::cout << hasher.hexdigest() << '\n';
+ * @endcode
+ *
+ * @par Example output:
+ * @code 849cc49dec584af4864ea3a8b9d506d8c3dd4c94d6ca70a440f87b67f9edd2f6f01268849c6c006241301f0a5243f5b7e62cb3d2902b2b3f0badfebce3b9e07c
+ * @endcode
+ *
  * @sa hasher, digestpp::parallelhash256, parallelhash256_xof, mixin::parallelhash_mixin
  */
 template<size_t N, uint64_t B = 8192>
@@ -249,6 +289,17 @@ using parallelhash256 = hasher<detail::parallelhash_provider<256, false, N, B, t
  *
  * @mixin{mixin::parallelhash_mixin}
  *
+ * @par Example:
+ * @code // Absorb a string and squeeze 32 bytes with compile-time block size B = 8192
+ * digestpp::static_size::parallelhash128_xof<8192> xof;
+ * xof.absorb("The quick brown fox jumps over the lazy dog");
+ * std::cout << xof.hexsqueeze(32) << '\n';
+ * @endcode
+ *
+ * @par Example output:
+ * @code b84188512dc278d6131f5e9db61ae60a2c1ed9abc4923059c0bebea2eac3da80
+ * @endcode
+ *
  * @sa hasher, digestpp::parallelhash128_xof, parallelhash128, mixin::parallelhash_mixin
  */
 template<uint64_t B = 8192>
@@ -268,6 +319,17 @@ using parallelhash128_xof = hasher<detail::parallelhash_provider<128, true, 0, B
  * @mixinparams customization
  *
  * @mixin{mixin::parallelhash_mixin}
+ *
+ * @par Example:
+ * @code // Absorb a string and squeeze 64 bytes with compile-time block size B = 8192
+ * digestpp::static_size::parallelhash256_xof<8192> xof;
+ * xof.absorb("The quick brown fox jumps over the lazy dog");
+ * std::cout << xof.hexsqueeze(64) << '\n';
+ * @endcode
+ *
+ * @par Example output:
+ * @code 597c863069244fd6124e67bc7f4ad075d504e7fd024a02613ccdd3001fe2a1fe32c3d7b69ad2f33176f96095afa740c8ceb3c9ff755bf83ed747370440b44358
+ * @endcode
  *
  * @sa hasher, digestpp::parallelhash256_xof, parallelhash256, mixin::parallelhash_mixin
  */

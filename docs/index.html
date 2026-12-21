@@ -102,12 +102,11 @@ Quick Start</h2>
 <p>Calculate SHA-256 digest of a string literal: </p><div class="fragment"><div class="line"><span class="preprocessor">#include &lt;<a class="code" href="digestpp_8hpp.html">digestpp/digestpp.hpp</a>&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"> </div>
-<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="examples_8cc.html#ae66f6b31b5ad750f1fe042a706a4e3d4">main</a>() {</div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
 <div class="line">    std::cout &lt;&lt; <a class="code hl_typedef" href="group__SHA2.html#ga22fdc9182b2f609a11e0eb906a374f02">digestpp::sha256</a>().absorb(<span class="stringliteral">&quot;Hello World&quot;</span>).hexdigest() &lt;&lt; std::endl;</div>
 <div class="line">    <span class="keywordflow">return</span> 0;</div>
 <div class="line">}</div>
 <div class="ttc" id="adigestpp_8hpp_html"><div class="ttname"><a href="digestpp_8hpp.html">digestpp.hpp</a></div></div>
-<div class="ttc" id="aexamples_8cc_html_ae66f6b31b5ad750f1fe042a706a4e3d4"><div class="ttname"><a href="examples_8cc.html#ae66f6b31b5ad750f1fe042a706a4e3d4">main</a></div><div class="ttdeci">int main()</div><div class="ttdef"><b>Definition</b> examples.cc:105</div></div>
 <div class="ttc" id="agroup__SHA2_html_ga22fdc9182b2f609a11e0eb906a374f02"><div class="ttname"><a href="group__SHA2.html#ga22fdc9182b2f609a11e0eb906a374f02">digestpp::sha256</a></div><div class="ttdeci">hasher&lt; detail::sha2_provider&lt; uint32_t, 256 &gt; &gt; sha256</div><div class="ttdoc">SHA-256 hash function.</div><div class="ttdef"><b>Definition</b> sha2.hpp:126</div></div>
 </div><!-- fragment --> <h2><a class="anchor" id="autotoc_md4"></a>
 Specifying Output Size (Runtime vs Compile-time)</h2>
