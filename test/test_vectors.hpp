@@ -60,6 +60,17 @@ public:
 	static constexpr bool value = std::is_same<decltype(test<T>(0)), std::true_type>::value;
 };
 
+template<typename T>
+class has_context
+{
+	template<typename U>
+	static auto test(int) -> decltype(std::declval<U>().set_context(std::declval<std::string>()), std::true_type());
+	template<typename>
+	static std::false_type test(...);
+public:
+	static constexpr bool value = std::is_same<decltype(test<T>(0)), std::true_type>::value;
+};
+
 inline std::string hex2string(const std::string& hex)
 {
 	std::string res;
@@ -151,6 +162,17 @@ void set_block_size(uint64_t block_size, H& hasher)
 	hasher.set_block_size(block_size);
 }
 
+template<typename H, typename std::enable_if<!has_context<H>::value>::type* = nullptr>
+void set_context(const std::string&, H&)
+{
+}
+
+template<typename H, typename std::enable_if<has_context<H>::value>::type* = nullptr>
+void set_context(const std::string& context, H& hasher)
+{
+	hasher.set_context(context);
+}
+
 template<typename H, typename std::enable_if<!std::is_constructible<H, size_t>::value>::type* = nullptr>
 void set_hash_size(size_t, std::unique_ptr<H>&)
 {
@@ -195,6 +217,11 @@ size_t test_vectors(const H& hasher, const char* name, const char* filename)
 		{
 			std::string teststr = hex2string(second);
 			set_key(teststr, *copy);
+		}
+		if (splitted.first == "Context")
+		{
+			std::string teststr = hex2string(second);
+			set_context(teststr, *copy);
 		}
 		if (splitted.first == "OutLen")
 		{

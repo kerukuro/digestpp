@@ -8,5 +8,6 @@ var searchData=
   ['blake2xb_5',['blake2xb',['../group__BLAKE2.html#ga47975780ffe7d66a274fafb292cbec29',1,'digestpp::blake2xb'],['../group__BLAKE2.html#ga64579bc51f8a07ebd48064f7e7e70e66',1,'digestpp::static_size::blake2xb']]],
   ['blake2xb_5fxof_6',['blake2xb_xof',['../group__BLAKE2.html#ga7e88d6565dc956c49573f71cba23bddc',1,'digestpp']]],
   ['blake2xs_7',['blake2xs',['../group__BLAKE2.html#gaef4af42ce803e4dd8adc0d3fa8c44dd6',1,'digestpp::blake2xs'],['../group__BLAKE2.html#gadb26269e73ee252b5a85fc966caaa5e7',1,'digestpp::static_size::blake2xs']]],
-  ['blake2xs_5fxof_8',['blake2xs_xof',['../group__BLAKE2.html#gab95d8383d5ea7b1c167f8c735a83fe6a',1,'digestpp']]]
+  ['blake2xs_5fxof_8',['blake2xs_xof',['../group__BLAKE2.html#gab95d8383d5ea7b1c167f8c735a83fe6a',1,'digestpp']]],
+  ['blake3_9',['blake3',['../group__BLAKE3.html#ga174a180055d2dede932e12bb84c78732',1,'digestpp']]]
 ];

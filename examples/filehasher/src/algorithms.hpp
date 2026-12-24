@@ -26,10 +26,11 @@ struct algorithm_params
 	std::optional<std::string> nonce;
 	std::optional<std::string> function_name;
 	std::optional<uint64_t> block_size;
+	std::optional<std::string> context;
 
 	bool any_set() const noexcept
 	{
-		return key || salt || customization || personalization || nonce || function_name || block_size;
+		return key || salt || customization || personalization || nonce || function_name || block_size || context;
 	}
 };
 

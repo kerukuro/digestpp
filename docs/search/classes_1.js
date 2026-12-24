@@ -7,7 +7,10 @@ var searchData=
   ['blake2b_5fconstants_4',['blake2b_constants',['../structdigestpp_1_1detail_1_1blake2b__constants.html',1,'digestpp::detail']]],
   ['blake2p_5fprovider_5',['blake2p_provider',['../classdigestpp_1_1detail_1_1blake2p__provider.html',1,'digestpp::detail']]],
   ['blake2s_5fconstants_6',['blake2s_constants',['../structdigestpp_1_1detail_1_1blake2s__constants.html',1,'digestpp::detail']]],
-  ['blake_5fconstants_7',['blake_constants',['../structdigestpp_1_1detail_1_1blake__constants.html',1,'digestpp::detail']]],
-  ['blake_5fmixin_8',['blake_mixin',['../classdigestpp_1_1mixin_1_1blake__mixin.html',1,'digestpp::mixin']]],
-  ['blake_5fprovider_9',['blake_provider',['../classdigestpp_1_1detail_1_1blake__provider.html',1,'digestpp::detail']]]
+  ['blake3_5fconstants_7',['blake3_constants',['../structdigestpp_1_1detail_1_1blake3__constants.html',1,'digestpp::detail']]],
+  ['blake3_5fmixin_8',['blake3_mixin',['../classdigestpp_1_1mixin_1_1blake3__mixin.html',1,'digestpp::mixin']]],
+  ['blake3_5fprovider_9',['blake3_provider',['../classdigestpp_1_1detail_1_1blake3__provider.html',1,'digestpp::detail']]],
+  ['blake_5fconstants_10',['blake_constants',['../structdigestpp_1_1detail_1_1blake__constants.html',1,'digestpp::detail']]],
+  ['blake_5fmixin_11',['blake_mixin',['../classdigestpp_1_1mixin_1_1blake__mixin.html',1,'digestpp::mixin']]],
+  ['blake_5fprovider_12',['blake_provider',['../classdigestpp_1_1detail_1_1blake__provider.html',1,'digestpp::detail']]]
 ];

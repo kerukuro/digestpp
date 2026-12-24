@@ -383,6 +383,7 @@ int basic_self_test()
 	errors += !update_test("KMAC256-XOF", digestpp::kmac256_xof());
 	errors += !update_test("ParallelHash128-XOF", digestpp::parallelhash128_xof());
 	errors += !update_test("ParallelHash256-XOF", digestpp::parallelhash256_xof());
+	errors += !update_test("BLAKE3", digestpp::blake3());
 	errors += !update_test("BLAKE2XB-XOF", digestpp::blake2xb_xof());
 	errors += !update_test("BLAKE2XS-XOF", digestpp::blake2xs_xof());
 	errors += !update_test("Skein256-XOF", digestpp::skein256_xof());
@@ -407,6 +408,7 @@ int basic_self_test()
 	errors += !xof_test<digestpp::parallelhash256_xof>("ParallelHash256-XOF", ts);
 	errors += !xof_test<digestpp::blake2xb_xof>("BLAKE2XB-XOF", ts);
 	errors += !xof_test<digestpp::blake2xs_xof>("BLAKE2XS-XOF", ts);
+	errors += !xof_test<digestpp::blake3>("BLAKE3", ts);
 	errors += !xof_test<digestpp::skein256_xof>("Skein256-XOF", ts);
 	errors += !xof_test<digestpp::skein512_xof>("Skein512-XOF", ts);
 	errors += !xof_test<digestpp::skein1024_xof>("Skein1024-XOF", ts);
@@ -782,6 +784,144 @@ int basic_self_test()
 		for (size_t off = 0; off < big_buf.size(); off += 251)
 			big_seq_256.absorb(big_buf.data() + off, std::min<size_t>(251, big_buf.size() - off));
 		errors += !compare("ParallelHash256 256KiB B=4096 chunked vs oneshot", big_par_256, big_seq_256.hexdigest());
+	}
+
+	// BLAKE3 comprehensive tests (all 3 modes, seek, streaming/OpenMP equivalence, error handling)
+	{
+		// Official empty-input vectors (from BLAKE3-team/BLAKE3 test_vectors.json)
+		errors += !compare("BLAKE3 empty",
+			digestpp::blake3().hexsqueeze(32),
+			"af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262");
+
+		const std::string b3_key = "whats the Elvish word for friend";
+		const std::string b3_ctx = "BLAKE3 2019-12-27 16:29:52 test vectors context";
+		errors += !compare("BLAKE3 keyed empty",
+			digestpp::blake3().set_key(b3_key).hexsqueeze(32),
+			"92b2b75604ed3c761f9d6f62392c8a9227ad0ea3f09573e783f1498a4ed60d26");
+		errors += !compare("BLAKE3 derive_key empty",
+			digestpp::blake3().set_context(b3_ctx).hexsqueeze(32),
+			"2cc39783c223154fea8dfb7c1b1660f2ac2dcbd1c1de8277b0b0dd39b7e50d7d");
+
+		// Multi-chunk context (> 1024 bytes) works cleanly
+		std::string long_ctx(2500, 'C');
+		std::string kdf_long1 = digestpp::blake3().set_context(long_ctx).absorb("key-material").hexsqueeze(64);
+		std::string kdf_long2 = digestpp::blake3().set_context(long_ctx.data(), long_ctx.size()).absorb("key-material").hexsqueeze(64);
+		errors += !compare("BLAKE3 long context (>1024B)", kdf_long1, kdf_long2);
+
+		// seek() tests: arbitrary offsets, before squeeze, backwards & forwards
+		{
+			digestpp::blake3 seq;
+			seq.absorb("The quick brown fox jumps over the lazy dog");
+			std::string full = seq.hexsqueeze(300);
+
+			digestpp::blake3 sk;
+			sk.absorb("The quick brown fox jumps over the lazy dog");
+			// seek before any squeeze
+			sk.seek(65);
+			errors += !compare("BLAKE3 seek(65)", sk.hexsqueeze(70), full.substr(65 * 2, 70 * 2));
+			// seek backwards to 0
+			sk.seek(0);
+			errors += !compare("BLAKE3 seek(0)", sk.hexsqueeze(32), full.substr(0, 64));
+			// seek across 64-byte block boundary (offset 63, len 130)
+			sk.seek(63);
+			errors += !compare("BLAKE3 seek(63)", sk.hexsqueeze(130), full.substr(63 * 2, 130 * 2));
+			// seek to exact block boundary (offset 128)
+			sk.seek(128);
+			errors += !compare("BLAKE3 seek(128)", sk.hexsqueeze(172), full.substr(128 * 2, 172 * 2));
+			// absorb after seek must throw
+			bool absorb_after_seek = false;
+			try { sk.absorb("x"); }
+			catch (const std::runtime_error&) { absorb_after_seek = true; }
+			if (!absorb_after_seek)
+			{
+				std::cerr << "BLAKE3 absorb after seek did not throw" << std::endl;
+				errors++;
+			}
+		}
+
+		// reset(false) preserves key/context; reset(true) clears mode and allows switching
+		{
+			digestpp::blake3 h;
+			h.set_key(b3_key);
+			std::string k1 = h.absorb("abc").hexsqueeze(32);
+			h.reset(false);
+			errors += !compare("BLAKE3 reset(false) keeps key", h.absorb("abc").hexsqueeze(32), k1);
+			h.reset(true);
+			errors += !compare("BLAKE3 reset(true) clears key",
+				h.absorb("abc").hexsqueeze(32),
+				digestpp::blake3().absorb("abc").hexsqueeze(32));
+			// Switching to context after reset(true) succeeds
+			h.set_context(b3_ctx);
+			std::string c1 = h.absorb("abc").hexsqueeze(32);
+			h.reset(false);
+			errors += !compare("BLAKE3 reset(false) keeps context", h.absorb("abc").hexsqueeze(32), c1);
+			h.reset(true);
+			// Switching back to key after reset(true) succeeds
+			h.set_key(b3_key);
+			errors += !compare("BLAKE3 reset(true) allows mode switch", h.absorb("abc").hexsqueeze(32), k1);
+		}
+
+		// Error checks: invalid key lengths and mutual exclusion of key + context
+		{
+			const size_t bad_lens[] = { 0, 1, 31, 33, 64 };
+			for (size_t bl : bad_lens)
+			{
+				bool threw = false;
+				try { digestpp::blake3().set_key(std::string(bl, 'k')); }
+				catch (const std::runtime_error&) { threw = true; }
+				if (!threw)
+				{
+					std::cerr << "BLAKE3 set_key(len=" << bl << ") did not throw" << std::endl;
+					errors++;
+				}
+			}
+			bool excl1 = false;
+			try { digestpp::blake3().set_key(b3_key).set_context(b3_ctx); }
+			catch (const std::runtime_error&) { excl1 = true; }
+			if (!excl1)
+			{
+				std::cerr << "BLAKE3 set_key + set_context did not throw" << std::endl;
+				errors++;
+			}
+			bool excl2 = false;
+			try { digestpp::blake3().set_context(b3_ctx).set_key(b3_key); }
+			catch (const std::runtime_error&) { excl2 = true; }
+			if (!excl2)
+			{
+				std::cerr << "BLAKE3 set_context + set_key did not throw" << std::endl;
+				errors++;
+			}
+			// nullptr with length 0 for absorb/set_context
+			const unsigned char* nullp = nullptr;
+			errors += !compare("BLAKE3 set_context(nullptr, 0)",
+				digestpp::blake3().set_context(nullp, 0).absorb(nullp, 0).hexsqueeze(32),
+				digestpp::blake3().set_context("").hexsqueeze(32));
+		}
+
+		// Large 256 KiB chunked-vs-oneshot equivalence (exercises OpenMP batching when -fopenmp / /openmp)
+		{
+			std::vector<unsigned char> big_buf(256 * 1024 + 37);
+			for (size_t i = 0; i < big_buf.size(); ++i)
+				big_buf[i] = static_cast<unsigned char>(i % 251);
+
+			std::string oneshot = digestpp::blake3().absorb(big_buf.data(), big_buf.size()).hexsqueeze(131);
+			const size_t steps[] = { 1, 7, 64, 1023, 1024, 1025, 4096 };
+			for (size_t step : steps)
+			{
+				digestpp::blake3 h;
+				for (size_t off = 0; off < big_buf.size(); off += step)
+					h.absorb(big_buf.data() + off, std::min<size_t>(step, big_buf.size() - off));
+				errors += !compare("BLAKE3 256KiB+37 chunked vs oneshot", oneshot, h.hexsqueeze(131));
+			}
+
+			// Also keyed 256 KiB chunked vs oneshot
+			std::string keyed_oneshot = digestpp::blake3().set_key(b3_key).absorb(big_buf.data(), big_buf.size()).hexsqueeze(64);
+			digestpp::blake3 keyed_chunked;
+			keyed_chunked.set_key(b3_key);
+			for (size_t off = 0; off < big_buf.size(); off += 137)
+				keyed_chunked.absorb(big_buf.data() + off, std::min<size_t>(137, big_buf.size() - off));
+			errors += !compare("BLAKE3 keyed 256KiB+37 chunked vs oneshot", keyed_oneshot, keyed_chunked.hexsqueeze(64));
+		}
 	}
 
 	errors += !compare("LSH256/256", digestpp::lsh256(256).absorb(ts).hexdigest(),

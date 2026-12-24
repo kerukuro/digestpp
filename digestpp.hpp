@@ -13,6 +13,7 @@ This code is written by kerukuro and released into public domain.
 #include "algorithm/blake.hpp"
 #include "algorithm/blake2.hpp"
 #include "algorithm/blake2p.hpp"
+#include "algorithm/blake3.hpp"
 #include "algorithm/groestl.hpp"
 #include "algorithm/jh.hpp"
 #include "algorithm/md5.hpp"

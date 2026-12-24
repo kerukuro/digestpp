@@ -230,6 +230,11 @@ std::expected<cli_options, std::string> parse_cli(std::span<const std::string> a
 				if (!n) return std::unexpected(std::move(n.error()));
 				opts.params.block_size = *n;
 			}
+			else if (name == "--context")
+			{
+				if (auto ok = assign_param(opts.params.context, name, i, attached); !ok)
+					return std::unexpected(std::move(ok.error()));
+			}
 			else if (name == "--help")
 			{
 				if (auto ok = reject_attached(); !ok) return std::unexpected(std::move(ok.error()));
@@ -341,13 +346,14 @@ Algorithm options:
       --list                 List all supported algorithms and exit.
 
 Optional algorithm parameters (use "hex:<digits>" for raw binary values):
-      --key <val>            Key (BLAKE2, KMAC, Skein)
+      --key <val>            Key (BLAKE2, BLAKE3 [32B], KMAC, Skein)
       --salt <val>           Salt (BLAKE, BLAKE2, ECHO)
       --customization <val>  Customization string (cSHAKE, KMAC, ParallelHash, K12/M14, Ascon-CXOF)
       --personalization <v>  Personalization string (BLAKE2, Skein)
       --nonce <val>          Nonce (Skein)
       --function-name <val>  Function name (cSHAKE)
       --block-size <bytes>   Block size in bytes > 0 (ParallelHash, default 8192)
+      --context <val>        Key-derivation context string (BLAKE3)
 
 Output & traversal options:
   -b, --binary               Mark output in binary mode ('*')

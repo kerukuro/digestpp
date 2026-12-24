@@ -94,6 +94,9 @@ int main()
 	errors += test_vectors(digestpp::ascon_cxof(), "ascon_cxof", "testvectors/ascon_cxof128.txt");
 	errors += test_vectors(digestpp::blake2xb_xof(), "blake2xb_xof", "testvectors/blake2xb_xof.txt");
 	errors += test_vectors(digestpp::blake2xs_xof(), "blake2xs_xof", "testvectors/blake2xs_xof.txt");
+	errors += test_vectors(digestpp::blake3(), "blake3", "testvectors/blake3.txt");
+	errors += test_vectors(digestpp::blake3(), "blake3-keyed", "testvectors/blake3_keyed.txt");
+	errors += test_vectors(digestpp::blake3(), "blake3-kdf", "testvectors/blake3_kdf.txt");
 	errors += test_vectors(digestpp::shake128(), "shake128", "testvectors/shake128.txt");
 	errors += test_vectors(digestpp::shake256(), "shake256", "testvectors/shake256.txt");
 	errors += test_vectors(digestpp::cshake256(), "cshake256", "testvectors/cshake256.txt");

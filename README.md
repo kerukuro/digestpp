@@ -243,6 +243,7 @@ Typedef|Description|Security|Optional parameters
 -------|-----------|-|------------------
 ascon_xof|Ascon-XOF128|✅Secure|-
 ascon_cxof|Ascon-CXOF128|✅Secure|customization
+blake3|BLAKE3|✅Secure|key, context
 blake2xb_xof|BLAKE2xb in XOF mode|✅Secure|salt, personalization, key
 blake2xs_xof|BLAKE2xs in XOF mode|✅Secure|salt, personalization, key
 esch256_xof|XOEsch256|✅Secure|-
@@ -303,7 +304,7 @@ A: BLAKE2 has many variants that produce incompatible digests for the same outpu
 
 * Included providers are written in standard C++ and may be slower than SIMD optimized implementations.
 * Only complete bytes are supported for input and output.
-* Five table-based algorithms (ECHO, Grøstl, Kupyna, Whirlpool, and Streebog) use lookup tables by default and are not constant time unless compiled with `-DDIGESTPP_CONSTANT_TIME=1`. All other 17 algorithms are constant time by default; with `-DDIGESTPP_CONSTANT_TIME=1`, all 22 algorithms are constant time.
+* Five table-based algorithms (ECHO, Grøstl, Kupyna, Whirlpool, and Streebog) use lookup tables by default and are not constant time unless compiled with `-DDIGESTPP_CONSTANT_TIME=1`. All other 18 algorithms are constant time by default; with `-DDIGESTPP_CONSTANT_TIME=1`, all 23 algorithms are constant time.
 
 ## Thread Safety
 

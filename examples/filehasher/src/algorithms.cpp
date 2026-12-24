@@ -116,6 +116,13 @@ std::expected<void, std::string> apply_params(Hasher& h, std::string_view algo, 
 		else
 			return std::unexpected(std::format("algorithm '{}' does not support --block-size", algo));
 	}
+	if (params.context)
+	{
+		if constexpr (requires { h.set_context(*params.context); })
+			h.set_context(*params.context);
+		else
+			return std::unexpected(std::format("algorithm '{}' does not support --context", algo));
+	}
 	return {};
 }
 
@@ -319,9 +326,10 @@ const auto& registry() noexcept
 		FH_VAR("streebog", streebog, 512, "256, 512", "-"),
 		FH_FIXED("whirlpool", whirlpool, 512, "-"),
 
-		// Extendable output functions (21)
+		// Extendable output functions (22)
 		FH_XOF("ascon_xof", ascon_xof, 256, "-"),
 		FH_XOF("ascon_cxof", ascon_cxof, 256, "customization"),
+		FH_XOF("blake3", blake3, 256, "key, context"),
 		FH_XOF("blake2xb_xof", blake2xb_xof, 512, "key, salt, personalization"),
 		FH_XOF("blake2xs_xof", blake2xs_xof, 256, "key, salt, personalization"),
 		FH_XOF("esch256_xof", esch256_xof, 256, "-"),

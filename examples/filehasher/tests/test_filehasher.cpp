@@ -202,7 +202,7 @@ int main()
 
 		r = invoke({"--list"});
 		auto lines = split_lines(r.out);
-		check(r.rc == 0 && lines.size() == 55, "--list prints all 53 algorithms");
+		check(r.rc == 0 && lines.size() == 56, "--list prints all 54 algorithms");
 	}
 
 	// 2. CLI validation (exit code 2)
@@ -276,10 +276,10 @@ int main()
 			"binary stdin (with NUL, 0x1A, CRLF) works");
 	}
 
-	// 5. All 53 algorithms in --tag mode + single -c auto-detection round-trip without -a
+	// 5. All 54 algorithms in --tag mode + single -c auto-detection round-trip without -a
 	{
 		auto algos = filehasher::list_algorithms();
-		check(algos.size() == 53, "registry exposes all 53 algorithms");
+		check(algos.size() == 54, "registry exposes all 54 algorithms");
 		std::string all_tags;
 		bool all_ok = true;
 		for (const auto& info : algos)
@@ -296,18 +296,18 @@ int main()
 				all_tags += lines[0] + "\n";
 			}
 		}
-		check(all_ok, "all 53 algorithms succeed in --tag mode");
+		check(all_ok, "all 54 algorithms succeed in --tag mode");
 
-		write_bytes(root / "all53.tags", all_tags);
-		auto r = invoke({"-c", "all53.tags"});
+		write_bytes(root / "all54.tags", all_tags);
+		auto r = invoke({"-c", "all54.tags"});
 		auto lines = split_lines(r.out);
-		bool all_verified = (r.rc == 0 && lines.size() == 53);
+		bool all_verified = (r.rc == 0 && lines.size() == 54);
 		for (const auto& l : lines)
 		{
 			if (!l.ends_with(": OK"))
 				all_verified = false;
 		}
-		check(all_verified, "-c auto-detects and verifies all 53 algorithms from BSD --tag file without -a");
+		check(all_verified, "-c auto-detects and verifies all 54 algorithms from BSD --tag file without -a");
 	}
 
 	// 6. Optional mixin parameters on KMAC, cSHAKE, Ascon-CXOF, ECHO, Skein
@@ -337,6 +337,25 @@ int main()
 			auto r_bad = invoke({"-a", "sha256", "--block-size", "8", "hello.txt"});
 			check(r_bad.rc != 0 && r_bad.err.find("--block-size") != std::string::npos,
 				"--block-size on non-ParallelHash algorithm is rejected");
+		}
+		// BLAKE3 unkeyed, keyed, derive_key (--context), and rejection cases
+		check_len64({"-a", "blake3", "hello.txt"}, "blake3 default 256-bit works");
+		check_len64({"-a", "blake3", "--key", "whats the Elvish word for friend", "hello.txt"},
+			"blake3 --key (32 bytes) works");
+		check_len64({"-a", "blake3", "--context", "BLAKE3 2019-12-27 16:29:52 test vectors context", "hello.txt"},
+			"blake3 --context works");
+		{
+			auto r_512 = invoke({"-a", "blake3/512", "hello.txt"});
+			auto l_512 = split_lines(r_512.out);
+			check(r_512.rc == 0 && l_512.size() == 1 && l_512[0].find("  ") == 128, "blake3/512 XOF works");
+			auto r_badkey = invoke({"-a", "blake3", "--key", "short", "hello.txt"});
+			check(r_badkey.rc != 0, "blake3 rejects non-32-byte --key");
+			auto r_both = invoke({"-a", "blake3", "--key", "whats the Elvish word for friend",
+				"--context", "ctx", "hello.txt"});
+			check(r_both.rc != 0, "blake3 rejects simultaneous --key and --context");
+			auto r_badctx = invoke({"-a", "sha256", "--context", "ctx", "hello.txt"});
+			check(r_badctx.rc != 0 && r_badctx.err.find("--context") != std::string::npos,
+				"--context on non-BLAKE3 algorithm is rejected");
 		}
 	}
 
