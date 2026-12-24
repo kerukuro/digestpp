@@ -89,23 +89,6 @@ DIGESTPP_ALWAYS_INLINE uint64_t byteswap(uint64_t val)
 			((val & 0x00000000000000ffull) << 56));
 }
 
-#ifdef __APPLE__
-DIGESTPP_ALWAYS_INLINE size_t byteswap(size_t val)
-{
-	switch(sizeof(size_t))
-	{
-		case sizeof(uint16_t):
-			return (size_t)byteswap((uint16_t)val);
-
-		case sizeof(uint32_t):
-			return (size_t)byteswap((uint32_t)val);
-
-		case sizeof(uint64_t):
-			return (size_t)byteswap((uint64_t)val);
-	}
-}
-#endif
-
 // Convert between host byte order and little-endian byte order.
 template<typename T>
 DIGESTPP_ALWAYS_INLINE T to_le(T val)
